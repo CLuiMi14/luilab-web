@@ -75,14 +75,21 @@ setTimeout(firmar,1700);
 /* luz del puntero */
 var root=document.documentElement,cv=$('trail'),cx=cv.getContext('2d'),pts=[],raf=0,W,H,dpr=1;
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener('resize',size);
-var last=0;
+/* punto verde láser en la punta de la flecha, con estela corta (solo mouse o lápiz) */
+var VIDA=160;
+function punta(e){if(e.pointerType==='touch')return;var l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(function(q){pts.push({x:q.clientX,y:q.clientY,t:performance.now()})});if(pts.length>30)pts=pts.slice(-30);if(!raf)raf=requestAnimationFrame(dib)}
 addEventListener('pointermove',function(e){root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px');
  var b=e.target.closest&&e.target.closest('.btn');if(b){var r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px')}
- var n=performance.now();if(n-last>16){last=n;pts.push({x:e.clientX,y:e.clientY,t:n});if(pts.length>40)pts.shift();if(!raf)raf=requestAnimationFrame(dib)}},{passive:true});
-function dib(n){cx.clearRect(0,0,W,H);var dk=document.body.classList.contains('dark');cx.globalCompositeOperation=dk?'lighter':'source-over';
- pts=pts.filter(function(p){return n-p.t<650});
- pts.forEach(function(p){var a=1-(n-p.t)/650,r=10+26*a,g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,'rgba(255,196,90,'+(a*(dk?.35:.4))+')');g.addColorStop(1,'rgba(232,163,61,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,r,0,7);cx.fill()});
+ punta(e)},{passive:true});
+function dib(){cx.clearRect(0,0,W,H);var n=performance.now(),dk=document.body.classList.contains('dark'),rgb=dk?'57,255,90':'20,160,60';
+ pts=pts.filter(function(p){return n-p.t<VIDA});
+ if(pts.length){cx.lineCap='round';
+  for(var i=1;i<pts.length;i++){var a=1-(n-pts[i].t)/VIDA;cx.strokeStyle='rgba('+rgb+','+(a*.8)+')';cx.lineWidth=.6+2.8*a;cx.beginPath();cx.moveTo(pts[i-1].x,pts[i-1].y);cx.lineTo(pts[i].x,pts[i].y);cx.stroke()}
+  var p=pts[pts.length-1];cx.shadowColor='rgb('+rgb+')';cx.shadowBlur=8;cx.fillStyle=dk?'#B9FFB0':'#14A03C';cx.beginPath();cx.arc(p.x,p.y,2.8,0,7);cx.fill();cx.shadowBlur=0}
  raf=pts.length?requestAnimationFrame(dib):0}
+/* dentro de una ventana abierta, el punto se dibuja sobre ella */
+var abreDlg=HTMLDialogElement.prototype.showModal;
+document.querySelectorAll('dialog').forEach(function(d){d.showModal=function(){abreDlg.call(d);d.appendChild(cv)};d.addEventListener('close',function(){var o=document.querySelectorAll('dialog[open]');(o.length?o[o.length-1]:document.body).appendChild(cv)})});
 /* línea tipo terminal */
 var fr=['apps útiles','utilidades para tu día','experimentos que mejoran'],fi=0,ci=0,del=false,tm=$('term');
 function tipo(){if(matchMedia('(prefers-reduced-motion: reduce)').matches){tm.innerHTML='<b>&gt;</b> '+fr[0];return}

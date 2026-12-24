@@ -1,4 +1,4 @@
-/* LuiLab · firma animada (láser verde en piedra), tamaño chico, 1,5 s. Común a todas las apps.
+/* LuiLab · firma animada (láser verde en piedra), versión web: placa más grande y 2 s (las apps usan 1,5 s y 110×46).
    PWA instalada: repite la pantalla de inicio (ícono y nombre) con la firma debajo del ícono.
    Solo al abrir la app desde cerrada. Tocar la salta. Con "reducir movimiento" sale quieta y breve.
    Se configura en la etiqueta: data-icono, data-fondo, data-nombre (sin data-icono sale solo la placa). */
@@ -16,7 +16,7 @@
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var h = fondo.replace('#', '');
   var oscuro = h.length === 6 && (0.299 * parseInt(h.slice(0, 2), 16) + 0.587 * parseInt(h.slice(2, 4), 16) + 0.114 * parseInt(h.slice(4), 16)) < 128;
-  var k = 1.5 / 3.25, S = 0.1; // k escala la animación completa a 1,5 s
+  var k = 2 / 3.25, S = 0.1; // k escala la animación completa a 2 s
   function s(x) { return (Math.round(x * 1000) / 1000) + 's'; }
   function paso(i) { return 'calc(' + s(S) + ' + var(--i)*' + s(0.32 * k) + ')'; }
   var placa = '0 3px 10px rgba(0,0,0,.35)';
@@ -27,10 +27,10 @@
     '#ll-firma.ll-fuera{opacity:0;pointer-events:none}' +
     '#ll-firma .ic{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%}' +
     '#ll-firma .nm{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:400 18px/1.3 Roboto,system-ui,sans-serif;color:' + (oscuro ? '#c9cedb' : '#767676') + '}' +
-    '#ll-firma .pl{position:absolute;left:50%;top:50%;width:110px;height:46px;margin:' + (icono ? '84px' : '-23px') + ' 0 0 -55px;border-radius:6px;' +
+    '#ll-firma .pl{position:absolute;left:50%;top:50%;width:184px;height:76px;margin:' + (icono ? '84px' : '-38px') + ' 0 0 -92px;border-radius:6px;' +
     'display:flex;align-items:center;justify-content:center;box-shadow:' + placa + ';' +
     'background:radial-gradient(circle at 50% 45%,#8d8a84,#5f5c57 65%,#4a4844);' +
-    'font:700 18px/1 LLRoboto,Roboto,"Segoe UI",system-ui,sans-serif;letter-spacing:.04em}' +
+    'font:700 31px/1 LLRoboto,Roboto,"Segoe UI",system-ui,sans-serif;letter-spacing:.04em}' +
     '#ll-firma .qq{position:relative;display:inline-block}' +
     '#ll-firma .q{display:inline-block;color:#4a4844;text-shadow:' + tallado + ';clip-path:inset(0 0 100% 0);' +
     'animation-name:llrev,llenf;animation-duration:' + s(0.3 * k) + ',' + s(1.3 * k) + ';animation-timing-function:linear,ease-out;' +
