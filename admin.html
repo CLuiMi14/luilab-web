@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>LuiLab · Mantenedor</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="admin.css?v=3">
+</head>
+<body class="dark adm">
+<main>
+  <h2>Mantenedor LuiLab</h2>
+  <p id="msg" role="status"></p>
+
+  <form id="fNuevo" hidden>
+    <p>Primera vez en este equipo: pega tu llave de GitHub y crea una clave. La llave queda cifrada con esa clave, solo aquí.</p>
+    <details><summary>Cómo crear la llave (una vez)</summary>
+      <ol>
+        <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">la página de llaves de GitHub</a> con tu cuenta.</li>
+        <li>Nombre: Mantenedor LuiLab. Elige una fecha de vencimiento.</li>
+        <li>En <b>Repository access</b>: <b>Only select repositories</b> y elige <b>luilab-web</b>.</li>
+        <li>En <b>Permissions</b>, repositorio: <b>Contents</b> en <b>Read and write</b>. Nada más.</li>
+        <li>Toca <b>Generate token</b>, cópiala y pégala abajo.</li>
+      </ol>
+    </details>
+    <label for="tk">Llave de GitHub</label><input type="password" id="tk" autocomplete="off" required>
+    <label for="c1">Clave nueva (mínimo 8)</label><input type="password" id="c1" autocomplete="new-password" minlength="8" required>
+    <label for="c2">Repite la clave</label><input type="password" id="c2" autocomplete="new-password" minlength="8" required>
+    <div class="ab"><button class="bt p">Entrar</button><a class="bt" href="./">Volver a la web</a></div>
+  </form>
+
+  <form id="fClave" hidden>
+    <label for="cl">Clave</label><input type="password" id="cl" autocomplete="current-password" required>
+    <div class="ab"><button class="bt p">Entrar</button><button type="button" class="bt" id="bOlvido">Olvidé la clave</button><a class="bt" href="./">Volver a la web</a></div>
+  </form>
+
+  <div id="ed" hidden></div>
+</main>
+<div id="barra" hidden>
+  <button class="bt p" id="bPub">Publicar</button><button class="bt" id="bDesc">Descartar cambios</button><button class="bt" id="bCerrar">Cerrar sesión</button><a class="bt" href="./" target="_blank" rel="noopener">Ver la web</a>
+</div>
+<script src="admin.js?v=3"></script>
+</body>
+</html>

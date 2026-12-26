@@ -1,0 +1,12 @@
+body.adm{display:block}
+.adm main{display:block;max-width:900px;padding-bottom:120px;padding-top:20px}
+.adm input[type=password],.adm input[type=url],.adm select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);padding:10px 12px;font:inherit}
+.adm a{color:var(--acc)}.adm a.bt{color:var(--tx)}
+.adm form .ab,.adm .ab{margin-top:14px}
+.adm details{margin-bottom:10px;padding-bottom:4px}.adm details>div,.adm details>ol{padding-bottom:12px}
+.adm h3{margin:22px 0 8px;color:var(--acc)}
+.foto{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start;border-top:1px solid var(--line);padding:10px 0}
+.foto img{width:70px;border-radius:8px}
+.adm input[type=file]{width:100%;margin-top:8px;color:var(--tx2)}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;background:var(--bg);border-top:1px solid var(--line)}
+#msg{color:var(--acc);font-weight:600;position:sticky;top:0;background:var(--bg);z-index:5;padding:6px 0;margin:0}#msg:empty{display:none}

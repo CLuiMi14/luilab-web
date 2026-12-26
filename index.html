@@ -13,20 +13,19 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <meta name="theme-color" content="#0B1530">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body class="dark">
-<script src="luilab-firma.js?v=2" data-fondo="#0B1530" data-nombre="luilab.cl"></script>
+<script src="luilab-firma.js?v=3" data-fondo="#0B1530" data-nombre="luilab.cl"></script>
 <div id="grid"></div><div id="glow"></div><canvas id="trail"></canvas>
 <header>
   <div class="marca"><button class="med" id="bLogo" title="LuiLab" aria-label="Ícono de LuiLab"><img id="logo" alt=""></button><button class="lp" id="firma" title="LuiLab" aria-label="LuiLab, repetir firma"></button></div>
-  <button class="tb solo-ed" id="bEdit" title="Editar" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M14 6l4 4"/></svg></button>
   <button class="tb" id="bTema" title="Tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /></svg></button>
   <button class="tb" id="bInfo" title="Información" aria-label="Información">i</button>
 </header>
 <main>
   <section>
-    <div class="kick"><i></i>Laboratorio de apps</div>
+    <div class="kick" id="kick"><i></i><span>Laboratorio de apps</span></div>
     <h1 id="ttl">Tecnología útil, del bolsillo a la oficina.</h1>
     <p id="sub">Herramientas útiles que se instalan en tu celular o computador, sin complicaciones.</p>
     <div class="term" id="term" aria-hidden="true"></div>
@@ -34,25 +33,20 @@
   <nav id="menu" aria-label="Menú principal"></nav>
 </main>
 <footer><span>© 2026 LuiLab</span><span id="modo"></span></footer>
-<dialog id="dSec"><div class="dh" id="sT"></div><div class="db"><div id="sB"></div><div class="ab" id="sC"></div><div id="sA" class="apps" hidden></div></div><div class="df"><button class="bt" id="sE" hidden>Editar botón</button><button class="bt" id="sN" hidden>Agregar app</button><button class="bt p" data-cierra>Aceptar</button></div></dialog>
-<dialog id="dEd"><div class="dh" id="eH">Editar botón</div><div class="db">
-  <label for="eN">Nombre</label><input type="text" id="eN" maxlength="24">
-  <label>Ícono</label><div class="ics" id="eI"></div>
-  <label for="eT">Contenido (## al inicio de una línea crea un subtítulo)</label><textarea id="eT"></textarea></div>
-  <div class="df"><button class="bt" data-cierra>Cancelar</button><button class="bt p" id="eOk">Aceptar</button></div></dialog>
-<dialog id="dApp"><div class="dh" id="aH"></div><div class="db"><label for="aN">Nombre</label><input type="text" id="aN" maxlength="30"><label for="aD">Reseña</label><textarea id="aD" maxlength="400"></textarea><label for="aU">Enlace</label><input type="text" id="aU" inputmode="url" placeholder="https://"><p id="aE" role="alert"></p></div><div class="df"><button class="bt" data-cierra>Cancelar</button><button class="bt p" id="aOk">Aceptar</button></div></dialog>
-<dialog id="dLogo"><div class="dh">Ícono de la empresa</div><div class="db"><p>Toca uno para verlo en la cabecera.</p><div class="lgs" id="lgs"></div></div><div class="df"><button class="bt p" data-cierra>Aceptar</button></div></dialog>
+<dialog id="dSec"><div class="dh" id="sT"></div><div class="db"><div id="sB"></div><div class="ab" id="sC"></div><div id="sA" class="apps" hidden></div></div><div class="df"><button class="bt p" data-cierra>Aceptar</button></div></dialog>
+<dialog id="dFicha"><div class="dh" id="fT"></div><div class="db"><p id="fD"></p><div class="fcols"><div><h4>Imágenes</h4><div class="gal" id="fG"></div></div><div id="fP"><h4>Pruébalo</h4><div class="sim" id="fS"></div><p class="nota">Demostración con datos de ejemplo. No guarda nada.</p></div></div></div><div class="df"><a class="bt" id="fA" target="_blank" rel="noopener">Abrir la app completa</a><button class="bt p" data-cierra>Volver</button></div></dialog>
+<dialog id="dFoto"><div class="db"><img id="zI" alt=""><p id="zT"></p></div><div class="df"><button class="bt p" data-cierra>Aceptar</button></div></dialog>
 <dialog id="dInfo"><div class="dh">Cómo funciona</div><div class="db">
   <h4>Qué hace</h4><p>Es la página de LuiLab: quiénes somos, nuestras apps y cómo contactarnos.</p>
   <h4>Cómo usar</h4><p>Toca un botón para abrir su sección y Aceptar para volver.</p>
-  <div class="solo-ed"><h4>Editar</h4><p>El lápiz activa la edición: toca un botón para cambiarlo, ✕ para borrarlo y + para agregar. En Proyectos puedes editar, borrar o agregar apps. Toca el título o la bajada para reescribirlos.</p><p>Los cambios quedan solo en este navegador.</p></div>
   <h4>Firma</h4><p>La placa LuiLab se graba al entrar, cada 1 minuto, al volver a esta pestaña y al cerrar una sección. Tócala para repetirla.</p>
   <h4>Tema</h4><p>El botón ◐ alterna Claro, Oscuro y Automático.</p>
   <h4>Privacidad</h4><p>El tema elegido se guarda solo en este navegador. No se envía nada.</p>
-  <h4>Versión</h4><p>1.1 · LuiLab</p></div>
-  <div class="df"><button class="bt solo-ed" id="bReset">Restaurar original</button><button class="bt p" data-cierra>Aceptar</button></div></dialog>
-<div id="toast"><span id="tM"></span><button id="tU" hidden>Deshacer</button></div>
-<script src="app.js?v=2"></script>
+  <h4>Versión</h4><p>1.2 · LuiLab</p></div>
+  <div class="df"><button class="bt p" data-cierra>Aceptar</button></div></dialog>
+<div id="toast"><span id="tM"></span></div>
+<script src="sims.js?v=3"></script>
+<script src="app.js?v=3"></script>
 <noscript><p style="padding:20px;text-align:center">Activa JavaScript para ver el menú, o escríbenos a c.luimi@gmail.com.</p></noscript>
 </body>
 </html>
