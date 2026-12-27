@@ -62,7 +62,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 <button role="tab" data-t="colores" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="10" r="5"/><circle cx="15" cy="14" r="5"/></svg>Colores</button>
 <button role="tab" data-t="tiempo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tiempo</button>
 </div></div>
-<script>
+<script src="../progreso.js"></script><script>
 const $=i=>document.getElementById(i);
 const PAL={salvia:['#6FAE92','#B9D9C4','#F2E7B8','#FFFFFF','#8FC7AE'],niebla:['#8FB0D0','#C7D9EA','#E9D9F0','#FFFFFF','#A9C3DE'],arena:['#D9A96B','#F0D3A4','#C98F6F','#FFFFFF','#E8BE86']};
 const O={p:'salvia',mov:1,son:0,vol:.35,est:'campana',forma:'arena',tab:'botella'};
@@ -171,4 +171,5 @@ document.body.dataset.p=O.p;$('pal').value=O.p;$('mov').value=String(O.mov);$('s
 document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===O.tab));
 addEventListener('resize',size);size();acc();requestAnimationFrame(loop);
 window.__c={O,T,P:()=>P,agitar,onda,tono,shaker,setAC:a=>{AC=a;MASTER=null}};
-</script></body></html>
+</script><script>LL.ultimo('calma');</script>
+</body></html>

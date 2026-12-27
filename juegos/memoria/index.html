@@ -24,7 +24,7 @@
 <div id="tab"></div><div class="msg" id="msg"></div>
 <p class="nota">Da vuelta dos cartas: si son iguales, se quedan. Sin tiempo: juega a tu ritmo.</p>
 </div>
-<script>
+<script src="../progreso.js"></script><script>
 const $=i=>document.getElementById(i);const SIM=['🌳','🦙','🌸','⭐','🐧','🌙','🍎','🐢','🦋','🌵','🐟','🔔'];
 let cartas,abiertas,intentos,pares,bloq;
 function ini(){const n=+$('niv').value;const s=SIM.slice(0,n);cartas=[...s,...s].sort(()=>Math.random()-.5);abiertas=[];intentos=0;pares=0;bloq=false;$('msg').textContent='';
@@ -38,4 +38,5 @@ function voltear(i,b){if(bloq||b.classList.contains('v'))return;b.classList.add(
   else{bloq=true;setTimeout(()=>{x.classList.remove('v');y.classList.remove('v');abiertas=[];bloq=false},window.__rapido?0:900)}
   act()}}
 $('nuevo').onclick=ini;$('niv').onchange=ini;window.__m={get c(){return cartas}};ini();
-</script></body></html>
+</script><script>LL.jugando('memoria');</script>
+</body></html>

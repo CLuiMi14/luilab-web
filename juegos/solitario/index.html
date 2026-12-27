@@ -93,7 +93,7 @@ button:disabled{opacity:.4}
 <div id="info"><span id="mov"></span><span id="tm">0:00</span><span id="pt"></span><span id="ac"></span></div>
 <div id="board"><div id="win"><h2>¡Ganaste!</h2><div id="winTxt"></div><button id="otra">Jugar otra vez</button></div></div>
 </div>
-<script>
+<script src="../progreso.js"></script><script>
 const PALOS=['♠','♥','♦','♣'],ROJO=[0,1,1,0],RANGO=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const B=document.getElementById('board');
 const O={f:'g',m:'1',juego:'n',acum:'1',draw:1,bank:0,base:0};
@@ -248,4 +248,5 @@ $('otra').onclick=nuevo;
 addEventListener('resize',()=>{layout();render()});
 window.__t={get st(){return st},mover,robar,auto,nuevo};
 nuevo();
-</script></body></html>
+</script><script>LL.jugando('solitario');</script>
+</body></html>
