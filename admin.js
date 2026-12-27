@@ -3,7 +3,7 @@
 (function(){'use strict';
 var API='https://api.github.com/repos/CLuiMi14/luilab-web/',K='luilab_admin';
 var $=function(i){return document.getElementById(i)},token=null,C=null,sha=null,sucio=false,fallos=0,espera=0;
-var ICONOS=['cubo','persona','chispa','sobre','pregunta','escudo','codigo','estrella'];
+var ICONOS=['cubo','persona','chispa','sobre','pregunta','escudo','codigo','cartas','estrella'];
 function el(t,c,x,p){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;if(p)p.appendChild(e);return e}
 function msg(t){$('msg').textContent=t}
 function b64(u){var s='';for(var i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}

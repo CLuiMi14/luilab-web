@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Sudoku · LuiLab</title>
+<meta name="description" content="Sudoku de LuiLab con tres niveles, notas y pistas. Gratis y sin registro.">
+<meta name="theme-color" content="#0B1530"><link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../juegos.css">
+<style>
+#g{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;border:3px solid #fff;border-radius:8px;overflow:hidden;background:var(--fondo2)}
+.c{display:grid;place-items:center;position:relative;border:1px solid rgba(255,255,255,.15);font-size:clamp(18px,6vw,28px);cursor:pointer;color:#fff}
+.c:nth-child(3n){border-right:2px solid rgba(255,255,255,.6)}.c:nth-child(9n){border-right:0}
+.c:nth-child(n+19):nth-child(-n+27),.c:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid rgba(255,255,255,.6)}
+.c.fijo{font-weight:800;background:rgba(255,255,255,.07)}
+.c:not(.fijo){color:var(--acc)}
+.c.rel{background:rgba(233,169,58,.12)}.c.mismo{background:rgba(233,169,58,.3)}.c.sel{background:rgba(233,169,58,.5);color:#fff}
+.c.mal{color:var(--mal)!important}
+.c .nt{position:absolute;inset:1px;display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(7px,2.2vw,10px);color:var(--tx2);line-height:1;text-align:center;align-items:center;font-weight:400}
+#pad{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+#pad button{padding:0;min-height:48px;font-size:20px;position:relative}
+#pad button small{position:absolute;right:4px;bottom:1px;font-size:9px;opacity:.6;font-weight:400}
+</style></head><body><div id="app">
+<header><a id="volver" href="../../" aria-label="Volver a LuiLab">←</a><h1>Sudoku</h1><select id="niv" aria-label="Nivel"><option value="40">Fácil</option><option value="32" selected>Medio</option><option value="27">Difícil</option></select><button id="nuevo" class="pri">Nuevo</button></header>
+<div id="g" role="grid" aria-label="Tablero de sudoku"></div>
+<div id="pad"></div>
+<div class="fila"><button id="nota">✎ Notas</button><button id="bor">Borrar</button><button id="des">Deshacer</button><button id="pis">Pista</button></div>
+<div class="msg" id="msg"></div>
+<p class="nota">Cada fila, columna y cuadro de 3×3 debe llevar los números del 1 al 9 sin repetir. Sin tiempo ni puntaje.</p>
+</div>
+<script>
+const $=i=>document.getElementById(i);let sol,ini,cur,nts,sel=-1,modoN=false,hist=[];
+function peers(i){const r=i/9|0,c=i%9,b=(r/3|0)*3*9+(c/3|0)*3,s=new Set();for(let k=0;k<9;k++){s.add(r*9+k);s.add(k*9+c);s.add(b+(k/3|0)*9+k%3)}s.delete(i);return s}
+const PE=Array.from({length:81},(_,i)=>peers(i));
+function cand(g,i){const u=new Set();PE[i].forEach(j=>{if(g[j])u.add(g[j])});const o=[];for(let n=1;n<=9;n++)if(!u.has(n))o.push(n);return o}
+function contar(g,lim){let best=-1,bc=null;for(let i=0;i<81;i++)if(!g[i]){const c=cand(g,i);if(!c.length)return 0;if(!bc||c.length<bc.length){bc=c;best=i;if(c.length==1)break}}
+ if(best<0)return 1;let n=0;for(const v of bc){g[best]=v;n+=contar(g,lim-n);g[best]=0;if(n>=lim)break}return n}
+function llena(g){let best=-1,bc=null;for(let i=0;i<81;i++)if(!g[i]){const c=cand(g,i);if(!c.length)return false;if(!bc||c.length<bc.length){bc=c;best=i}}
+ if(best<0)return true;bc.sort(()=>Math.random()-.5);for(const v of bc){g[best]=v;if(llena(g))return true}g[best]=0;return false}
+function nuevo(){const full=Array(81).fill(0);llena(full);sol=full.slice();const g=full.slice(),objetivo=+$('niv').value;
+ const orden=[...Array(81).keys()].sort(()=>Math.random()-.5);let pistas=81;
+ for(const i of orden){if(pistas<=objetivo)break;const v=g[i];g[i]=0;if(contar(g.slice(),2)!==1)g[i]=v;else pistas--}
+ ini=g.slice();cur=g.slice();nts=Array.from({length:81},()=>new Set());sel=-1;hist=[];$('msg').textContent='';render()}
+function render(){const t=$('g');t.innerHTML='';const sv=sel>=0?cur[sel]:0;
+ for(let i=0;i<81;i++){const d=document.createElement('div');d.className='c';d.setAttribute('role','gridcell');
+  if(ini[i])d.classList.add('fijo');if(i==sel)d.classList.add('sel');else if(sel>=0&&PE[sel].has(i))d.classList.add('rel');
+  if(sv&&cur[i]==sv&&i!=sel)d.classList.add('mismo');
+  if(cur[i]&&[...PE[i]].some(j=>cur[j]==cur[i]))d.classList.add('mal');
+  if(cur[i])d.textContent=cur[i];else if(nts[i].size){const n=document.createElement('div');n.className='nt';for(let k=1;k<=9;k++){const s=document.createElement('span');s.textContent=nts[i].has(k)?k:'';n.append(s)}d.append(n)}
+  d.onclick=()=>{sel=i;render()};t.append(d)}
+ // fin
+ if(cur.every((v,i)=>v===sol[i])){$('msg').textContent='¡Lo lograste! Sudoku completo.'}}
+function guarda(){hist.push([cur.slice(),nts.map(s=>new Set(s))]);if(hist.length>200)hist.shift()}
+function poner(n){if(sel<0||ini[sel])return;guarda();
+ if(modoN&&n){if(cur[sel]){render();return}nts[sel].has(n)?nts[sel].delete(n):nts[sel].add(n)}
+ else{cur[sel]=n;nts[sel].clear();if(n)PE[sel].forEach(j=>nts[j].delete(n))}render()}
+const pad=$('pad');for(let n=1;n<=9;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>poner(n);pad.append(b)}
+$('bor').onclick=()=>poner(0);
+$('nota').onclick=()=>{modoN=!modoN;$('nota').textContent='✎ Notas'+(modoN?' ✓':'')};
+$('des').onclick=()=>{const h=hist.pop();if(h){cur=h[0];nts=h[1];render()}};
+$('pis').onclick=()=>{let i=sel>=0&&!ini[sel]&&cur[sel]!==sol[sel]?sel:cur.findIndex((v,k)=>v!==sol[k]);if(i<0)return;guarda();cur[i]=sol[i];nts[i].clear();sel=i;render()};
+$('nuevo').onclick=nuevo;$('niv').onchange=nuevo;
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='9')poner(+e.key);else if(e.key==='Backspace'||e.key==='Delete')poner(0);else if(sel>=0){const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(m&&sel+m>=0&&sel+m<81){sel+=m;render()}}});
+window.__s={nuevo,get sol(){return sol},get cur(){return cur},get ini(){return ini},contar};
+nuevo();
+</script></body></html>

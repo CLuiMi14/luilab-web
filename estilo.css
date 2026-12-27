@@ -115,3 +115,6 @@ a.bt{display:inline-flex;align-items:center;text-decoration:none}[hidden]{displa
 .sim li b{color:var(--acc);font-size:13px;text-transform:uppercase;flex:none}
 .nota{font-size:13px;color:var(--tx2);margin-top:8px!important}
 @media (min-width:900px){.fcols{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}.gal{overflow:visible}.gal figure{flex:1 1 0;min-width:0}#dFicha .db{font-size:20px;padding-left:28px;padding-right:28px}#dFicha .dh{font-size:30px;padding-left:28px}}
+
+.apps .gh{grid-column:1/-1;margin:14px 0 0;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.apps .gh:first-child{margin-top:0}
