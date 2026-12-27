@@ -17,7 +17,7 @@
 <header><a id="volver" href="../../" aria-label="Volver a LuiLab">←</a><h1>Trivia</h1></header>
 <div class="panel" id="pan"></div>
 </div>
-<script>
+<script src="../progreso.js"></script><script>
 const Q={
 'Chile':[
 ['¿Cuál es la capital de Chile?',['Santiago','Valparaíso','Concepción','La Serena'],0],
@@ -65,4 +65,5 @@ function pregunta(k){const p=pr[ix],c=$('pan');bloq=false;
   const s=$('sig');s.style.display='';s.textContent=ix+1<pr.length?'Siguiente':'Ver resultado';s.onclick=()=>{ix++;ix<pr.length?pregunta(k):fin(k)}};$('ops').append(b)})}
 function fin(k){$('pan').innerHTML='<h2 style="margin-top:0">Terminaste</h2><p style="font-size:20px">Acertaste <b>'+ok+'</b> de '+pr.length+'.</p><p class="nota">'+(ok>=8?'¡Muy bien!':ok>=5?'Buen trabajo. Puedes repetir y mejorar.':'Cada intento enseña algo. ¡Vuelve a probar!')+'</p><div class="fila" style="margin-top:10px"><button class="pri" id="otra">Otra vez</button><button id="tema">Cambiar de tema</button></div>';$('otra').onclick=()=>empezar(k);$('tema').onclick=menu}
 window.__t={Q,empezar};menu();
-</script></body></html>
+</script><script>LL.jugando('trivia');</script>
+</body></html>

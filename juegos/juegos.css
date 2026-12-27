@@ -15,3 +15,4 @@ button:disabled{opacity:.4}
 .fila>*{flex:1}
 .nota{font-size:13px;color:var(--tx2);margin:0}
 .msg{min-height:22px;text-align:center;font-weight:600}
+.cmp{white-space:pre-line;background:rgba(0,0,0,.3);border-radius:12px;padding:10px;font-size:14px;margin:8px 0;user-select:text}
