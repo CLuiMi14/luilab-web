@@ -15,6 +15,12 @@
    "k": "apps"
   },
   {
+   "n": "Juegos",
+   "i": "cartas",
+   "t": "Juegos sencillos para pasar el rato, que también muestran lo que se puede hacer con tecnología. Sin cuenta y sin registro: todo queda en tu equipo.",
+   "k": "juegos"
+  },
+  {
    "n": "Quiénes somos",
    "i": "persona",
    "t": "En LuiLab creamos soluciones tecnológicas para el día a día: ordenar tus gastos, seguir tu rutina o salir de una reunión con los acuerdos claros.\n\nPartimos de un problema real y lo convertimos en una herramienta simple.\n\n• Simple: se entiende a la primera.\n• Tuya: tus registros se guardan en tu equipo.\n• Viva: mejora con lo que nos cuentas.\n\n¿Hay algo que te quita tiempo todos los días? Cuéntanos y busquemos la solución.",
@@ -23,7 +29,7 @@
   {
    "n": "Novedades",
    "i": "chispa",
-   "t": "## Diciembre 2026\n• Estrenamos esta página, con cinco de nuestras apps en un solo lugar.\n• Ya puedes usar Mi Rutina, Mis Gastos, AyuNova, Gramo a Gramo y Pautea.\n• AyuNova sumó su política de privacidad.\n\n¿Qué te gustaría ver después? Escríbenos desde Contacto."
+   "t": "## Diciembre 2026\n• Nueva sección Juegos, con el Solitario clásico.\n• Estrenamos esta página, con cinco de nuestras apps en un solo lugar.\n• Ya puedes usar Mi Rutina, Mis Gastos, AyuNova, Gramo a Gramo y Pautea.\n• AyuNova sumó su política de privacidad.\n\n¿Qué te gustaría ver después? Escríbenos desde Contacto."
   },
   {
    "n": "Contacto",
@@ -149,6 +155,14 @@
      "txt": "Ajustes y respaldo"
     }
    ]
+  }
+ ],
+ "juegos": [
+  {
+   "n": "Solitario",
+   "d": "El clásico Klondike con cartas LuiLab. Juega normal o con puntaje estilo Las Vegas, con mesa azul o verde bosque.",
+   "u": "juegos/solitario/",
+   "icono": "img/juego-solitario.svg"
   }
  ]
 }

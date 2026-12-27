@@ -10,3 +10,4 @@ Sitio estático, sin instalación ni compilación.
 - Todos los textos e imágenes están en `contenido.json` e `img/demo/`.
 - Se editan desde `admin.html`, que guarda directo en `main`. Antes de cambiar el repositorio, hacer `git pull` y no sobrescribir `contenido.json`.
 - `sims.js`: demostraciones pequeñas de cada proyecto.
+- `juegos/`: sección Juegos. Cada juego es una página independiente (hoy `juegos/solitario/`). Su ficha en el menú sale de `juegos` en `contenido.json`; esa lista se edita a mano (el mantenedor la conserva, pero no la muestra).
