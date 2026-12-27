@@ -29,7 +29,7 @@
   {
    "n": "Novedades",
    "i": "chispa",
-   "t": "## Diciembre 2026\n• Nueva sección Juegos, con el Solitario clásico y la Escoba.\n• Estrenamos esta página, con cinco de nuestras apps en un solo lugar.\n• Ya puedes usar Mi Rutina, Mis Gastos, AyuNova, Gramo a Gramo y Pautea.\n• AyuNova sumó su política de privacidad.\n\n¿Qué te gustaría ver después? Escríbenos desde Contacto."
+   "t": "## Diciembre 2026\n• Nueva sección Juegos, con el Solitario clásico la Escoba y el Rincón de calma.\n• Estrenamos esta página, con cinco de nuestras apps en un solo lugar.\n• Ya puedes usar Mi Rutina, Mis Gastos, AyuNova, Gramo a Gramo y Pautea.\n• AyuNova sumó su política de privacidad.\n\n¿Qué te gustaría ver después? Escríbenos desde Contacto."
   },
   {
    "n": "Contacto",
@@ -169,6 +169,12 @@
    "d": "La escoba de 15 con baraja española. Juega contra 1, 2 o 3 rivales del sistema. Las salas en línea con otras personas vendrán después.",
    "u": "juegos/escoba/",
    "icono": "img/juego-escoba.svg"
+  },
+  {
+   "n": "Rincón de calma",
+   "d": "Tres juegos sensoriales tranquilos: botella de calma, colores suaves y reloj de arena. Sin puntajes ni tiempos. Ayuda a relajarse; no es un tratamiento.",
+   "u": "juegos/calma/",
+   "icono": "img/juego-calma.svg"
   }
  ]
 }

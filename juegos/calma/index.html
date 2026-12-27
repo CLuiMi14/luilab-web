@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Rincón de calma · LuiLab</title>
+<meta name="description" content="Juegos sensoriales tranquilos de LuiLab: botella de calma, colores suaves y reloj de arena. Gratis, sin registro y sin puntajes.">
+<meta name="theme-color" content="#DDE7D8">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Roboto;src:url(../../fuentes/roboto.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#2F5A47;--bg1:#DDE7D8;--bg2:#C5D6C0;--card:rgba(255,255,255,.55)}
+body[data-p="niebla"]{--ink:#2F4A63;--bg1:#DDE6EE;--bg2:#C6D3E0}
+body[data-p="arena"]{--ink:#6B4F2A;--bg1:#F1E6D2;--bg2:#E6D4B6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;font-family:Roboto,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%;max-width:640px;margin:auto}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px}
+header h1{flex:1;margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
+.mini{width:34px;height:34px}
+button,select{font:inherit;font-size:15px;min-height:46px;border-radius:14px;border:0;padding:0 16px;background:var(--card);color:var(--ink);font-weight:600;touch-action:manipulation;cursor:pointer}
+button.pri{background:var(--ink);color:#fff}
+#panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 10px;font-size:13px}
+#panel[hidden]{display:none}
+#panel label{display:flex;flex-direction:column;gap:3px}
+#panel select{width:100%}
+#nota{grid-column:1/-1;margin:0;font-size:12px;opacity:.8}
+#zona{flex:1;position:relative;margin:0 10px;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.28);min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#ayuda{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:14px;opacity:.75;pointer-events:none}
+#tiempo{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:22px;font-weight:600;pointer-events:none}
+#acc{display:flex;gap:8px;padding:10px 12px 4px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:60px}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 10px 12px}
+#tabs button{min-height:56px;font-size:14px;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;line-height:1.15}
+#tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+#tabs svg{width:22px;height:22px}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px}
+.chk input{width:22px;height:22px}
+#info{position:absolute;inset:0;background:rgba(255,255,255,.93);padding:18px;overflow:auto;display:none;font-size:15px;line-height:1.5;z-index:5}
+#info.v{display:block}
+#volver{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--card);color:var(--ink);font-weight:700;font-size:20px;text-decoration:none;flex:none}
+</style></head><body data-p="salvia">
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="lg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#8d8b84"/><stop offset="1" stop-color="#4a4843"/></radialGradient>
+<symbol id="lb" viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" rx="27" fill="url(#lg)" stroke="#fff" stroke-width="7"/><path d="M33 25H45V59H66V71H33Z" fill="#1c1c1b" stroke="#52FF80" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div id="app">
+<header><a id="volver" href="../../" aria-label="Volver a LuiLab">←</a><h1><svg class="mini"><use href="#lb"/></svg>Rincón de calma</h1><button id="bi" aria-label="Información">i</button><button id="cfg">+ Ajustes</button></header>
+<div id="panel" hidden>
+<label>Colores<select id="pal"><option value="salvia">Salvia</option><option value="niebla">Niebla</option><option value="arena">Arena</option></select></label>
+<label>Movimiento<select id="mov"><option value="0.5">Muy suave</option><option value="1">Suave</option><option value="1.6">Medio</option></select></label>
+<label>Sonido<select id="son"><option value="0">Apagado</option><option value="1">Encendido</option></select></label>
+<label>Forma del tiempo<select id="for"><option value="arena">Reloj de arena</option><option value="circulo">Círculo</option></select></label>
+<label>Tipo de sonido<select id="est"><option value="campana">Campanas suaves</option><option value="cuenco">Cuenco</option><option value="arpa">Arpa suave</option></select></label>
+<label>Volumen<select id="vol"><option value="0.35">Bajo</option><option value="0.6">Medio</option><option value="1">Alto</option></select></label>
+<button id="oir">▶ Escuchar este sonido</button>
+<p id="nota">Sin puntajes ni tiempos. El sonido parte apagado.</p>
+</div>
+<div id="zona"><canvas id="cv"></canvas><div id="tiempo"></div><div id="ayuda"></div>
+<div id="info"><h3 style="margin-top:0">Rincón de calma</h3><p>Tres juegos tranquilos para relajarse y regularse. No hay ganar ni perder.</p><p><b>Botella:</b> agítala con el botón o con el dedo y mira caer los brillos.</p><p><b>Colores:</b> toca o desliza la pantalla.</p><p><b>Tiempo:</b> un reloj de arena (o un círculo que se achica): cuando la arena baja toda, terminó el tiempo.</p><p>Puedes bajar el movimiento, cambiar colores y encender el sonido en Ajustes.</p><p style="font-size:13px;opacity:.8">Ayuda a relajarse. No es un tratamiento ni reemplaza la atención de un profesional.</p><button id="cerrar" class="pri">Cerrar</button></div></div>
+<div id="acc"></div>
+<div id="tabs" role="tablist">
+<button role="tab" data-t="botella" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v3l-3 4v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V10l-3-4V3"/></svg>Botella</button>
+<button role="tab" data-t="colores" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="10" r="5"/><circle cx="15" cy="14" r="5"/></svg>Colores</button>
+<button role="tab" data-t="tiempo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tiempo</button>
+</div></div>
+<script>
+const $=i=>document.getElementById(i);
+const PAL={salvia:['#6FAE92','#B9D9C4','#F2E7B8','#FFFFFF','#8FC7AE'],niebla:['#8FB0D0','#C7D9EA','#E9D9F0','#FFFFFF','#A9C3DE'],arena:['#D9A96B','#F0D3A4','#C98F6F','#FFFFFF','#E8BE86']};
+const O={p:'salvia',mov:1,son:0,vol:.35,est:'campana',forma:'arena',tab:'botella'};
+try{Object.assign(O,JSON.parse(localStorage.getItem('ll_calma')||'{}'))}catch(e){}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches&&O.mov>1)O.mov=.5;
+const cv=$('cv'),cx=cv.getContext('2d');let W,H,dpr=1;
+function size(){dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);initBot()}
+function guardar(){try{localStorage.setItem('ll_calma',JSON.stringify(O))}catch(e){}}
+/* audio suave */
+let AC,MASTER;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+ if(AC&&!MASTER){MASTER=AC.createDynamicsCompressor();MASTER.threshold.value=-24;MASTER.ratio.value=6;const m=AC.createGain();m.gain.value=.9;MASTER.connect(m).connect(AC.destination)}
+ if(AC&&AC.state==='suspended')AC.resume();return AC}
+const NOTAS=[261.6,293.7,329.6,392,440,523.3];
+const BAJAS=[130.8,146.8,164.8,196,220,261.6];
+function parcial(a,f,dur,g,tipo,ini,filtro){const t=a.currentTime+(ini||0),o=a.createOscillator(),v=a.createGain();o.type=tipo;o.frequency.value=f;
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+(tipo==='triangle'?.015:.09));v.gain.exponentialRampToValueAtTime(.0006,t+dur);
+ let n=o;if(filtro){const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=filtro;o.connect(lp);n=lp}
+ n.connect(v).connect(MASTER);o.start(t);o.stop(t+dur+.1)}
+function tono(f,dur,g,ini){if(!O.son)return;const a=audio();if(!a)return;const k=.11*g*O.vol;
+ if(O.est==='cuenco'){const b=f/2;dur=Math.max(dur,4);parcial(a,b,dur,k,'sine',ini);parcial(a,b*1.004,dur,k*.8,'sine',ini);parcial(a,b*2.76,dur*.7,k*.28,'sine',ini);parcial(a,b*5.4,dur*.4,k*.1,'sine',ini)}
+ else if(O.est==='arpa'){parcial(a,f,Math.min(dur,2),k*1.1,'triangle',ini,1800);parcial(a,f*2,1,k*.2,'sine',ini)}
+ else{parcial(a,f,dur,k,'sine',ini);parcial(a,f*2,dur*.6,k*.12,'sine',ini)}}
+function nota(){const ar=O.est==='cuenco'?BAJAS:NOTAS;return ar[(Math.random()*ar.length)|0]*(O.est==='cuenco'?2:1)}
+function shaker(){if(!O.son)return;const a=audio();if(!a)return;const t=a.currentTime,n=a.createBufferSource(),len=a.sampleRate*1.2,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);n.buffer=buf;
+ const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.8;const v=a.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.05*O.vol,t+.15);v.gain.exponentialRampToValueAtTime(.0005,t+1.1);
+ n.connect(bp).connect(v).connect(MASTER);n.start(t)}
+/* ---------- Botella ---------- */
+let P=[],jar;
+function initBot(){const w=Math.min(W*.62,300),h=Math.min(H*.78,430);jar={x:(W-w)/2,y:(H-h)/2+8,w,h,r:Math.min(36,w/4)};
+ const col=PAL[O.p];P=[];for(let i=0;i<110;i++)P.push({x:jar.x+14+Math.random()*(jar.w-28),y:jar.y+jar.h-14-Math.random()*40,vx:0,vy:0,s:2.5+Math.random()*4.5,c:col[i%col.length],a:.6+Math.random()*.4})}
+function agitar(){P.forEach(p=>{p.vx+=(Math.random()-.5)*7*O.mov;p.vy+=(-Math.random()*8-2)*O.mov});shaker();tono(NOTAS[1],2.2,.7)}
+function stepBot(){const g=.035*O.mov;P.forEach(p=>{p.vy+=g;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;
+  const l=jar.x+p.s,r=jar.x+jar.w-p.s,t=jar.y+p.s+6,b=jar.y+jar.h-p.s-4;
+  if(p.x<l){p.x=l;p.vx*=-.4}if(p.x>r){p.x=r;p.vx*=-.4}if(p.y<t){p.y=t;p.vy*=-.3}if(p.y>b){p.y=b;p.vy*=-.2;p.vx*=.9}})}
+function drawBot(){const col=PAL[O.p];
+ cx.fillStyle='rgba(255,255,255,.22)';rr(jar.x,jar.y,jar.w,jar.h,jar.r);cx.fill();
+ P.forEach(p=>{cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.fill()});cx.globalAlpha=1;
+ cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=3;rr(jar.x,jar.y,jar.w,jar.h,jar.r);cx.stroke();
+ cx.fillStyle=getComputedStyle(document.body).getPropertyValue('--ink');cx.globalAlpha=.85;rr(jar.x+jar.w*.2,jar.y-18,jar.w*.6,20,8);cx.fill();cx.globalAlpha=1}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+/* ---------- Colores ---------- */
+let R=[],ult=0;
+function onda(x,y){const col=PAL[O.p];R.push({x,y,r:6,m:(60+Math.random()*60)*(O.mov<1?.8:1),a:0,c:col[(Math.random()*col.length)|0]});if(R.length>36)R.shift();
+ tono(nota()/(Math.random()<.35&&O.est!=='cuenco'?2:1),2.4,.7)}
+function stepCol(){R.forEach(o=>{o.a+=.006*O.mov;o.r+=(o.m-o.r)*.012*O.mov});R=R.filter(o=>o.a<1)}
+function drawCol(){R.forEach(o=>{const al=(1-o.a)*.95;const g=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);g.addColorStop(0,o.c);g.addColorStop(.7,o.c);g.addColorStop(1,"rgba(255,255,255,0)");cx.globalAlpha=al;cx.fillStyle=g;cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.fill()});cx.globalAlpha=1}
+/* ---------- Tiempo ---------- */
+const T={dur:180,rest:180,run:false,t0:0,fin:false,ver:true};
+function stepTim(now){if(T.run){const dt=(now-T.t0)/1000;T.t0=now;T.rest=Math.max(0,T.rest-dt);if(T.rest<=0&&!T.run0){T.run=false;T.fin=true;tono(523.3,3,1);tono(392,3.5,1,.7);acc()}}}
+function drawTim(now){const f=T.rest/T.dur,col=PAL[O.p];
+ if(O.forma==='arena')arena(f,col,now);else circulo(f,col,now);
+ $('tiempo').textContent=T.ver?(T.fin?'Listo':(Math.floor(T.rest/60)+':'+String(Math.floor(T.rest%60)).padStart(2,'0'))):(T.fin?'Terminó el tiempo':'')}
+function circulo(f,col,now){const cxm=W/2,cym=H/2,R0=Math.min(W,H)*.36;
+ cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.arc(cxm,cym,R0,0,7);cx.fill();
+ const pul=T.fin?1+Math.sin(now/700)*.04:1;cx.fillStyle=col[0];cx.globalAlpha=.9;cx.beginPath();cx.moveTo(cxm,cym);cx.arc(cxm,cym,R0*pul,-Math.PI/2,-Math.PI/2+Math.PI*2*f,false);cx.closePath();cx.fill();cx.globalAlpha=1;
+ cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=4;cx.beginPath();cx.arc(cxm,cym,R0,0,7);cx.stroke()}
+function arena(f,col,now){const m=W/2,c=H/2+10,w=Math.min(W*.62,260),h=Math.min(H*.7,w*1.7),t=c-h/2,b=c+h/2,hw=w/2,nk=5;
+ const poly=pts=>{cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath()};
+ // vidrio
+ cx.fillStyle='rgba(255,255,255,.28)';poly([[m-hw,t],[m+hw,t],[m+nk,c],[m+hw,b],[m-hw,b],[m-nk,c]]);cx.fill();
+ // arena arriba: queda f
+ const ht=(h/2)*f;if(ht>0.5){const y=c-ht,wy=nk+(hw-nk)*(ht/(h/2));cx.fillStyle=col[0];cx.globalAlpha=.95;poly([[m-wy,y],[m+wy,y],[m+nk,c],[m-nk,c]]);cx.fill()}
+ // arena abajo: 1-f
+ const hb=(h/2)*(1-f);if(hb>0.5){const y=b-hb,wy=nk+(hw-nk)*(hb/(h/2));cx.fillStyle=col[0];cx.globalAlpha=.95;poly([[m-hw,b],[m+hw,b],[m+wy,y],[m-wy,y]]);cx.fill()}
+ // hilo de arena
+ if(T.run&&f>0){cx.globalAlpha=.9;cx.strokeStyle=col[0];cx.lineWidth=3;cx.setLineDash([2,5]);cx.lineDashOffset=-now/30;cx.beginPath();cx.moveTo(m,c);cx.lineTo(m,b-hb);cx.stroke();cx.setLineDash([])}
+ cx.globalAlpha=1;cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=4;cx.lineJoin='round';poly([[m-hw,t],[m+hw,t],[m+nk,c],[m+hw,b],[m-hw,b],[m-nk,c]]);cx.stroke();
+ cx.fillStyle='rgba(255,255,255,.95)';cx.fillRect(m-hw-8,t-8,w+16,8);cx.fillRect(m-hw-8,b,w+16,8)}
+/* ---------- bucle ---------- */
+let last=0;
+function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
+ cx.clearRect(0,0,W,H);
+ if(O.tab==='botella'){stepBot();drawBot()}else if(O.tab==='colores'){stepCol();drawCol()}else{stepTim(now);drawTim(now)}}
+/* ---------- interacción ---------- */
+let down=false,px=0,py=0;
+cv.addEventListener('pointerdown',e=>{down=true;const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;cv.setPointerCapture(e.pointerId);if(O.tab==='colores'){onda(px,py);ult=performance.now()}});
+cv.addEventListener('pointermove',e=>{if(!down)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,dx=x-px,dy=y-py;px=x;py=y;
+ if(O.tab==='botella'){P.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<90){const k=(1-d/90)*.12*O.mov;p.vx+=dx*k;p.vy+=dy*k}})}
+ else if(O.tab==='colores'){const n=performance.now();if(n-ult>140){onda(x,y);ult=n}}});
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>down=false));
+/* ---------- controles ---------- */
+function acc(){const a=$('acc');a.innerHTML='';
+ if(O.tab==='botella'){$('ayuda').textContent='Desliza el dedo dentro de la botella';const b=document.createElement('button');b.className='pri';b.textContent='Agitar suave';b.onclick=agitar;const n=document.createElement('button');n.textContent='Dejar caer';n.onclick=()=>P.forEach(p=>{p.vx*=.3;p.vy*=.3});a.append(b,n)}
+ else if(O.tab==='colores'){$('ayuda').textContent='Toca o desliza la pantalla';const b=document.createElement('button');b.textContent='Limpiar';b.onclick=()=>R=[];a.append(b)}
+ else{$('ayuda').textContent=O.forma==='arena'?'La arena baja: cuando se vacía arriba, terminó el tiempo':'El círculo se achica: cuando desaparece, terminó el tiempo';
+  const s=document.createElement('select');[['1 minuto',60],['3 minutos',180],['5 minutos',300],['10 minutos',600]].forEach(([n,v])=>{const o=document.createElement('option');o.value=v;o.textContent=n;if(+v===T.dur)o.selected=true;s.append(o)});
+  s.onchange=()=>{T.dur=T.rest=+s.value;T.run=false;T.fin=false};
+  const b=document.createElement('button');b.className='pri';b.textContent=T.run?'Pausar':(T.fin||T.rest<=0?'Otra vez':'Iniciar');
+  b.onclick=()=>{if(T.fin||T.rest<=0){T.rest=T.dur;T.fin=false}T.run=!T.run;T.t0=performance.now();acc()};
+  const c=document.createElement('label');c.className='chk';c.innerHTML='<input type="checkbox"'+(T.ver?' checked':'')+'> Ver minutos';c.firstChild.onchange=e=>T.ver=e.target.checked;
+  a.append(s,b,c)}}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{O.tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('tiempo').textContent='';guardar();acc()});
+$('cfg').onclick=()=>{const p=$('panel');p.hidden=!p.hidden;$('cfg').textContent=p.hidden?'+ Ajustes':'− Ajustes';setTimeout(size,0)};
+$('bi').onclick=()=>$('info').classList.add('v');$('cerrar').onclick=()=>$('info').classList.remove('v');
+$('pal').onchange=()=>{O.p=$('pal').value;document.body.dataset.p=O.p;initBot();guardar()};
+$('mov').onchange=()=>{O.mov=+$('mov').value;guardar()};
+$('son').onchange=()=>{O.son=+$('son').value;if(O.son){audio();tono(NOTAS[2],1.5,1)}guardar()};
+$('for').onchange=()=>{O.forma=$('for').value;guardar();acc()};
+$('est').onchange=()=>{O.est=$('est').value;guardar();oir()};
+function oir(){if(!O.son){$('son').value='1';O.son=1;guardar()}audio();const ar=O.est==='cuenco'?BAJAS.map(x=>x*2):NOTAS;[0,2,4].forEach((i,k)=>tono(ar[i],3,1,k*.9))}
+$('oir').onclick=oir;
+$('vol').onchange=()=>{O.vol=+$('vol').value;tono(NOTAS[2],1.2,1);guardar()};
+document.body.dataset.p=O.p;$('pal').value=O.p;$('mov').value=String(O.mov);$('son').value=String(O.son);$('vol').value=String(O.vol);$('est').value=O.est;$('for').value=O.forma;
+document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===O.tab));
+addEventListener('resize',size);size();acc();requestAnimationFrame(loop);
+window.__c={O,T,P:()=>P,agitar,onda,tono,shaker,setAC:a=>{AC=a;MASTER=null}};
+</script></body></html>
