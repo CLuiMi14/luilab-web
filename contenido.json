@@ -162,19 +162,57 @@
    "n": "Solitario",
    "d": "El clásico Klondike con cartas LuiLab. Juega normal o con puntaje estilo Las Vegas, con mesa azul o verde bosque.",
    "u": "juegos/solitario/",
-   "icono": "img/juego-solitario.svg"
+   "icono": "img/juego-solitario.svg",
+   "cat": "Cartas"
   },
   {
    "n": "Escoba",
    "d": "La escoba de 15 con baraja española. Juega contra 1, 2 o 3 rivales del sistema. Las salas en línea con otras personas vendrán después.",
    "u": "juegos/escoba/",
-   "icono": "img/juego-escoba.svg"
+   "icono": "img/juego-escoba.svg",
+   "cat": "Cartas"
+  },
+  {
+   "n": "Sudoku",
+   "d": "El clásico de números, con tres niveles, notas y pistas. Cada partida es nueva.",
+   "u": "juegos/sudoku/",
+   "icono": "img/juego-sudoku.svg",
+   "cat": "Lógica"
+  },
+  {
+   "n": "2048",
+   "d": "Desliza y une números iguales hasta llegar al 2048.",
+   "u": "juegos/2048/",
+   "icono": "img/juego-2048.svg",
+   "cat": "Lógica"
+  },
+  {
+   "n": "Memoria",
+   "d": "Encuentra las parejas. Tres tamaños y sin apuro.",
+   "u": "juegos/memoria/",
+   "icono": "img/juego-memoria.svg",
+   "cat": "Lógica"
+  },
+  {
+   "n": "Trivia",
+   "d": "Preguntas de Chile, ciencias y cultura general. Diez por partida, sin tiempo.",
+   "u": "juegos/trivia/",
+   "icono": "img/juego-trivia.svg",
+   "cat": "Conocimiento"
+  },
+  {
+   "n": "Adivina la palabra",
+   "d": "Descubre la palabra letra por letra: animales, cuerpo humano, ciencias o Chile.",
+   "u": "juegos/palabra/",
+   "icono": "img/juego-palabra.svg",
+   "cat": "Conocimiento"
   },
   {
    "n": "Rincón de calma",
    "d": "Tres juegos sensoriales tranquilos: botella de calma, colores suaves y reloj de arena. Sin puntajes ni tiempos. Ayuda a relajarse; no es un tratamiento.",
    "u": "juegos/calma/",
-   "icono": "img/juego-calma.svg"
+   "icono": "img/juego-calma.svg",
+   "cat": "Calma y autorregulación"
   }
  ]
 }

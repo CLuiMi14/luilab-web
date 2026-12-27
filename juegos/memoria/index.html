@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Memoria · LuiLab</title>
+<meta name="description" content="Juego de memoria de LuiLab: encuentra las parejas. Gratis y sin registro.">
+<meta name="theme-color" content="#0B1530"><link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../juegos.css">
+<style>
+#tab{display:grid;gap:8px;grid-template-columns:repeat(var(--cols),1fr)}
+.k{aspect-ratio:3/4;perspective:600px;cursor:pointer;background:none;border:0;padding:0;min-height:0}
+.k i{position:absolute;inset:0;border-radius:10px;border:2px solid #fff;backface-visibility:hidden;transition:transform .35s;display:grid;place-items:center}
+.k{position:relative}
+.k .b{background:var(--fondo2)}
+.k .b svg{width:62%}
+.k .f{background:#F4F1EA;transform:rotateY(180deg);font-size:clamp(26px,9vw,44px);font-style:normal}
+.k.v .b{transform:rotateY(180deg)}.k.v .f{transform:none}
+.k.ok .f{background:#CFEBDD;border-color:var(--ok)}
+.pun{display:flex;gap:8px}.pun div{flex:1;text-align:center;padding:8px;font-size:13px;color:var(--tx2)}.pun b{display:block;font-size:20px;color:#fff}
+</style></head><body><div id="app">
+<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="lg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#8d8b84"/><stop offset="1" stop-color="#4a4843"/></radialGradient>
+<symbol id="lb" viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" rx="27" fill="url(#lg)" stroke="#fff" stroke-width="7"/><path d="M33 25H45V59H66V71H33Z" fill="#1c1c1b" stroke="#52FF80" stroke-width="2.4" stroke-linejoin="round"/><path d="M68 62L80 38" stroke="#52FF80" stroke-width="1.6" stroke-linecap="round"/></symbol></defs></svg>
+<header><a id="volver" href="../../" aria-label="Volver a LuiLab">←</a><h1>Memoria</h1><select id="niv" aria-label="Nivel"><option value="6">Fácil (12)</option><option value="8" selected>Medio (16)</option><option value="10">Difícil (20)</option></select><button id="nuevo" class="pri">Nuevo</button></header>
+<div class="pun"><div class="panel">Intentos<b id="i">0</b></div><div class="panel">Parejas<b id="pa">0</b></div></div>
+<div id="tab"></div><div class="msg" id="msg"></div>
+<p class="nota">Da vuelta dos cartas: si son iguales, se quedan. Sin tiempo: juega a tu ritmo.</p>
+</div>
+<script>
+const $=i=>document.getElementById(i);const SIM=['🌳','🦙','🌸','⭐','🐧','🌙','🍎','🐢','🦋','🌵','🐟','🔔'];
+let cartas,abiertas,intentos,pares,bloq;
+function ini(){const n=+$('niv').value;const s=SIM.slice(0,n);cartas=[...s,...s].sort(()=>Math.random()-.5);abiertas=[];intentos=0;pares=0;bloq=false;$('msg').textContent='';
+ const t=$('tab');t.style.setProperty('--cols',cartas.length==12?3:4);t.innerHTML='';
+ cartas.forEach((c,i)=>{const b=document.createElement('button');b.className='k';b.setAttribute('aria-label','Carta '+(i+1));b.innerHTML='<i class="b"><svg viewBox="0 0 100 100"><use href="#lb"/></svg></i><i class="f">'+c+'</i>';b.onclick=()=>voltear(i,b);t.append(b)});
+ act()}
+function act(){$('i').textContent=intentos;$('pa').textContent=pares+'/'+cartas.length/2}
+function voltear(i,b){if(bloq||b.classList.contains('v'))return;b.classList.add('v');abiertas.push([i,b]);
+ if(abiertas.length==2){intentos++;const [[a,x],[c,y]]=abiertas;
+  if(cartas[a]===cartas[c]){x.classList.add('ok');y.classList.add('ok');pares++;abiertas=[];if(pares==cartas.length/2)$('msg').textContent='¡Encontraste todas las parejas en '+intentos+' intentos!'}
+  else{bloq=true;setTimeout(()=>{x.classList.remove('v');y.classList.remove('v');abiertas=[];bloq=false},window.__rapido?0:900)}
+  act()}}
+$('nuevo').onclick=ini;$('niv').onchange=ini;window.__m={get c(){return cartas}};ini();
+</script></body></html>

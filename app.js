@@ -14,7 +14,7 @@ function render(){var m=$('menu');m.innerHTML='';
  C.items.forEach(function(it,ix){var b=el('button','btn');b.style.setProperty('--n',ix);b.innerHTML=svg(it.i);b.appendChild(el('span','',it.n));b.onclick=function(){abrir(it)};m.appendChild(b)})}
 function juego(u){return /^juegos\/[\w\-.\/]*$/.test(u||'')&&u.indexOf('..')<0?u:''}
 function apps(it){var c=$('sA');c.innerHTML='';var js=it.k==='juegos',lista=js?(C.juegos||[]):C.apps;c.hidden=it.k!=='apps'&&!js;if(c.hidden)return;
- lista.forEach(function(a){var f=el('article','app'),g;if(ruta(a.icono)){g=el('img');g.alt='';g.src=a.icono}else g=el('div','ini',a.n.charAt(0).toUpperCase());f.appendChild(g);
+ var cat=null;lista.forEach(function(a){if(js&&a.cat&&a.cat!==cat){cat=a.cat;var h=el('h4','gh',cat);c.appendChild(h)}var f=el('article','app'),g;if(ruta(a.icono)){g=el('img');g.alt='';g.src=a.icono}else g=el('div','ini',a.n.charAt(0).toUpperCase());f.appendChild(g);
   var d=el('div');d.appendChild(el('h3','',a.n));d.appendChild(el('p','',a.d));var b=el('div','ab'),v=el('button','bt p',js?'Jugar':'Ver y probar');v.setAttribute('aria-label',(js?'Jugar ':'Ver y probar ')+a.n);b.appendChild(v);
   f.onclick=function(){if(js){var g=juego(a.u);if(g)window.open(g,'_blank','noopener');return}ficha(a)};d.appendChild(b);f.appendChild(d);c.appendChild(f)})}
 /* ficha del proyecto: imágenes y demostración pequeña */

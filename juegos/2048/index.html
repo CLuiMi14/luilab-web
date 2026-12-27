@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>2048 · LuiLab</title>
+<meta name="description" content="2048 de LuiLab: desliza y une números iguales. Gratis y sin registro.">
+<meta name="theme-color" content="#0B1530"><link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../juegos.css">
+<style>
+#tab{position:relative;aspect-ratio:1;background:rgba(255,255,255,.1);border-radius:14px;padding:8px;touch-action:none;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:8px}
+.t{border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:clamp(22px,8vw,38px);background:rgba(255,255,255,.06);color:#fff}
+.t.n{animation:ap .15s ease-out}
+@keyframes ap{from{transform:scale(.6);opacity:.4}}
+.v2{background:#2c3e66}.v4{background:#37507f}.v8{background:#2E7D6B}.v16{background:#3B9C81}.v32{background:#7BAE5A;color:#12240a}.v64{background:#C9B037;color:#2a2100}.v128{background:#E9A93A;color:#2a1c00;font-size:clamp(20px,7vw,32px)}.v256{background:#E4863A;color:#2a1200;font-size:clamp(20px,7vw,32px)}.v512{background:#D9604A;font-size:clamp(20px,7vw,32px)}.v1024,.v2048,.vm{background:#9B59B6;font-size:clamp(16px,5.5vw,26px)}
+.pun{display:flex;gap:8px}.pun div{flex:1;text-align:center;padding:8px;font-size:13px;color:var(--tx2)}.pun b{display:block;font-size:20px;color:#fff}
+</style></head><body><div id="app">
+<header><a id="volver" href="../../" aria-label="Volver a LuiLab">←</a><h1>2048</h1><button id="des">Deshacer</button><button id="nuevo" class="pri">Nuevo</button></header>
+<div class="pun"><div class="panel">Puntos<b id="p">0</b></div><div class="panel">Mejor<b id="m">0</b></div></div>
+<div id="tab"></div>
+<div class="msg" id="msg"></div>
+<p class="nota">Desliza el dedo (o usa las flechas) para mover. Dos números iguales se unen. ¡Llega al 2048!</p>
+</div>
+<script>
+const $=i=>document.getElementById(i);let g,pts,best=0,prev,over,won;
+try{best=+localStorage.getItem('luilab_2048')||0}catch(e){}
+function vacias(){const v=[];g.forEach((x,i)=>{if(!x)v.push(i)});return v}
+function nueva(nuevaPieza){const v=vacias();if(!v.length)return -1;const i=v[Math.random()*v.length|0];g[i]=Math.random()<.9?2:4;return i}
+function ini(){g=Array(16).fill(0);pts=0;over=false;won=false;prev=null;nueva();nueva();$('msg').textContent='';render(-1)}
+function render(n){const t=$('tab');t.innerHTML='';g.forEach((v,i)=>{const d=document.createElement('div');d.className='t'+(v?' v'+(v>2048?'m':v):'')+(i==n?' n':'');d.textContent=v||'';t.append(d)});$('p').textContent=pts;$('m').textContent=best}
+function linea(a){const f=a.filter(Boolean),o=[];let s=0;for(let i=0;i<f.length;i++){if(f[i]==f[i+1]){o.push(f[i]*2);s+=f[i]*2;i++}else o.push(f[i])}while(o.length<4)o.push(0);return [o,s]}
+function mover(d){if(over)return;const ant=g.slice(),ap=pts;let ch=false,ng=g.slice();
+ for(let k=0;k<4;k++){const idx=[0,1,2,3].map(j=>d==0?k*4+j:d==1?k*4+3-j:d==2?j*4+k:(3-j)*4+k);
+  const [o,s]=linea(idx.map(i=>g[i]));pts+=s;idx.forEach((i,j)=>{if(ng[i]!==o[j])ch=true;ng[i]=o[j]})}
+ if(!ch){pts=ap;return}
+ prev={g:ant,pts:ap};g=ng;const n=nueva();
+ if(pts>best){best=pts;try{localStorage.setItem('luilab_2048',best)}catch(e){}}
+ if(!won&&g.includes(2048)){won=true;$('msg').textContent='¡Llegaste al 2048! Puedes seguir jugando.'}
+ if(!vacias().length&&!puede()){over=true;$('msg').textContent='Sin movimientos. Pulsa Nuevo para otra partida.'}
+ render(n)}
+function puede(){for(let i=0;i<16;i++){if(i%4<3&&g[i]==g[i+1])return true;if(i<12&&g[i]==g[i+4])return true}return false}
+addEventListener('keydown',e=>{const m={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3}[e.key];if(m!=null){e.preventDefault();mover(m)}});
+let sx,sy;const T=$('tab');
+T.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;T.setPointerCapture(e.pointerId)});
+T.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;mover(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3))});
+$('des').onclick=()=>{if(prev){g=prev.g;pts=prev.pts;prev=null;over=false;$('msg').textContent='';render(-1)}};
+$('nuevo').onclick=ini;window.__d={mover,get g(){return g},ini};ini();
+</script></body></html>

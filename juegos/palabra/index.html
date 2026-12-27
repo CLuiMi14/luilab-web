@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Adivina la palabra · LuiLab</title>
+<meta name="description" content="Adivina la palabra de LuiLab: descubre letra por letra una palabra de animales, cuerpo humano, ciencias o Chile. Gratis y sin registro.">
+<meta name="theme-color" content="#0B1530"><link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../juegos.css">
+<style>
+#pal{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.l{width:34px;height:46px;border-bottom:3px solid var(--acc);display:grid;place-items:center;font-size:26px;font-weight:800}
+#kb{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+#kb button{width:calc((100% - 5*6px)/7);min-width:38px;padding:0;min-height:46px;font-size:18px}
+#kb button.ac{background:#CFEBDD}#kb button.er{background:#F8D7D2;opacity:.6}
+svg#flor{width:150px;height:150px;display:block;margin:0 auto}
+.pet{transition:opacity .4s,transform .4s;transform-origin:60px 50px}
+.pet.off{opacity:0;transform:translateY(34px) rotate(40deg)}
+</style></head><body><div id="app">
+<header><a id="volver" href="../../" aria-label="Volver a LuiLab">←</a><h1>Adivina la palabra</h1><button id="nuevo" class="pri">Otra</button></header>
+<div class="panel">
+<div class="fila" style="margin-bottom:8px"><select id="cat" aria-label="Tema"><option>Animales</option><option>Cuerpo humano</option><option>Ciencias</option><option>Chile</option></select><div id="vidas" class="nota" style="text-align:right"></div></div>
+<svg id="flor" viewBox="0 0 120 120" aria-label="Flor con pétalos"><path d="M60 62V112" stroke="#4FB885" stroke-width="5" stroke-linecap="round"/><path d="M60 98C48 96 42 88 40 82c10 0 18 4 20 16z" fill="#4FB885"/><g id="pets"></g><circle cx="60" cy="50" r="11" fill="#E9A93A"/></svg>
+<div id="pal"></div><div class="msg" id="msg"></div>
+</div>
+<div id="kb"></div>
+<p class="nota">Descubre la palabra letra por letra. Cada error le quita un pétalo a la flor; tienes 6 intentos. Sin tiempo.</p>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const W={'Animales':['PUDÚ','HUEMUL','CÓNDOR','GUANACO','VICUÑA','ZORRO','PINGÜINO','DELFÍN','FLAMENCO','CHINCHILLA','PUMA','ALPACA','LLAMA'],
+'Cuerpo humano':['CORAZÓN','PULMÓN','CEREBRO','ESTÓMAGO','HÍGADO','RIÑÓN','ESQUELETO','MÚSCULO','COLUMNA','RODILLA','CODO','TOBILLO'],
+'Ciencias':['PLANETA','ENERGÍA','GRAVEDAD','ÁTOMO','VOLCÁN','FOTOSÍNTESIS','MICROSCOPIO','GALAXIA','CLIMA','TERREMOTO','OXÍGENO','CÉLULA'],
+'Chile':['SANTIAGO','ATACAMA','PATAGONIA','VALPARAÍSO','COPIHUE','ARAUCARIA','CORDILLERA','CONCEPCIÓN','TEMUCO','ANTOFAGASTA','IQUIQUE','PUCÓN']};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u0301\u0308]/g,'');
+const COL=['#E9A93A','#FF6B5B','#7FB2FF','#C79BF2','#F2E7B8','#8FD3B0'];
+let pal,acert,err,fin;
+function flor(){const g=$('pets');g.innerHTML='';for(let i=0;i<6;i++){const a=i*60;const p=document.createElementNS('http://www.w3.org/2000/svg','ellipse');p.setAttribute('cx',60);p.setAttribute('cy',28);p.setAttribute('rx',10);p.setAttribute('ry',17);p.setAttribute('fill',COL[i]);p.setAttribute('transform','rotate('+a+' 60 50)');p.setAttribute('class','pet'+(i>=6-err?' off':''));g.append(p)}}
+function nueva(){const l=W[$('cat').value];pal=l[Math.random()*l.length|0];acert=new Set();err=0;fin=false;$('msg').textContent='';teclado();dib()}
+function dib(){const n=norm(pal);$('pal').innerHTML='';[...pal].forEach((c,i)=>{const d=document.createElement('div');d.className='l';d.textContent=(acert.has(n[i])||fin)?c:'';$('pal').append(d)});
+ $('vidas').textContent='Pétalos: '+(6-err);flor()}
+function teclado(){const k=$('kb');k.innerHTML='';'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>probar(c,b);k.append(b)})}
+function probar(c,b){if(fin||b.disabled)return;b.disabled=true;const n=norm(pal);
+ if(n.includes(c)){acert.add(c);b.classList.add('ac')}else{err++;b.classList.add('er')}
+ if([...n].every(x=>acert.has(x))){fin=true;$('msg').textContent='¡Muy bien! La palabra es '+pal+'.'}
+ else if(err>=6){fin=true;$('msg').textContent='Casi. La palabra era '+pal+'. ¡Prueba otra!'}
+ dib()}
+addEventListener('keydown',e=>{const c=e.key.toUpperCase();if(/^[A-ZÑ]$/.test(c)){const b=[...$('kb').children].find(x=>x.textContent===c);if(b)probar(c,b)}});
+$('nuevo').onclick=nueva;$('cat').onchange=nueva;window.__p={W,probar,get pal(){return pal}};nueva();
+</script></body></html>
