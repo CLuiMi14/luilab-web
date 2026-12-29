@@ -27,6 +27,10 @@ button.pri{background:var(--ink);color:#fff}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #ayuda{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:14px;opacity:.75;pointer-events:none}
 #tiempo{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:22px;font-weight:600;pointer-events:none}
+#vbar{display:flex;align-items:center;gap:12px;padding:8px 16px 0}
+#vbar button{min-height:46px;width:56px;padding:0;font-size:22px;flex:none}
+#vsl{flex:1;height:46px;accent-color:var(--ink)}
+#vsl:disabled{opacity:.35}
 #acc{display:flex;gap:8px;padding:10px 12px 4px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:60px}
 #tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 10px 12px}
 #tabs button{min-height:56px;font-size:14px;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;line-height:1.15}
@@ -50,12 +54,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 <label>Sonido<select id="son"><option value="0">Apagado</option><option value="1">Encendido</option></select></label>
 <label>Forma del tiempo<select id="for"><option value="arena">Reloj de arena</option><option value="circulo">Círculo</option></select></label>
 <label>Tipo de sonido<select id="est"><option value="campana">Campanas suaves</option><option value="cuenco">Cuenco</option><option value="arpa">Arpa suave</option></select></label>
-<label>Volumen<select id="vol"><option value="0.35">Bajo</option><option value="0.6">Medio</option><option value="1">Alto</option></select></label>
 <button id="oir">▶ Escuchar este sonido</button>
 <p id="nota">Sin puntajes ni tiempos. El sonido parte apagado.</p>
 </div>
 <div id="zona"><canvas id="cv"></canvas><div id="tiempo"></div><div id="ayuda"></div>
 <div id="info"><h3 style="margin-top:0">Rincón de calma</h3><p>Tres juegos tranquilos para relajarse y regularse. No hay ganar ni perder.</p><p><b>Botella:</b> agítala con el botón o con el dedo y mira caer los brillos.</p><p><b>Colores:</b> toca o desliza la pantalla.</p><p><b>Tiempo:</b> un reloj de arena (o un círculo que se achica): cuando la arena baja toda, terminó el tiempo.</p><p>Puedes bajar el movimiento, cambiar colores y encender el sonido en Ajustes.</p><p style="font-size:13px;opacity:.8">Ayuda a relajarse. No es un tratamiento ni reemplaza la atención de un profesional.</p><button id="cerrar" class="pri">Cerrar</button></div></div>
+<div id="vbar"><button id="bson" aria-label="Encender o apagar el sonido">🔇</button><input type="range" id="vsl" min="0" max="100" step="5" aria-label="Volumen"></div>
 <div id="acc"></div>
 <div id="tabs" role="tablist">
 <button role="tab" data-t="botella" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v3l-3 4v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V10l-3-4V3"/></svg>Botella</button>
@@ -72,7 +76,7 @@ const cv=$('cv'),cx=cv.getContext('2d');let W,H,dpr=1;
 function size(){dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);initBot()}
 function guardar(){try{localStorage.setItem('ll_calma',JSON.stringify(O))}catch(e){}}
 /* audio suave */
-let AC,MASTER;
+let AC,MASTER,DEST=null;
 function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
  if(AC&&!MASTER){MASTER=AC.createDynamicsCompressor();MASTER.threshold.value=-24;MASTER.ratio.value=6;const m=AC.createGain();m.gain.value=.9;MASTER.connect(m).connect(AC.destination)}
  if(AC&&AC.state==='suspended')AC.resume();return AC}
@@ -81,7 +85,7 @@ const BAJAS=[130.8,146.8,164.8,196,220,261.6];
 function parcial(a,f,dur,g,tipo,ini,filtro){const t=a.currentTime+(ini||0),o=a.createOscillator(),v=a.createGain();o.type=tipo;o.frequency.value=f;
  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+(tipo==='triangle'?.015:.09));v.gain.exponentialRampToValueAtTime(.0006,t+dur);
  let n=o;if(filtro){const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=filtro;o.connect(lp);n=lp}
- n.connect(v).connect(MASTER);o.start(t);o.stop(t+dur+.1)}
+ n.connect(v).connect(DEST||MASTER);o.start(t);o.stop(t+dur+.1)}
 function tono(f,dur,g,ini){if(!O.son)return;const a=audio();if(!a)return;const k=.11*g*O.vol;
  if(O.est==='cuenco'){const b=f/2;dur=Math.max(dur,4);parcial(a,b,dur,k,'sine',ini);parcial(a,b*1.004,dur,k*.8,'sine',ini);parcial(a,b*2.76,dur*.7,k*.28,'sine',ini);parcial(a,b*5.4,dur*.4,k*.1,'sine',ini)}
  else if(O.est==='arpa'){parcial(a,f,Math.min(dur,2),k*1.1,'triangle',ini,1800);parcial(a,f*2,1,k*.2,'sine',ini)}
@@ -89,16 +93,40 @@ function tono(f,dur,g,ini){if(!O.son)return;const a=audio();if(!a)return;const k
 function nota(){const ar=O.est==='cuenco'?BAJAS:NOTAS;return ar[(Math.random()*ar.length)|0]*(O.est==='cuenco'?2:1)}
 function shaker(){if(!O.son)return;const a=audio();if(!a)return;const t=a.currentTime,n=a.createBufferSource(),len=a.sampleRate*1.2,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);n.buffer=buf;
- const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.8;const v=a.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.05*O.vol,t+.15);v.gain.exponentialRampToValueAtTime(.0005,t+1.1);
+ const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.8;const v=a.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.03*O.vol,t+.15);v.gain.exponentialRampToValueAtTime(.0005,t+1.1);
  n.connect(bp).connect(v).connect(MASTER);n.start(t)}
 /* ---------- Botella ---------- */
-let P=[],jar;
+let P=[],jar,EV=[];
+/* golpe de canica: vidrio corto, más fuerte = más impacto; se apaga solo al perder fuerza */
+let ULTG=0,SPR=null,SPRPEDIDO=false;
+const SPR_URL='sonidos/canicas.mp3',SPR_N=7,SPR_SLOT=.4;
+function cargarSprite(a){if(SPRPEDIDO)return;SPRPEDIDO=true;
+ const dec=ab=>a.decodeAudioData(ab,b=>{SPR=b},()=>{SPRPEDIDO=false});
+ try{if(SPR_URL.slice(0,5)==='data:'){const bin=atob(SPR_URL.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);dec(u.buffer)}
+ else fetch(SPR_URL).then(r=>r.arrayBuffer()).then(dec).catch(()=>{SPRPEDIDO=false})}catch(e){SPRPEDIDO=false}}
+/* golpe de canica: grabación real (CC0) si ya cargó; si no, un tintineo sintético muy suave */
+function golpe(v,fq,ini){const a=audio();if(!a)return;cargarSprite(a);const t=a.currentTime+(ini||0),k=Math.min(1,v/6),g=(.006+.05*Math.pow(k,1.3))*O.vol;
+ const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=SPR?3600:2800;lp.connect(MASTER);
+ if(SPR){const s=a.createBufferSource(),e=a.createGain(),i=(Math.random()*SPR_N)|0;s.buffer=SPR;s.playbackRate.value=.85+(fq-900)/1600*.45+Math.random()*.08;e.gain.value=g*1.1;s.connect(e).connect(lp);s.start(t,i*SPR_SLOT,.3);return}
+ [[fq,.11,1],[fq*2.3,.045,.18]].forEach(([f,d,m])=>{const o=a.createOscillator(),e=a.createGain();o.type='sine';o.frequency.value=f;
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g*m,t+.003);e.gain.exponentialRampToValueAtTime(.0003,t+d*(.7+k*.5));o.connect(e).connect(lp);o.start(t);o.stop(t+d+.05)})}
+function sonarGolpes(){if(!EV.length)return;if(O.son){const n=performance.now();if(n-ULTG>45){EV.sort((x,y)=>y.v-x.v);golpe(EV[0].v,EV[0].f);ULTG=n}}EV.length=0}
 function initBot(){const w=Math.min(W*.62,300),h=Math.min(H*.78,430);jar={x:(W-w)/2,y:(H-h)/2+8,w,h,r:Math.min(36,w/4)};
- const col=PAL[O.p];P=[];for(let i=0;i<110;i++)P.push({x:jar.x+14+Math.random()*(jar.w-28),y:jar.y+jar.h-14-Math.random()*40,vx:0,vy:0,s:2.5+Math.random()*4.5,c:col[i%col.length],a:.6+Math.random()*.4})}
-function agitar(){P.forEach(p=>{p.vx+=(Math.random()-.5)*7*O.mov;p.vy+=(-Math.random()*8-2)*O.mov});shaker();tono(NOTAS[1],2.2,.7)}
-function stepBot(){const g=.035*O.mov;P.forEach(p=>{p.vy+=g;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;
+ const col=PAL[O.p];P=[];for(let i=0;i<110;i++)P.push({x:jar.x+14+Math.random()*(jar.w-28),y:jar.y+jar.h-14-Math.random()*40,vx:0,vy:0,s:2.5+Math.random()*4.5,c:col[i%col.length],a:.6+Math.random()*.4,f:900+Math.random()*700})}
+function agitar(){P.forEach(p=>{p.vx+=(Math.random()-.5)*7*O.mov;p.vy+=(-Math.random()*8-2)*O.mov});shaker();tono(NOTAS[1],2.2,.5)}
+function stepBot(){const g=.035*O.mov,N=P.length,UM=.4;
+ P.forEach(p=>{p.vy+=g;p.vx*=.987;p.vy*=.987;p.x+=p.vx;p.y+=p.vy;
   const l=jar.x+p.s,r=jar.x+jar.w-p.s,t=jar.y+p.s+6,b=jar.y+jar.h-p.s-4;
-  if(p.x<l){p.x=l;p.vx*=-.4}if(p.x>r){p.x=r;p.vx*=-.4}if(p.y<t){p.y=t;p.vy*=-.3}if(p.y>b){p.y=b;p.vy*=-.2;p.vx*=.9}})}
+  if(p.x<l){p.x=l;if(-p.vx>UM)EV.push({v:-p.vx*.8,f:p.f*.8});p.vx*=-.5}
+  if(p.x>r){p.x=r;if(p.vx>UM)EV.push({v:p.vx*.8,f:p.f*.8});p.vx*=-.5}
+  if(p.y<t){p.y=t;if(-p.vy>UM)EV.push({v:-p.vy*.7,f:p.f*.8});p.vy*=-.4}
+  if(p.y>b){p.y=b;if(p.vy>UM)EV.push({v:p.vy,f:p.f});p.vy*=-.42;p.vx*=.9}});
+ /* choques entre bolitas */
+ for(let i=0;i<N;i++){const a=P[i];for(let j=i+1;j<N;j++){const c=P[j],dx=c.x-a.x,dy=c.y-a.y,m=a.s+c.s;if(Math.abs(dx)>m||Math.abs(dy)>m)continue;const d2=dx*dx+dy*dy;if(d2>=m*m||d2<.0001)continue;
+   const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,pen=(m-d)*.4;a.x-=nx*pen;a.y-=ny*pen;c.x+=nx*pen;c.y+=ny*pen;
+   const vn=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;
+   if(vn<0){const im=-(1+.4)*vn/2;a.vx-=im*nx;a.vy-=im*ny;c.vx+=im*nx;c.vy+=im*ny;if(-vn>.9)EV.push({v:-vn*.8,f:(a.f+c.f)/2})}}}
+ sonarGolpes()}
 function drawBot(){const col=PAL[O.p];
  cx.fillStyle='rgba(255,255,255,.22)';rr(jar.x,jar.y,jar.w,jar.h,jar.r);cx.fill();
  P.forEach(p=>{cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.fill()});cx.globalAlpha=1;
@@ -111,9 +139,28 @@ function onda(x,y){const col=PAL[O.p];R.push({x,y,r:6,m:(60+Math.random()*60)*(O
  tono(nota()/(Math.random()<.35&&O.est!=='cuenco'?2:1),2.4,.7)}
 function stepCol(){R.forEach(o=>{o.a+=.006*O.mov;o.r+=(o.m-o.r)*.012*O.mov});R=R.filter(o=>o.a<1)}
 function drawCol(){R.forEach(o=>{const al=(1-o.a)*.95;const g=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);g.addColorStop(0,o.c);g.addColorStop(.7,o.c);g.addColorStop(1,"rgba(255,255,255,0)");cx.globalAlpha=al;cx.fillStyle=g;cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.fill()});cx.globalAlpha=1}
+/* ---------- Sonido de arena ---------- */
+let SA=null,NB=null;
+function bufArena(a){if(NB&&NB.sampleRate===a.sampleRate)return NB;const len=a.sampleRate*8,xf=a.sampleRate*1.5|0,raw=new Float32Array(len+xf);
+ let env=.6,lp=0;const paso=Math.round(a.sampleRate/300);
+ for(let i=0;i<raw.length;i++){if(i%paso===0)env=.75+Math.random()*.25;lp+=(Math.random()*2-1-lp)*.5;raw[i]=lp*env*1.5}
+ const b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<len;i++){d[i]=raw[i]}
+ for(let i=0;i<xf;i++){const k=i/xf,fi=Math.sin(k*Math.PI/2),fo=Math.cos(k*Math.PI/2);d[i]=raw[i]*fi+raw[len+i]*fo}
+ NB=b;return b}
+function arenaOn(rest){if(!O.son||SA)return;const a=audio();if(!a)return;const t=a.currentTime,src=a.createBufferSource();src.buffer=bufArena(a);src.loop=true;
+ const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;
+ const g=a.createGain(),nivel=.032*O.vol;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(nivel,t+1.2);
+ if(rest>1.5){g.gain.setValueAtTime(nivel,t+rest-.9);g.gain.linearRampToValueAtTime(0,t+rest)}
+ src.connect(hp).connect(lp).connect(g).connect(MASTER);src.start(t);SA={src,g}}
+function arenaOff(){if(!SA||!AC)return;const t=AC.currentTime,s=SA;SA=null;s.g.gain.cancelScheduledValues(t);s.g.gain.setValueAtTime(s.g.gain.value,t);s.g.gain.linearRampToValueAtTime(0,t+.25);s.src.stop(t+.3)}
+function sonidoTiempoOn(){if(!O.son||!T.run)return;const a=audio();if(!a)return;sonidoTiempoOff();
+ const rest=Math.max(0,T.rest-(performance.now()-T.t0)/1000);arenaOn(rest);
+ T.ch=a.createGain();T.ch.connect(MASTER);DEST=T.ch;const z=T.rest>0?rest+.3:0;tono(523.3,3,1,z);tono(392,3.5,1,z+.7);DEST=null;T.sched=true}
+function sonidoTiempoOff(){arenaOff();if(T.ch){try{T.ch.disconnect()}catch(e){}T.ch=null}T.sched=false}
 /* ---------- Tiempo ---------- */
-const T={dur:180,rest:180,run:false,t0:0,fin:false,ver:true};
-function stepTim(now){if(T.run){const dt=(now-T.t0)/1000;T.t0=now;T.rest=Math.max(0,T.rest-dt);if(T.rest<=0&&!T.run0){T.run=false;T.fin=true;tono(523.3,3,1);tono(392,3.5,1,.7);acc()}}}
+const T={dur:180,rest:180,run:false,t0:0,fin:false,ver:true,sched:false,ch:null};
+function stepTim(now){if(T.run){const dt=(now-T.t0)/1000;T.t0=now;T.rest=Math.max(0,T.rest-dt);if(T.rest<=0&&!T.run0){T.run=false;T.fin=true;if(!T.sched){tono(523.3,3,1);tono(392,3.5,1,.7)}arenaOff();T.sched=false;T.ch=null;acc()}}}
 function drawTim(now){const f=T.rest/T.dur,col=PAL[O.p];
  if(O.forma==='arena')arena(f,col,now);else circulo(f,col,now);
  $('tiempo').textContent=T.ver?(T.fin?'Listo':(Math.floor(T.rest/60)+':'+String(Math.floor(T.rest%60)).padStart(2,'0'))):(T.fin?'Terminó el tiempo':'')}
@@ -121,18 +168,34 @@ function circulo(f,col,now){const cxm=W/2,cym=H/2,R0=Math.min(W,H)*.36;
  cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.arc(cxm,cym,R0,0,7);cx.fill();
  const pul=T.fin?1+Math.sin(now/700)*.04:1;cx.fillStyle=col[0];cx.globalAlpha=.9;cx.beginPath();cx.moveTo(cxm,cym);cx.arc(cxm,cym,R0*pul,-Math.PI/2,-Math.PI/2+Math.PI*2*f,false);cx.closePath();cx.fill();cx.globalAlpha=1;
  cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=4;cx.beginPath();cx.arc(cxm,cym,R0,0,7);cx.stroke()}
-function arena(f,col,now){const m=W/2,c=H/2+10,w=Math.min(W*.62,260),h=Math.min(H*.7,w*1.7),t=c-h/2,b=c+h/2,hw=w/2,nk=5;
- const poly=pts=>{cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath()};
+function arena(f,col,now){const m=W/2,c=H/2+8,w=Math.min(W*.62,260),h=Math.min(H*.74,w*1.8),half=h/2,t=c-half,b=c+half,hw=w/2-8,nk=Math.max(4,w*.028);
+ const ink=getComputedStyle(document.body).getPropertyValue('--ink');
+ const prof=d=>{const u=Math.min(1,d/half);let k=Math.pow(Math.sin(u*Math.PI/2),.62);if(u>.88)k*=Math.sqrt(Math.max(0,1-Math.pow((u-.88)/.12,2)*.5));return nk+(hw-nk)*k};
+ const N=36,L=[],R=[];for(let i=0;i<=N;i++){const d=half*(1-i/N);L.push([m-prof(d),c-d]);R.push([m+prof(d),c-d])}
+ for(let i=1;i<=N;i++){const d=half*i/N;L.push([m-prof(d),c+d]);R.push([m+prof(d),c+d])}
+ const vidrio=()=>{cx.beginPath();L.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));for(let i=R.length-1;i>=0;i--)cx.lineTo(R[i][0],R[i][1]);cx.closePath()};
+ const dep=[[m-hw-14,t-4],[m+hw+14,b+4]];
+ // marco: cuatro barras y dos tapas
+ cx.lineCap='round';cx.strokeStyle=ink;cx.globalAlpha=.55;cx.lineWidth=5;[-1,1].forEach(sg=>{cx.beginPath();cx.moveTo(m+sg*(hw+10),t);cx.lineTo(m+sg*(hw+10),b);cx.stroke()});
+ cx.globalAlpha=.9;cx.fillStyle=ink;rr(m-hw-20,t-16,w+24+8,17,8);cx.fill();rr(m-hw-20,b-1,w+24+8,17,8);cx.fill();
+ cx.globalAlpha=.25;cx.fillStyle='#fff';rr(m-hw-14,t-13,w+16+8,5,3);cx.fill();rr(m-hw-14,b+2,w+16+8,5,3);cx.fill();cx.globalAlpha=1;
  // vidrio
- cx.fillStyle='rgba(255,255,255,.28)';poly([[m-hw,t],[m+hw,t],[m+nk,c],[m+hw,b],[m-hw,b],[m-nk,c]]);cx.fill();
- // arena arriba: queda f
- const ht=(h/2)*f;if(ht>0.5){const y=c-ht,wy=nk+(hw-nk)*(ht/(h/2));cx.fillStyle=col[0];cx.globalAlpha=.95;poly([[m-wy,y],[m+wy,y],[m+nk,c],[m-nk,c]]);cx.fill()}
- // arena abajo: 1-f
- const hb=(h/2)*(1-f);if(hb>0.5){const y=b-hb,wy=nk+(hw-nk)*(hb/(h/2));cx.fillStyle=col[0];cx.globalAlpha=.95;poly([[m-hw,b],[m+hw,b],[m+wy,y],[m-wy,y]]);cx.fill()}
+ vidrio();cx.fillStyle='rgba(255,255,255,.3)';cx.fill();
+ cx.save();vidrio();cx.clip();
+ const gr=cx.createLinearGradient(0,t,0,b);gr.addColorStop(0,col[1]);gr.addColorStop(.5,col[0]);gr.addColorStop(1,col[0]);cx.fillStyle=gr;
+ // arena de arriba (con hueco en el centro mientras cae)
+ const ht=half*.92*f;if(ht>.6){const y=c-ht,dip=Math.min(16,(1-f)*half*.35)*(T.run||f<1?1:0);cx.beginPath();cx.moveTo(m-w,y);cx.quadraticCurveTo(m,y+dip*2,m+w,y);cx.lineTo(m+w,c+6);cx.lineTo(m-w,c+6);cx.closePath();cx.fill()}
+ // arena de abajo: base + montículo
+ const u=1-f,base=half*.5*u,pico=half*.42*u,yb=b-base;let apex=b;
+ if(u>.004){apex=yb-pico;cx.beginPath();cx.moveTo(m-w,b+4);cx.lineTo(m-w,yb);cx.bezierCurveTo(m-w*.45,yb,m-w*.12,apex,m,apex);cx.bezierCurveTo(m+w*.12,apex,m+w*.45,yb,m+w,yb);cx.lineTo(m+w,b+4);cx.closePath();cx.fill()}
  // hilo de arena
- if(T.run&&f>0){cx.globalAlpha=.9;cx.strokeStyle=col[0];cx.lineWidth=3;cx.setLineDash([2,5]);cx.lineDashOffset=-now/30;cx.beginPath();cx.moveTo(m,c);cx.lineTo(m,b-hb);cx.stroke();cx.setLineDash([])}
- cx.globalAlpha=1;cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=4;cx.lineJoin='round';poly([[m-hw,t],[m+hw,t],[m+nk,c],[m+hw,b],[m-hw,b],[m-nk,c]]);cx.stroke();
- cx.fillStyle='rgba(255,255,255,.95)';cx.fillRect(m-hw-8,t-8,w+16,8);cx.fillRect(m-hw-8,b,w+16,8)}
+ if(T.run&&f>0){cx.globalAlpha=.9;cx.strokeStyle=col[0];cx.lineWidth=2;cx.beginPath();cx.moveTo(m,c-6);cx.lineTo(m,apex);cx.stroke();
+  cx.fillStyle=col[2];const len=Math.max(4,apex-(c-6));for(let k=0;k<7;k++){const y=c-6+((now*.14+k*len/7)%len);cx.globalAlpha=.85;cx.beginPath();cx.arc(m+Math.sin(now/90+k*2)*1.2,y,1.4,0,7);cx.fill()}cx.globalAlpha=1}
+ cx.restore();
+ // brillos y borde del vidrio
+ cx.globalAlpha=.4;cx.strokeStyle='#fff';cx.lineWidth=5;cx.beginPath();for(let i=0;i<=20;i++){const d=half*(.88-.5*i/20);i?cx.lineTo(m-prof(d)+9,c-d):cx.moveTo(m-prof(d)+9,c-d)}cx.stroke();
+ cx.beginPath();for(let i=0;i<=20;i++){const d=half*(.38+.5*i/20);i?cx.lineTo(m-prof(d)+9,c+d):cx.moveTo(m-prof(d)+9,c+d)}cx.stroke();
+ cx.globalAlpha=1;cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=3;cx.lineJoin='round';vidrio();cx.stroke();cx.lineCap='butt'}
 /* ---------- bucle ---------- */
 let last=0;
 function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
@@ -151,25 +214,28 @@ function acc(){const a=$('acc');a.innerHTML='';
  else if(O.tab==='colores'){$('ayuda').textContent='Toca o desliza la pantalla';const b=document.createElement('button');b.textContent='Limpiar';b.onclick=()=>R=[];a.append(b)}
  else{$('ayuda').textContent=O.forma==='arena'?'La arena baja: cuando se vacía arriba, terminó el tiempo':'El círculo se achica: cuando desaparece, terminó el tiempo';
   const s=document.createElement('select');[['1 minuto',60],['3 minutos',180],['5 minutos',300],['10 minutos',600]].forEach(([n,v])=>{const o=document.createElement('option');o.value=v;o.textContent=n;if(+v===T.dur)o.selected=true;s.append(o)});
-  s.onchange=()=>{T.dur=T.rest=+s.value;T.run=false;T.fin=false};
+  s.onchange=()=>{T.dur=T.rest=+s.value;T.run=false;T.fin=false;sonidoTiempoOff();acc()};
   const b=document.createElement('button');b.className='pri';b.textContent=T.run?'Pausar':(T.fin||T.rest<=0?'Otra vez':'Iniciar');
-  b.onclick=()=>{if(T.fin||T.rest<=0){T.rest=T.dur;T.fin=false}T.run=!T.run;T.t0=performance.now();acc()};
+  b.onclick=()=>{if(T.fin||T.rest<=0){T.rest=T.dur;T.fin=false}T.run=!T.run;T.t0=performance.now();if(T.run)sonidoTiempoOn();else sonidoTiempoOff();acc()};
   const c=document.createElement('label');c.className='chk';c.innerHTML='<input type="checkbox"'+(T.ver?' checked':'')+'> Ver minutos';c.firstChild.onchange=e=>T.ver=e.target.checked;
   a.append(s,b,c)}}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{O.tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('tiempo').textContent='';guardar();acc()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const antes=O.tab;O.tab=b.dataset.t;if(antes==='tiempo'&&O.tab!=='tiempo'&&T.run)sonidoTiempoOff();if(O.tab==='tiempo'&&T.run)sonidoTiempoOn();document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('tiempo').textContent='';guardar();acc()});
 $('cfg').onclick=()=>{const p=$('panel');p.hidden=!p.hidden;$('cfg').textContent=p.hidden?'+ Ajustes':'− Ajustes';setTimeout(size,0)};
 $('bi').onclick=()=>$('info').classList.add('v');$('cerrar').onclick=()=>$('info').classList.remove('v');
 $('pal').onchange=()=>{O.p=$('pal').value;document.body.dataset.p=O.p;initBot();guardar()};
 $('mov').onchange=()=>{O.mov=+$('mov').value;guardar()};
-$('son').onchange=()=>{O.son=+$('son').value;if(O.son){audio();tono(NOTAS[2],1.5,1)}guardar()};
+$('son').onchange=()=>{O.son=+$('son').value;if(O.son){const a0=audio();if(a0)cargarSprite(a0);tono(NOTAS[2],1.5,1);if(O.tab==='tiempo'&&T.run)sonidoTiempoOn()}else sonidoTiempoOff();guardar();syncSon()};
 $('for').onchange=()=>{O.forma=$('for').value;guardar();acc()};
 $('est').onchange=()=>{O.est=$('est').value;guardar();oir()};
-function oir(){if(!O.son){$('son').value='1';O.son=1;guardar()}audio();const ar=O.est==='cuenco'?BAJAS.map(x=>x*2):NOTAS;[0,2,4].forEach((i,k)=>tono(ar[i],3,1,k*.9))}
+function oir(){if(!O.son){$('son').value='1';O.son=1;guardar();syncSon()}audio();const ar=O.est==='cuenco'?BAJAS.map(x=>x*2):NOTAS;[0,2,4].forEach((i,k)=>tono(ar[i],3,1,k*.9))}
 $('oir').onclick=oir;
-$('vol').onchange=()=>{O.vol=+$('vol').value;tono(NOTAS[2],1.2,1);guardar()};
-document.body.dataset.p=O.p;$('pal').value=O.p;$('mov').value=String(O.mov);$('son').value=String(O.son);$('vol').value=String(O.vol);$('est').value=O.est;$('for').value=O.forma;
+function syncSon(){$('bson').textContent=O.son?'🔊':'🔇';$('son').value=String(O.son);$('vsl').value=Math.round(Math.sqrt(O.vol)*100);$('vsl').disabled=!O.son}
+$('bson').onclick=()=>{$('son').value=O.son?'0':'1';$('son').onchange()};
+$('vsl').oninput=()=>{O.vol=Math.pow($('vsl').value/100,2);guardar()};
+$('vsl').onchange=()=>{tono(NOTAS[2],1.2,1);if(O.tab==='tiempo'&&T.run)sonidoTiempoOn()};
+document.body.dataset.p=O.p;$('pal').value=O.p;$('mov').value=String(O.mov);$('son').value=String(O.son);$('est').value=O.est;$('for').value=O.forma;
 document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===O.tab));
-addEventListener('resize',size);size();acc();requestAnimationFrame(loop);
+syncSon();addEventListener('resize',size);size();acc();requestAnimationFrame(loop);
 window.__c={O,T,P:()=>P,agitar,onda,tono,shaker,setAC:a=>{AC=a;MASTER=null}};
 </script><script>LL.ultimo('calma');</script>
 </body></html>
