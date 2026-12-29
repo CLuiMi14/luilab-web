@@ -38,9 +38,13 @@ function contar(g,lim){let best=-1,bc=null;for(let i=0;i<81;i++)if(!g[i]){const 
 function llena(g){let best=-1,bc=null;for(let i=0;i<81;i++)if(!g[i]){const c=cand(g,i);if(!c.length)return false;if(!bc||c.length<bc.length){bc=c;best=i}}
  if(best<0)return true;mezcla(bc);for(const v of bc){g[best]=v;if(llena(g))return true}g[best]=0;return false}
 function nuevo(){if(RETO){rnd=mulberry(+LL.ymd(new Date()).replace(/-/g,'')*7919+12345);$('niv').value='32'}const full=Array(81).fill(0);llena(full);sol=full.slice();const g=full.slice(),objetivo=+$('niv').value;
- const orden=mezcla([...Array(81).keys()]);let pistas=81;
- for(const i of orden){if(pistas<=objetivo)break;const v=g[i];g[i]=0;if(contar(g.slice(),2)!==1)g[i]=v;else pistas--}
+ const orden=mezcla([...Array(81).keys()]);let quedan=81;
+ for(const i of orden){if(quedan<=objetivo)break;const v=g[i];g[i]=0;if(contar(g.slice(),2)!==1)g[i]=v;else quedan--}
  ini=g.slice();cur=g.slice();nts=Array.from({length:81},()=>new Set());sel=-1;hist=[];t0=0;pistas=0;hecho=false;$('msg').textContent='';render()}
+/* partida en curso: se guarda en este navegador y se retoma al volver */
+const KP=RETO?'ll_sudoku_reto':'ll_sudoku';
+function salvar(){try{if(cur.every((v,i)=>v===sol[i])){localStorage.removeItem(KP);return}localStorage.setItem(KP,JSON.stringify({f:LL.ymd(new Date()),sol,ini,cur,nts:nts.map(s=>[...s]),pistas,seg:t0?Math.round((Date.now()-t0)/1000):0,niv:$('niv').value}))}catch(e){}}
+function retomar(){try{const d=JSON.parse(localStorage.getItem(KP)||'null');if(!d||(RETO&&d.f!==LL.ymd(new Date())))return false;const ok=a=>Array.isArray(a)&&a.length===81&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=9);if(!ok(d.sol)||!ok(d.ini)||!ok(d.cur)||!Array.isArray(d.nts)||d.nts.length!==81)return false;if(d.cur.every((v,i)=>v===d.sol[i]))return false;sol=d.sol;ini=d.ini;cur=d.cur;nts=d.nts.map(a=>new Set(Array.isArray(a)?a.filter(n=>n>=1&&n<=9):[]));pistas=+d.pistas||0;t0=d.seg?Date.now()-d.seg*1000:0;sel=-1;hist=[];hecho=false;if(!RETO&&d.niv)$('niv').value=d.niv;render();return true}catch(e){return false}}
 function render(){const t=$('g');t.innerHTML='';const sv=sel>=0?cur[sel]:0;
  for(let i=0;i<81;i++){const d=document.createElement('div');d.className='c';d.setAttribute('role','gridcell');
   if(ini[i])d.classList.add('fijo');if(i==sel)d.classList.add('sel');else if(sel>=0&&PE[sel].has(i))d.classList.add('rel');
@@ -48,6 +52,7 @@ function render(){const t=$('g');t.innerHTML='';const sv=sel>=0?cur[sel]:0;
   if(cur[i]&&[...PE[i]].some(j=>cur[j]==cur[i]))d.classList.add('mal');
   if(cur[i])d.textContent=cur[i];else if(nts[i].size){const n=document.createElement('div');n.className='nt';for(let k=1;k<=9;k++){const s=document.createElement('span');s.textContent=nts[i].has(k)?k:'';n.append(s)}d.append(n)}
   d.onclick=()=>{sel=i;render()};t.append(d)}
+ salvar();
  // fin
  if(cur.every((v,i)=>v===sol[i])){$('msg').textContent='¡Lo lograste! Sudoku completo.';if(RETO)fin()}}
 function fin(){if(hecho)return;hecho=true;const seg=t0?Math.round((Date.now()-t0)/1000):0;let r=LL.retoHoy('sudoku');if(!r){r={seg,pistas};LL.reto('sudoku',r)}const mm=Math.floor(r.seg/60)+':'+String(r.seg%60).padStart(2,'0');
@@ -64,6 +69,6 @@ $('pis').onclick=()=>{let i=sel>=0&&!ini[sel]&&cur[sel]!==sol[sel]?sel:cur.findI
 $('nuevo').onclick=nuevo;$('niv').onchange=nuevo;
 addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='9')poner(+e.key);else if(e.key==='Backspace'||e.key==='Delete')poner(0);else if(sel>=0){const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(m&&sel+m>=0&&sel+m<81){sel+=m;render()}}});
 window.__s={RETO:()=>RETO,fin,get sol(){return sol},get cur(){return cur},get ini(){return ini},contar};
-if(RETO){document.querySelector('h1').textContent='Sudoku del día';$('niv').hidden=true;$('nuevo').hidden=true;const r=LL.retoHoy('sudoku');if(r){nuevo();cur=sol.slice();render()}else nuevo()}else nuevo();
+if(RETO){document.querySelector('h1').textContent='Sudoku del día';$('niv').hidden=true;$('nuevo').hidden=true;const r=LL.retoHoy('sudoku');if(r){nuevo();cur=sol.slice();render()}else if(!retomar())nuevo()}else if(!retomar())nuevo();
 </script><script>LL.jugando('sudoku');</script>
 </body></html>

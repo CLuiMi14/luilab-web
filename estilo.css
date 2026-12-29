@@ -184,3 +184,11 @@ main{container-type:inline-size}
 #menu:not(.zl)>.vp{grid-column:1/-1;width:min(560px,100%);justify-self:center}
 .zf>.vp{width:min(560px,100%)}
 #menu.zl>.vp{width:auto;justify-self:stretch;overflow:hidden}
+
+/* Letra responsiva de los botones: se achica sola para que el texto quepa en su botón (sin tocar el tamaño elegido en el Mantenedor) */
+#menu.zl>.btn{container-type:size}
+#menu:not(.zl)>.btn:not(.pill){container-type:inline-size}
+#menu .btn span{font-size:max(9px,min(1em,calc((100cqw - 12px)/5.8)));overflow-wrap:anywhere;hyphens:auto;max-width:100%;text-align:center}
+#menu.zl>.btn.chato span,#menu .btn.tp span{font-size:max(9px,min(1em,calc((100cqw - 20px - 22px*var(--fs,1))/5.8)))}
+#menu.zl>.btn svg{max-width:44cqmin;max-height:44cqmin}
+#menu.zl>.btn.chato svg{max-width:60cqh;max-height:60cqh}

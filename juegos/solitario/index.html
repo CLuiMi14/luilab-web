@@ -154,8 +154,13 @@ function render(){
     $('mov').textContent+=' · Pasada '+Math.min(st.pasadas+1,PASADAS())+'/'+PASADAS()}
   else{$('pt').textContent='';$('ac').textContent=''}
   $('undo').disabled=!hist.length;
+  salvar();
   if(st.found.every(p=>p.length==13))gano();
 }
+/* partida en curso: se guarda en este navegador y se retoma al volver */
+const KP='ll_sol_partida';
+function salvar(){try{if(st.found.every(p=>p.length==13)){localStorage.removeItem(KP);return}localStorage.setItem(KP,JSON.stringify({st,moves,pts,seg:t0?(Date.now()-t0)/1000|0:0,modo,juego:O.juego,draw:O.draw}))}catch(e){}}
+function retomar(){try{const d=JSON.parse(localStorage.getItem(KP)||'null');if(!d||!d.st||d.juego!==O.juego||d.draw!==O.draw)return false;const q=d.st;if(!Array.isArray(q.tab)||q.tab.length!==7||!Array.isArray(q.found)||q.found.length!==4||!Array.isArray(q.stock)||!Array.isArray(q.waste))return false;const todas=[...q.stock,...q.waste,...q.found.flat(),...q.tab.flat()];if(todas.length!==52||new Set(todas.map(c=>c&&c.id)).size!==52||todas.some(c=>!(c.s>=0&&c.s<4&&c.r>=1&&c.r<=13)))return false;st=q;moves=+d.moves||0;pts=+d.pts||0;hist=[];modo=d.modo==3?3:1;clearInterval(timer);t0=null;$('win').style.display='none';if(d.seg>0){tic();t0=Date.now()-d.seg*1000}else $('tm').textContent='0:00';layout();render();return true}catch(e){return false}}
 function tic(){if(!t0){t0=Date.now();timer=setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('tm').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},500)}}
 function robar(){
   tic();snap();
@@ -247,6 +252,6 @@ $('undo').onclick=undo;$('nuevo').onclick=()=>{nuevo()};
 $('otra').onclick=nuevo;
 addEventListener('resize',()=>{layout();render()});
 window.__t={get st(){return st},mover,robar,auto,nuevo};
-nuevo();
+if(!retomar())nuevo();
 </script><script>LL.jugando('solitario');</script>
 </body></html>
