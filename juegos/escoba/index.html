@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escoba · LuiLab</title>
 <meta name="description" content="Escoba de 15 de LuiLab con baraja española, gratis y sin registro. Juega contra rivales del sistema.">
 <meta name="theme-color" content="#0B1530">
@@ -17,8 +17,9 @@ header h1{flex:1;display:flex;align-items:center;gap:8px;margin:0;font-size:15px
 .mini{width:38px;height:38px;flex:none}
 .placa{background:radial-gradient(circle at 50% 35%,#8d8b84,#4a4843);color:#f4f1ea;font-weight:800;font-size:18px;padding:3px 12px;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .sub{font-weight:400;color:#cfd6e6;font-size:14px}
-button,select{font:inherit;font-size:14px;min-height:40px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:var(--marino);font-weight:600;touch-action:manipulation}
+button,select{font:inherit;font-size:14px;min-height:44px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:var(--marino);font-weight:600;touch-action:manipulation}
 button:disabled{opacity:.35}
+.c[tabindex]:focus-visible{outline:3px solid #7FD1FF;outline-offset:2px}
 button.ok{background:#4FB885;color:#06251a}
 #panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 10px 8px;font-size:12px;color:#cfd6e6}
 #panel[hidden]{display:none}
@@ -69,7 +70,7 @@ body.clas .su0{color:#B8860B}body.clas .su1{color:#B3261E}body.clas .su2{color:#
 #fin td:not(:first-child),#fin th:not(:first-child){text-align:center}
 #linea{background:rgba(0,0,0,.35);border-radius:12px;padding:12px;font-size:14px;line-height:1.45;max-width:340px}
 .tag{display:inline-block;background:#E0A100;color:#2a1c00;border-radius:6px;font-size:11px;padding:1px 6px;font-weight:700;margin-left:4px}
-#volver{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:#14213D;font-weight:700;font-size:20px;text-decoration:none;flex:none}
+#volver{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;color:#14213D;font-weight:700;font-size:20px;text-decoration:none;flex:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <radialGradient id="lg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#8d8b84"/><stop offset="1" stop-color="#4a4843"/></radialGradient>
@@ -184,7 +185,7 @@ function terminaRonda(){
 function carta(c,cls,fn){
   const d=document.createElement('div');d.className='c '+(cls||'');
   d.innerHTML='<span class="n su'+c.s+'">'+lab(c)+'</span><span class="ic su'+c.s+'"><svg><use href="#p'+c.s+'"/></svg></span><span class="s su'+c.s+'"><svg><use href="#p'+c.s+'"/></svg></span>'+(c.r>7?'<span class="v">vale '+val(c)+'</span>':'');
-  d.setAttribute('aria-label',nomCarta(c));if(fn)d.onclick=fn;return d}
+  d.setAttribute('aria-label',nomCarta(c));d.dataset.id=c.id;if(fn){d.onclick=fn;d.tabIndex=0;d.setAttribute('role','button');if((cls||'').includes('pick'))d.setAttribute('aria-pressed','true');d.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();fn();const n=document.querySelector(`.c[data-id="${c.id}"][tabindex]`);if(n)n.focus()}}return d}
 function render(){
   document.body.classList.toggle('clas',O.est=='c');$('mesa').dataset.m=O.m;
   const rv=$('rivales');rv.innerHTML='';

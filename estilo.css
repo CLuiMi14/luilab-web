@@ -149,7 +149,7 @@ a.bt{display:inline-flex;align-items:center;text-decoration:none}[hidden]{displa
 .btn.tg span{font-size:1.25em}
 .app.tp{grid-template-columns:40px 1fr;gap:10px;padding:8px 10px;border-radius:12px}
 .app.tp img,.app.tp .ini{width:40px;height:40px;border-radius:10px}.app.tp .ini{font-size:18px}
-.app.tp p{margin-bottom:6px}.app.tp .bt{min-height:34px;padding:0 14px;font-size:13px}
+.app.tp p{margin-bottom:6px}.app.tp .bt{min-height:44px;padding:0 14px;font-size:13px}
 .app.tg{grid-template-columns:96px 1fr;gap:18px;padding:22px}
 .app.tg img,.app.tg .ini{width:96px;height:96px;border-radius:22px}.app.tg .ini{font-size:40px}
 #menu{align-items:start}.btn svg{flex:none}
@@ -162,7 +162,7 @@ a.bt{display:inline-flex;align-items:center;text-decoration:none}[hidden]{displa
 #menu>.pill,#menu>.lnk,#menu>.ztx{grid-column:1/-1;justify-self:center}
 .btn.pill{aspect-ratio:auto;flex-direction:row;width:auto;border-radius:999px;padding:6px 16px;gap:8px;min-height:calc(40px*var(--fs,1))}
 .btn.pill svg{width:calc(20px*var(--fs,1));height:calc(20px*var(--fs,1))}
-.lnk{background:none;border:0;color:var(--tx2);text-decoration:underline;font:inherit;font-size:calc(14px*var(--fs,1));cursor:pointer;padding:8px 6px;min-height:40px}
+.lnk{background:none;border:0;color:var(--tx2);text-decoration:underline;font:inherit;font-size:calc(14px*var(--fs,1));cursor:pointer;padding:8px 6px;min-height:44px}
 .lnk:hover,.lnk:focus-visible{color:var(--acct);outline:none}
 .ztx{margin:0;color:var(--tx2);font-size:calc(15px*var(--fs,1));text-align:center}
 .apps>.carp{grid-column:1/-1;padding:0 10px}.carp>.apps{padding-bottom:12px}
@@ -193,3 +193,4 @@ main{container-type:inline-size}
 #menu.zl>.btn svg{max-width:44cqmin;max-height:44cqmin}
 #menu.zl>.btn.chato svg{max-width:60cqh;max-height:60cqh}
 @container (max-width:130px){#menu.zl>.btn.chato{gap:4px}#menu.zl>.btn.chato svg{width:16px;height:16px}#menu.zl>.btn.chato span{font-size:max(9px,min(1em,calc((100cqw - 32px)/5.1)))}}
+#menu.zl>.lnk{min-height:44px}
