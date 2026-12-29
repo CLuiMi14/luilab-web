@@ -31,7 +31,7 @@ function norm(){C.items.forEach(function(it,i){if(!it.id)it.id='i'+i});
  if(!C.carp){C.carp=[];(C.juegos||[]).forEach(function(j){if(j.cat&&!C.carp.some(function(c){return c.n===j.cat}))C.carp.push({n:j.cat})})}
  if(!C.vp){var pv={};['cab','top','cen','pie'].forEach(function(z){C.zonas[z].forEach(function(q){if(q.k==='viva')pv[q.p]=1})});['reto','racha','seguir','medallas'].forEach(function(k){if(!pv[k])C.zonas.cen.push({k:'viva',p:k})});C.vp=1}
  if(C.lz!==12){(C.zonas.cen||[]).forEach(function(q){if(q.w>0){q.x*=2;q.y*=2;q.w*=2;q.h*=2}});C.lz=12}
- ['tfs','bfs'].forEach(function(k){if(C[k]===undefined)C[k]=1});C.fam=C.fam||'roboto'}
+ ['kfs','tfs','bfs','ffs'].forEach(function(k){if(typeof C[k]!=='number'||!(C[k]>=0&&C[k]<=3))C[k]=1});C.fam=C.fam||'roboto'}
 function cargar(){msg('Cargando…');return api('contents/contenido.json?ref=main').then(function(r){sha=r.sha;C=JSON.parse(new TextDecoder().decode(deb64(r.content)));norm();sucio=false;pantalla('ed');pintar();msg('')})}
 /* ---------- formulario ---------- */
 var abiertos={};
@@ -46,12 +46,12 @@ function mover(p,arr,i,que,sinBorrar){var f=el('div','ab','',p);
  if(!sinBorrar)boton(f,'Borrar '+que,function(){if(confirm('¿Borrar '+que+'? Se aplica al publicar.')){arr.splice(i,1);abiertos={};cambio();pintar()}})}
 /* tamaño del recuadro y de la letra: Normal es como se veía antes */
 function tamanos(p,obj,txtCuadro){if(!obj.tam)obj.tam='n';lista(p,txtCuadro,['p','n','g'],['Pequeño','Normal','Grande'],obj,'tam');
- el('label','','Tamaño de la letra',p);var s=el('select','',undefined,p);s.setAttribute('aria-label','Tamaño de la letra');['Pequeña','Normal','Grande','Muy grande'].forEach(function(t,k){el('option','',t,s).value=k});s.value=obj.fs===undefined?1:obj.fs;s.onchange=function(){obj.fs=+s.value;cambio()}}
+ el('label','','Tamaño de la letra',p);var s=el('select','',undefined,p);s.setAttribute('aria-label','Tamaño de la letra');['Pequeña','Normal','Grande','Muy grande'].forEach(function(t,k){el('option','',t,s).value=k});s.value=obj.fs===undefined?1:obj.fs;s.onchange=function(){obj.fs=+s.value;cambio()};return s}
 var ZN=[['cab','Cabecera'],['top','Arriba, al centro'],['cen','Centro (botones principales)'],['pie','Pie de página (enlaces chicos)']];
 var FNOM=['Pequeña','Normal','Grande','Muy grande'];
 function itemPor(id){return C.items.filter(function(x){return x.id===id})[0]}
 function nomEl(p){return p.k==='logo'?'Logo':p.k==='firma'?'Firma LuiLab':p.k==='texto'?'Texto: '+(p.t||'(vacío)').slice(0,24):p.k==='enlace'?'Enlace: '+(p.n||'(sin nombre)'):p.k==='viva'?'Panel: '+(VN[p.p]||p.p):(itemPor(p.ref)||{n:'(borrado)'}).n}
-function letra(p,obj,txt){el('label','',txt||'Tamaño de la letra',p);var s=el('select','',undefined,p);s.setAttribute('aria-label',txt||'Tamaño de la letra');FNOM.forEach(function(t,k){el('option','',t,s).value=k});s.value=obj.fs===undefined?1:obj.fs;s.onchange=function(){obj.fs=+s.value;cambio()}}
+function letra(p,obj,txt){el('label','',txt||'Tamaño de la letra',p);var s=el('select','',undefined,p);s.setAttribute('aria-label',txt||'Tamaño de la letra');FNOM.forEach(function(t,k){el('option','',t,s).value=k});s.value=obj.fs===undefined?1:obj.fs;s.onchange=function(){obj.fs=+s.value;cambio()};return s}
 function lista2(p,nombre,ops,textos,get,set){el('label','',nombre,p);var s=el('select','',undefined,p);s.setAttribute('aria-label',nombre);ops.forEach(function(o,i){el('option','',textos[i],s).value=o});s.value=get();s.onchange=function(){set(s.value);cambio()}}
 function zonaEl(p,zk,i){var l=C.zonas[zk],x=l[i];if(x.k==='item'&&!x.tam)x.tam='n';var b=bloque(p,'z'+zk+i,nomEl(x));
  if(x.k==='texto')campo(b,'Texto',x,'t',true,200);
@@ -114,8 +114,7 @@ function pintar(){var y=scrollY,r=$('ed');r.innerHTML='';
  campo(p,'Etiqueta sobre el título',C,'kick',false,40);campo(p,'Título',C,'ttl',false,90);campo(p,'Bajada',C,'sub',true,220);
  var fr={t:C.frases.join('\n')};var a=campo(p,'Frases que aparecen y desaparecen (una por línea)',fr,'t',true);a.oninput=function(){C.frases=a.value.split('\n').map(function(x){return x.trim()}).filter(Boolean);cambio()};
  el('h3','','Letras de toda la web',r);var lw=bloque(r,'letras','Título, bajada y tipo de letra');
- var tt={fs:C.tfs},bb={fs:C.bfs};letra(lw,tt,'Tamaño del título');lw.lastChild.onchange=function(){C.tfs=+lw.lastChild.value;cambio()};
- letra(lw,bb,'Tamaño de la bajada');lw.lastChild.onchange=function(){C.bfs=+lw.lastChild.value;cambio()};
+ [['kfs','Tamaño de la etiqueta sobre el título'],['tfs','Tamaño del título'],['bfs','Tamaño de la bajada'],['ffs','Tamaño de las frases que aparecen y desaparecen']].forEach(function(q){var o={fs:C[q[0]]},s=letra(lw,o,q[1]);s.onchange=function(){C[q[0]]=+s.value;cambio()}});
  lista2(lw,'Tipo de letra',['roboto','sis','serif','mono'],['Roboto (actual)','Sistema (Segoe / Android)','Con serifa (Georgia)','Máquina de escribir'],function(){return C.fam},function(v){C.fam=v});
  el('h3','','Maqueta de la portada',r);
  el('p','nota','La página tiene 4 zonas. Pon en cada una lo que quieras, o déjala vacía. Lo que no pongas en ninguna zona queda oculto, no se borra.',r);

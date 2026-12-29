@@ -34,7 +34,7 @@ function render(){var Z=zonas(),H={cab:$('zCab'),top:$('zTop'),cen:$('menu'),pie
    H[z].appendChild(b)})});
  $('viva').hidden=!$('viva').querySelector('.vp:not(:empty)');
  var fam={sis:'"Segoe UI",system-ui,sans-serif',serif:'Georgia,"Times New Roman",serif',mono:'ui-monospace,Consolas,monospace'}[C.fam];document.body.style.fontFamily=fam||'';
- if(C.tfs!==undefined&&ES[C.tfs])$('ttl').style.setProperty('--fs',ES[C.tfs]);if(C.bfs!==undefined&&ES[C.bfs])$('sub').style.setProperty('--fs',ES[C.bfs])}
+ [['ttl','tfs'],['sub','bfs'],['kick','kfs'],['term','ffs']].forEach(function(q){var f=ES[C[q[1]]];if(f)$(q[0]).style.setProperty('--fs',f)})}
 function juego(u){return /^juegos\/[\w\-.\/]*$/.test(u||'')&&u.indexOf('..')<0?u:''}
 function apps(it){var c=$('sA');c.innerHTML='';var js=it.k==='juegos',lista=js?(C.juegos||[]):C.apps;c.hidden=it.k!=='apps'&&!js;if(c.hidden)return;
  function tarjeta(a,dest){var f=el('article','app'),g;tam(f,a);if(ruta(a.icono)){g=el('img');g.alt='';g.src=a.icono}else g=el('div','ini',a.n.charAt(0).toUpperCase());f.appendChild(g);
