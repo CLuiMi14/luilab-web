@@ -408,10 +408,12 @@
    "n": "Conocimiento"
   }
  ],
- "tfs": null,
- "bfs": null,
+ "tfs": 0,
+ "bfs": 1,
  "fam": "roboto",
  "lienzo": true,
  "lz": 12,
- "vp": 1
+ "vp": 1,
+ "kfs": 1,
+ "ffs": 1
 }
