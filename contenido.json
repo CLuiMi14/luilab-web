@@ -24,6 +24,13 @@
    "k": "juegos"
   },
   {
+   "n": "Rincón de calma",
+   "i": "calma",
+   "k": "enlace",
+   "u": "juegos/calma/",
+   "t": "Tres juegos sensoriales tranquilos: botella de calma, colores suaves y reloj de arena. Sin puntajes ni tiempos. Ayuda a relajarse; no es un tratamiento."
+  },
+  {
    "n": "Quiénes somos",
    "i": "persona",
    "t": "En LuiLab creamos soluciones tecnológicas para el día a día: ordenar tus gastos, seguir tu rutina o salir de una reunión con los acuerdos claros.\n\nPartimos de un problema real y lo convertimos en una herramienta simple.\n\n• Simple: se entiende a la primera.\n• Tuya: tus registros se guardan en tu equipo.\n• Viva: mejora con lo que nos cuentas.\n\n¿Hay algo que te quita tiempo todos los días? Cuéntanos y busquemos la solución.",
@@ -209,13 +216,6 @@
    "u": "juegos/palabra/",
    "icono": "img/juego-palabra.svg",
    "cat": "Conocimiento"
-  },
-  {
-   "n": "Rincón de calma",
-   "d": "Tres juegos sensoriales tranquilos: botella de calma, colores suaves y reloj de arena. Sin puntajes ni tiempos. Ayuda a relajarse; no es un tratamiento.",
-   "u": "juegos/calma/",
-   "icono": "img/juego-calma.svg",
-   "cat": "Calma y autorregulación"
   }
  ]
 }
