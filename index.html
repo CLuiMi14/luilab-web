@@ -13,13 +13,13 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <meta name="theme-color" content="#0B1530">
-<link rel="stylesheet" href="estilo.css?v=6">
+<link rel="stylesheet" href="estilo.css?v=7">
 </head>
 <body class="dark">
 <script src="luilab-firma.js?v=5" data-fondo="#0B1530" data-nombre="luilab.cl"></script>
 <div id="grid"></div><div id="glow"></div><canvas id="trail"></canvas>
 <header>
-  <div class="marca"><button class="med" id="bLogo" title="LuiLab" aria-label="Ícono de LuiLab"><img id="logo" alt="" src="img/logo.svg"></button><button class="lp" id="firma" title="LuiLab" aria-label="LuiLab, repetir firma"></button></div>
+  <div class="marca" id="zCab"><button class="med" id="bLogo" title="LuiLab" aria-label="Ícono de LuiLab"><img id="logo" alt="" src="img/logo.svg"></button><button class="lp" id="firma" title="LuiLab" aria-label="LuiLab, repetir firma"></button></div>
   <button class="tb" id="bTema" title="Tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /></svg></button>
   <button class="tb" id="bInfo" title="Información" aria-label="Información">i</button>
 </header>
@@ -30,9 +30,12 @@
     <p id="sub">Herramientas útiles que se instalan en tu celular o computador, sin complicaciones.</p>
     <div class="term" id="term" aria-hidden="true"></div>
   </section>
+  <div id="zTop" class="zf"></div>
   <nav id="menu" aria-label="Menú principal"></nav>
   <section id="viva" class="viva" aria-label="Juegos: retos y rachas" hidden></section>
 </main>
+<nav id="zPie" class="zf" aria-label="Enlaces del pie"></nav>
+<div id="guarda" hidden></div>
 <footer><span>© 2026 LuiLab</span><span id="modo"></span></footer>
 <dialog id="dSec"><div class="dh" id="sT"></div><div class="db"><div id="sB"></div><div class="ab" id="sC"></div><div id="sA" class="apps" hidden></div></div><div class="df"><button class="bt p" data-cierra>Aceptar</button></div></dialog>
 <dialog id="dFicha"><div class="dh" id="fT"></div><div class="db"><p id="fD"></p><div class="fcols"><div><h4>Imágenes</h4><div class="gal" id="fG"></div></div><div id="fP"><h4>Pruébalo</h4><div class="sim" id="fS"></div><p class="nota">Demostración con datos de ejemplo. No guarda nada.</p></div></div></div><div class="df"><a class="bt" id="fA" target="_blank" rel="noopener">Abrir la app completa</a><button class="bt p" data-cierra>Volver</button></div></dialog>
