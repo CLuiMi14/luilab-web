@@ -48,11 +48,12 @@ function tamanos(p,obj,txtCuadro){if(!obj.tam)obj.tam='n';lista(p,txtCuadro,['p'
 var ZN=[['cab','Cabecera'],['top','Arriba, al centro'],['cen','Centro (botones principales)'],['pie','Pie de página (enlaces chicos)']];
 var FNOM=['Pequeña','Normal','Grande','Muy grande'];
 function itemPor(id){return C.items.filter(function(x){return x.id===id})[0]}
-function nomEl(p){return p.k==='logo'?'Logo':p.k==='firma'?'Firma LuiLab':p.k==='texto'?'Texto: '+(p.t||'(vacío)').slice(0,24):(itemPor(p.ref)||{n:'(borrado)'}).n}
+function nomEl(p){return p.k==='logo'?'Logo':p.k==='firma'?'Firma LuiLab':p.k==='texto'?'Texto: '+(p.t||'(vacío)').slice(0,24):p.k==='enlace'?'Enlace: '+(p.n||'(sin nombre)'):(itemPor(p.ref)||{n:'(borrado)'}).n}
 function letra(p,obj,txt){el('label','',txt||'Tamaño de la letra',p);var s=el('select','',undefined,p);s.setAttribute('aria-label',txt||'Tamaño de la letra');FNOM.forEach(function(t,k){el('option','',t,s).value=k});s.value=obj.fs===undefined?1:obj.fs;s.onchange=function(){obj.fs=+s.value;cambio()}}
 function lista2(p,nombre,ops,textos,get,set){el('label','',nombre,p);var s=el('select','',undefined,p);s.setAttribute('aria-label',nombre);ops.forEach(function(o,i){el('option','',textos[i],s).value=o});s.value=get();s.onchange=function(){set(s.value);cambio()}}
 function zonaEl(p,zk,i){var l=C.zonas[zk],x=l[i];if(x.k==='item'&&!x.tam)x.tam='n';var b=bloque(p,'z'+zk+i,nomEl(x));
  if(x.k==='texto')campo(b,'Texto',x,'t',true,200);
+ if(x.k==='enlace'){campo(b,'Nombre del enlace',x,'n',false,40);campo(b,'Dirección (https://…)',x,'u',false,300);lista(b,'Forma',['link','pill'],['Enlace chico','Píldora'],x,'e')}
  if(x.k==='item'){lista(b,'Forma',['cubo','pill','link'],['Recuadro','Píldora','Enlace chico'],x,'e');if((x.e||'cubo')==='cubo')lista(b,'Tamaño del recuadro',['p','n','g'],['Pequeño','Normal','Grande'],x,'tam')}
  letra(b,x);var f=el('div','ab','',b);
  if(i>0)boton(f,'Antes',function(){l.splice(i-1,0,l.splice(i,1)[0]);abiertos={};cambio();pintar()});
@@ -60,10 +61,10 @@ function zonaEl(p,zk,i){var l=C.zonas[zk],x=l[i];if(x.k==='item'&&!x.tam)x.tam='
  var m=el('div','ab','',b);ZN.forEach(function(z){if(z[0]!==zk)boton(m,'Mover a: '+z[1].split(' (')[0],function(){l.splice(i,1);C.zonas[z[0]].push(x);abiertos={};cambio();pintar()})});
  boton(el('div','ab','',b),'Quitar de la zona',function(){l.splice(i,1);abiertos={};cambio();pintar()})}
 function agregarZona(p,zk){var s=el('select','',undefined,p);s.setAttribute('aria-label','Agregar a la zona');el('option','','Agregar a esta zona…',s).value='';
- var puestos={};['cab','top','cen','pie'].forEach(function(z){C.zonas[z].forEach(function(q){puestos[q.k==='item'?q.ref:q.k]=1})});
- C.items.forEach(function(it){if(!puestos[it.id])el('option','','Botón: '+it.n,s).value='item:'+it.id});
+ var puestos={};['cab','top','cen','pie'].forEach(function(z){C.zonas[z].forEach(function(q){puestos[q.k]=1})});
+ C.items.forEach(function(it){el('option','','Enlace a: '+it.n,s).value='item:'+it.id});el('option','','Enlace a otro sitio (https://)',s).value='enlace';
  if(!puestos.logo)el('option','','Logo',s).value='logo';if(!puestos.firma)el('option','','Firma LuiLab',s).value='firma';el('option','','Texto libre',s).value='texto';
- s.onchange=function(){var v=s.value;if(!v)return;var q;if(v==='logo'||v==='firma')q={k:v,fs:1};else if(v==='texto')q={k:'texto',t:'Texto',fs:1};else q={k:'item',ref:v.slice(5),e:zk==='pie'?'link':'cubo',tam:'n',fs:1};C.zonas[zk].push(q);abiertos['z'+zk+(C.zonas[zk].length-1)]=true;cambio();pintar()}}
+ s.onchange=function(){var v=s.value;if(!v)return;var q;if(v==='logo'||v==='firma')q={k:v,fs:1};else if(v==='texto')q={k:'texto',t:'Texto',fs:1};else if(v==='enlace')q={k:'enlace',n:'Nuevo enlace',u:'https://',e:'link',fs:1};else q={k:'item',ref:v.slice(5),e:zk==='pie'?'link':'cubo',tam:'n',fs:1};C.zonas[zk].push(q);abiertos['z'+zk+(C.zonas[zk].length-1)]=true;cambio();pintar()}}
 function achicar(file){return createImageBitmap(file).then(function(b){var w=Math.min(480,b.width),h=Math.round(b.height*w/b.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(b,0,0,w,h);return c.toDataURL('image/jpeg',.82)})}
 function archivo(p,texto,fn){el('label','',texto,p);var i=el('input','',undefined,p);i.type='file';i.accept='image/*';i.setAttribute('aria-label',texto);i.onchange=function(){if(i.files[0])achicar(i.files[0]).then(function(d){fn(d);cambio();pintar()},function(){msg('No se pudo leer esa imagen.')})}}
 function pintar(){var y=scrollY,r=$('ed');r.innerHTML='';
@@ -101,6 +102,7 @@ function pintar(){var y=scrollY,r=$('ed');r.innerHTML='';
 /* ---------- publicar ---------- */
 function utf8(s){return b64(new TextEncoder().encode(s))}
 function publicar(){
+ if(['cab','top','cen','pie'].some(function(z){return C.zonas[z].some(function(q){return q.k==='enlace'&&!/^https:\/\//i.test((q.u||'').trim())})}))return msg('Los enlaces de las zonas deben empezar con https://');
  if(C.carp.some(function(c){return !c.n.trim()}))return msg('Las carpetas necesitan nombre.');
  if(C.items.some(function(x){return !x.n.trim()})||C.apps.some(function(x){return !x.n.trim()}))return msg('Todos los botones y proyectos necesitan nombre.');
  if(C.apps.some(function(x){return x.u&&!/^https:\/\//i.test(x.u.trim())}))return msg('Los enlaces deben empezar con https://');
