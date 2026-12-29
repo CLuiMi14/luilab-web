@@ -29,6 +29,7 @@ function norm(){C.items.forEach(function(it,i){if(!it.id)it.id='i'+i});
  if(!C.zonas)C.zonas={cab:[{k:'logo',fs:1},{k:'firma',fs:1}],top:[],cen:C.items.map(function(it){return{k:'item',ref:it.id,e:'cubo',tam:it.tam||'n',fs:it.fs===undefined?1:it.fs}}),pie:[]};
  ['cab','top','cen','pie'].forEach(function(z){C.zonas[z]=C.zonas[z]||[]});
  if(!C.carp){C.carp=[];(C.juegos||[]).forEach(function(j){if(j.cat&&!C.carp.some(function(c){return c.n===j.cat}))C.carp.push({n:j.cat})})}
+ if(!C.vp){var pv={};['cab','top','cen','pie'].forEach(function(z){C.zonas[z].forEach(function(q){if(q.k==='viva')pv[q.p]=1})});['reto','racha','seguir','medallas'].forEach(function(k){if(!pv[k])C.zonas.cen.push({k:'viva',p:k})});C.vp=1}
  if(C.lz!==12){(C.zonas.cen||[]).forEach(function(q){if(q.w>0){q.x*=2;q.y*=2;q.w*=2;q.h*=2}});C.lz=12}
  ['tfs','bfs'].forEach(function(k){if(C[k]===undefined)C[k]=1});C.fam=C.fam||'roboto'}
 function cargar(){msg('Cargando…');return api('contents/contenido.json?ref=main').then(function(r){sha=r.sha;C=JSON.parse(new TextDecoder().decode(deb64(r.content)));norm();sucio=false;pantalla('ed');pintar();msg('')})}
@@ -80,10 +81,13 @@ function autoLienzo(){/* da posición a lo que no la tiene o choca con otro: pri
   if(!buena){var sz=tamIni(q);q.w=sz[0];q.h=sz[1];q.x=0;q.y=0;outer:for(var y=0;y<80;y++)for(var x=0;x<=CO-q.w;x++){q.x=x;q.y=y;if(puestos.every(function(o){return !ocupa(q,o)}))break outer}}
   puestos.push(q)})}
 function lienzoVista(r){autoLienzo();
- el('p','nota','Arrastra un recuadro para moverlo y estira la esquina verde para cambiarle ancho y alto. Los demás no se mueven; si lo sueltas encima de otro, vuelve a su lugar. Cada celda es media celda de antes. En el celular se arma solo, en 6 columnas.',r);
+ el('p','nota','Arrastra un recuadro para moverlo y estira el cuadrito de color de abajo a la derecha para cambiarle ancho y alto. Los demás no se mueven; si lo sueltas encima de otro, vuelve a su lugar. Cada celda es media celda de antes. En el celular se arma solo, en 6 columnas.',r);
  var f=el('div','ab','',r);var chk=el('label','','',f);var cb=el('input','',undefined,chk);cb.type='checkbox';cb.checked=!!C.lienzo;chk.appendChild(document.createTextNode(' Usar el lienzo en la web'));cb.onchange=function(){C.lienzo=cb.checked;cambio()};
  boton(f,'Acomodar de nuevo',function(){if(confirm('¿Volver a acomodar todos en orden? Se pierde la posición actual.')){C.zonas.cen.forEach(function(q){delete q.x;delete q.y;delete q.w;delete q.h});autoLienzo();cambio();pintar()}});
- el('p','nota','Para agregar o quitar recuadros usa la pestaña Contenido, zona «Centro».',r);
+ el('p','nota','Achicar un recuadro no cambia sus letras ni su ícono; eso se ajusta en Contenido.',r);
+ var sin=[];C.items.forEach(function(it){if(!C.zonas.cen.some(function(q){return q.k==='item'&&q.ref===it.id}))sin.push(['Botón: '+it.n,{k:'item',ref:it.id,e:'cubo',tam:'n',fs:1}])});
+ Object.keys(VN).forEach(function(k){if(!['cab','top','cen','pie'].some(function(z){return C.zonas[z].some(function(q){return q.k==='viva'&&q.p===k})}))sin.push(['Panel: '+VN[k],{k:'viva',p:k}])});
+ if(sin.length){el('b','','Agregar al lienzo',r);var pl=el('div','ab','',r);sin.forEach(function(s){boton(pl,'+ '+s[0],function(){C.zonas.cen.push(s[1]);autoLienzo();cambio();pintar()})})}
  var L=el('div','lienzo','',r),sel=null,cel=el('div','celu','',r);
  function geom(){var W=L.clientWidth||600,CW=(W-(CO-1)*GAP)/CO;return{CW:CW,CH:CW}}
  function pos(d,t,g){d.style.left=(t.x*(g.CW+GAP))+'px';d.style.top=(t.y*(g.CH+GAP))+'px';d.style.width=(t.w*g.CW+(t.w-1)*GAP)+'px';d.style.height=(t.h*g.CH+(t.h-1)*GAP)+'px'}
