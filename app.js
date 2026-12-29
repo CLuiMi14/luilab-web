@@ -11,13 +11,33 @@ function svg(k){return '<svg viewBox="0 0 24 24"><path d="'+(IC[k]||IC.estrella)
 function ruta(s){return /^img\/[\w\-./]+$/.test(s||'')&&s.indexOf('..')<0?s:''}
 var ES=[.85,1,1.25,1.5];function tam(e,x){var t=['p','n','g'].indexOf(x.tam)<0?'n':x.tam,f=ES[x.fs]||1;e.className+=' t'+t;if(f!==1)e.style.setProperty('--fs',f)}
 function web(u){return /^https?:\/\//i.test(u||'')}
-function render(){var m=$('menu');m.innerHTML='';
- C.items.forEach(function(it,ix){var b=el('button','btn');tam(b,it);b.style.setProperty('--n',ix);b.innerHTML=svg(it.i);b.appendChild(el('span','',it.n));b.onclick=function(){abrir(it)};m.appendChild(b)})}
+function iid(it,i){return it.id||('i'+i)}
+function zonas(){if(C.zonas)return C.zonas;return{cab:[{k:'logo'},{k:'firma'}],top:[],cen:C.items.map(function(it,i){return{k:'item',ref:iid(it,i),e:'cubo',tam:it.tam,fs:it.fs}}),pie:[]}}
+function escala(e,x){var f=ES[x.fs]||1;if(f!==1)e.style.setProperty('--fs',f)}
+function nodo(p,n){var it=null;
+ if(p.k==='logo'){var l=$('bLogo');escala(l,p);return l}
+ if(p.k==='firma'){var fi=$('firma');escala(fi,p);return fi}
+ if(p.k==='texto'){var t=el('p','ztx',p.t||'');escala(t,p);return t}
+ C.items.forEach(function(x,i){if(iid(x,i)===p.ref)it=x});if(!it)return null;var b;
+ if(p.e==='link'){b=el('button','lnk',it.n);escala(b,p)}
+ else if(p.e==='pill'){b=el('button','btn pill');escala(b,p);b.innerHTML=svg(it.i);b.appendChild(el('span','',it.n))}
+ else{b=el('button','btn');tam(b,p);b.innerHTML=svg(it.i);b.appendChild(el('span','',it.n))}
+ b.style.setProperty('--n',n);b.onclick=function(){abrir(it)};return b}
+function render(){var Z=zonas(),H={cab:$('zCab'),top:$('zTop'),cen:$('menu'),pie:$('zPie')},g=$('guarda');
+ g.appendChild($('bLogo'));g.appendChild($('firma'));['cab','top','cen','pie'].forEach(function(z){H[z].innerHTML=''});
+ var n=0;['cab','top','cen','pie'].forEach(function(z){(Z[z]||[]).forEach(function(p){var b=nodo(p,n++);if(b)H[z].appendChild(b)})});
+ var fam={sis:'"Segoe UI",system-ui,sans-serif',serif:'Georgia,"Times New Roman",serif',mono:'ui-monospace,Consolas,monospace'}[C.fam];document.body.style.fontFamily=fam||'';
+ if(C.tfs!==undefined&&ES[C.tfs])$('ttl').style.setProperty('--fs',ES[C.tfs]);if(C.bfs!==undefined&&ES[C.bfs])$('sub').style.setProperty('--fs',ES[C.bfs])}
 function juego(u){return /^juegos\/[\w\-.\/]*$/.test(u||'')&&u.indexOf('..')<0?u:''}
 function apps(it){var c=$('sA');c.innerHTML='';var js=it.k==='juegos',lista=js?(C.juegos||[]):C.apps;c.hidden=it.k!=='apps'&&!js;if(c.hidden)return;
- var cat=null;lista.forEach(function(a){if(js&&a.cat&&a.cat!==cat){cat=a.cat;var h=el('h4','gh',cat);c.appendChild(h)}var f=el('article','app'),g;tam(f,a);if(ruta(a.icono)){g=el('img');g.alt='';g.src=a.icono}else g=el('div','ini',a.n.charAt(0).toUpperCase());f.appendChild(g);
+ function tarjeta(a,dest){var f=el('article','app'),g;tam(f,a);if(ruta(a.icono)){g=el('img');g.alt='';g.src=a.icono}else g=el('div','ini',a.n.charAt(0).toUpperCase());f.appendChild(g);
   var d=el('div');d.appendChild(el('h3','',a.n));d.appendChild(el('p','',a.d));var b=el('div','ab'),v=el('button','bt p',js?'Jugar':'Ver y probar');v.setAttribute('aria-label',(js?'Jugar ':'Ver y probar ')+a.n);b.appendChild(v);
-  f.onclick=function(){if(js){var g=juego(a.u);if(g)window.open(g,'_blank','noopener');return}ficha(a)};d.appendChild(b);f.appendChild(d);c.appendChild(f)})}
+  f.onclick=function(){if(js){var g=juego(a.u);if(g)window.open(g,'_blank','noopener');return}ficha(a)};d.appendChild(b);f.appendChild(d);dest.appendChild(f)}
+ if(!js){lista.forEach(function(a){tarjeta(a,c)});return}
+ /* carpetas: cada una agrupa juegos y se pliega; el orden lo da C.carp */
+ var nom=(C.carp||[]).map(function(x){return x.n}),sin=[];lista.forEach(function(a){if(a.cat&&nom.indexOf(a.cat)<0)nom.push(a.cat)});
+ lista.forEach(function(a){if(!a.cat)tarjeta(a,c)});
+ nom.forEach(function(n){var js2=lista.filter(function(a){return a.cat===n});if(!js2.length)return;var d=el('details','carp'),s=el('summary','',n+' ('+js2.length+')'),box=el('div','apps');d.open=true;d.appendChild(s);d.appendChild(box);js2.forEach(function(a){tarjeta(a,box)});c.appendChild(d)})}
 /* ficha del proyecto: imágenes y demostración pequeña */
 var parar=null;
 function ficha(a){$('fT').textContent=a.n;$('fD').textContent=a.d;var g=$('fG');g.innerHTML='';
