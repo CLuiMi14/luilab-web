@@ -192,3 +192,4 @@ main{container-type:inline-size}
 #menu.zl>.btn.chato span,#menu .btn.tp span{font-size:max(9px,min(1em,calc((100cqw - 20px - 22px*var(--fs,1))/5.8)))}
 #menu.zl>.btn svg{max-width:44cqmin;max-height:44cqmin}
 #menu.zl>.btn.chato svg{max-width:60cqh;max-height:60cqh}
+@container (max-width:130px){#menu.zl>.btn.chato{gap:4px}#menu.zl>.btn.chato svg{width:16px;height:16px}#menu.zl>.btn.chato span{font-size:max(9px,min(1em,calc((100cqw - 32px)/5.1)))}}
