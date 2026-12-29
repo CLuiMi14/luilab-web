@@ -67,7 +67,42 @@ function agregarZona(p,zk){var s=el('select','',undefined,p);s.setAttribute('ari
  s.onchange=function(){var v=s.value;if(!v)return;var q;if(v==='logo'||v==='firma')q={k:v,fs:1};else if(v==='texto')q={k:'texto',t:'Texto',fs:1};else if(v==='enlace')q={k:'enlace',n:'Nuevo enlace',u:'https://',e:'link',fs:1};else q={k:'item',ref:v.slice(5),e:zk==='pie'?'link':'cubo',tam:'n',fs:1};C.zonas[zk].push(q);abiertos['z'+zk+(C.zonas[zk].length-1)]=true;cambio();pintar()}}
 function achicar(file){return createImageBitmap(file).then(function(b){var w=Math.min(480,b.width),h=Math.round(b.height*w/b.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(b,0,0,w,h);return c.toDataURL('image/jpeg',.82)})}
 function archivo(p,texto,fn){el('label','',texto,p);var i=el('input','',undefined,p);i.type='file';i.accept='image/*';i.setAttribute('aria-label',texto);i.onchange=function(){if(i.files[0])achicar(i.files[0]).then(function(d){fn(d);cambio();pintar()},function(){msg('No se pudo leer esa imagen.')})}}
+var vista='c';
+/* ---------- pestaña Lienzo: arrastrar y estirar los recuadros de la zona Centro ---------- */
+var CO=6,GAP=8;
+function ocupa(a,b){return a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h}
+function librePos(t,sin){return C.zonas.cen.every(function(q){return q===sin||!(q.x>=0)||!ocupa(t,q)})}
+function autoLienzo(){/* da posición a lo que no la tiene o choca con otro: primer hueco libre, de izquierda a derecha */
+ var puestos=[];C.zonas.cen.forEach(function(q){var buena=q.x>=0&&q.y>=0&&q.w>0&&q.h>0&&q.x+q.w<=CO&&puestos.every(function(o){return !ocupa(q,o)});
+  if(!buena){var g=q.k==='item'&&q.tam==='g';q.w=g?2:1;q.h=g?2:1;q.x=0;q.y=0;outer:for(var y=0;y<80;y++)for(var x=0;x<=CO-q.w;x++){q.x=x;q.y=y;if(puestos.every(function(o){return !ocupa(q,o)}))break outer}}
+  puestos.push(q)})}
+function lienzoVista(r){autoLienzo();
+ el('p','nota','Arrastra un recuadro para moverlo y estira la esquina verde para cambiarle ancho y alto. Los demás no se mueven; si lo sueltas encima de otro, vuelve a su lugar. En el celular se arma solo, en 3 columnas.',r);
+ var f=el('div','ab','',r);var chk=el('label','','',f);var cb=el('input','',undefined,chk);cb.type='checkbox';cb.checked=!!C.lienzo;chk.appendChild(document.createTextNode(' Usar el lienzo en la web'));cb.onchange=function(){C.lienzo=cb.checked;cambio()};
+ boton(f,'Acomodar de nuevo',function(){if(confirm('¿Volver a acomodar todos en orden? Se pierde la posición actual.')){C.zonas.cen.forEach(function(q){delete q.x;delete q.y;delete q.w;delete q.h});autoLienzo();cambio();pintar()}});
+ el('p','nota','Para agregar o quitar recuadros usa la pestaña Contenido, zona «Centro».',r);
+ var L=el('div','lienzo','',r),sel=null,cel=el('div','celu','',r);
+ function geom(){var W=L.clientWidth||600,CW=(W-(CO-1)*GAP)/CO;return{CW:CW,CH:CW}}
+ function pos(d,t,g){d.style.left=(t.x*(g.CW+GAP))+'px';d.style.top=(t.y*(g.CH+GAP))+'px';d.style.width=(t.w*g.CW+(t.w-1)*GAP)+'px';d.style.height=(t.h*g.CH+(t.h-1)*GAP)+'px'}
+ function dib(){var g=geom(),l=C.zonas.cen,f=Math.max.apply(null,l.map(function(q){return q.y+q.h}).concat([2]))+1;L.style.height=(f*(g.CH+GAP))+'px';L.style.backgroundSize=(g.CW+GAP)+'px '+(g.CH+GAP)+'px';L.innerHTML='';
+  l.forEach(function(t){var d=el('div','tl',undefined,L);pos(d,t,g);el('b','',nomEl(t),d);el('small','',t.w+'×'+t.h,d);var h=el('div','hd','',d);
+   d.onpointerdown=function(e){if(e.target===h)return;empezar(e,d,t,'mover')};h.onpointerdown=function(e){e.stopPropagation();empezar(e,d,t,'tam')}});
+  celular()}
+ function empezar(e,d,t,modo){e.preventDefault();d.setPointerCapture(e.pointerId);var g=geom(),x0=e.clientX,y0=e.clientY,o={x:t.x,y:t.y,w:t.w,h:t.h};d.classList.add('mov');
+  d.onpointermove=function(e){var dx=Math.round((e.clientX-x0)/(g.CW+GAP)),dy=Math.round((e.clientY-y0)/(g.CH+GAP)),n={x:o.x,y:o.y,w:o.w,h:o.h};
+   if(modo==='mover'){n.x=Math.max(0,Math.min(CO-o.w,o.x+dx));n.y=Math.max(0,o.y+dy)}else{n.w=Math.max(1,Math.min(CO-o.x,o.w+dx));n.h=Math.max(1,o.h+dy)}
+   var ok=librePos(n,t);d.classList.toggle('mal',!ok);if(ok&&(n.x!==t.x||n.y!==t.y||n.w!==t.w||n.h!==t.h)){t.x=n.x;t.y=n.y;t.w=n.w;t.h=n.h;pos(d,t,g);d.querySelector('small').textContent=t.w+'×'+t.h;cambio();celular()}};
+  d.onpointerup=function(){d.onpointermove=null;dib()}}
+ function celular(){cel.innerHTML='';el('h4','','Así se ve en el celular',cel);var K=3,W=190,w=(W-16-(K-1)*4)/K,oc={},mx=0,box=el('div','cbox','',cel);box.style.width=W+'px';
+  function lib(x,y,ww,hh){for(var i=0;i<ww;i++)for(var j=0;j<hh;j++)if(oc[(y+j)+','+(x+i)])return false;return true}
+  C.zonas.cen.slice().sort(function(a,b){return a.y-b.y||a.x-b.x}).forEach(function(t){var ww=Math.min(t.w,K),hh=t.h,y=0,x,ok=false;while(!ok){for(x=0;x<=K-ww;x++)if(lib(x,y,ww,hh)){ok=true;break}if(!ok)y++}
+   for(var i=0;i<ww;i++)for(var j=0;j<hh;j++)oc[(y+j)+','+(x+i)]=1;mx=Math.max(mx,y+hh);
+   var p=el('div','cp',nomEl(t),box);p.style.cssText='left:'+(8+x*(w+4))+'px;top:'+(8+y*(w+4))+'px;width:'+(ww*w+(ww-1)*4)+'px;height:'+(hh*w+(hh-1)*4)+'px'});
+  box.style.height=(mx*(w+4)+12)+'px'}
+ dib();addEventListener('resize',dib)}
 function pintar(){var y=scrollY,r=$('ed');r.innerHTML='';
+ var tb=el('div','ab','',r);var b1=boton(tb,'Contenido',function(){vista='c';pintar()}),b2=boton(tb,'Lienzo (arrastrar y estirar)',function(){vista='l';pintar()});(vista==='c'?b1:b2).className+=' on';
+ if(vista==='l'){lienzoVista(r);scrollTo(0,y);return}
  el('h3','','Portada',r);var p=bloque(r,'portada','Textos de la portada');
  campo(p,'Etiqueta sobre el título',C,'kick',false,40);campo(p,'Título',C,'ttl',false,90);campo(p,'Bajada',C,'sub',true,220);
  var fr={t:C.frases.join('\n')};var a=campo(p,'Frases que aparecen y desaparecen (una por línea)',fr,'t',true);a.oninput=function(){C.frases=a.value.split('\n').map(function(x){return x.trim()}).filter(Boolean);cambio()};
@@ -103,6 +138,7 @@ function pintar(){var y=scrollY,r=$('ed');r.innerHTML='';
 function utf8(s){return b64(new TextEncoder().encode(s))}
 function publicar(){
  if(['cab','top','cen','pie'].some(function(z){return C.zonas[z].some(function(q){return q.k==='enlace'&&!/^https:\/\//i.test((q.u||'').trim())})}))return msg('Los enlaces de las zonas deben empezar con https://');
+ if(C.lienzo)autoLienzo();
  if(C.carp.some(function(c){return !c.n.trim()}))return msg('Las carpetas necesitan nombre.');
  if(C.items.some(function(x){return !x.n.trim()})||C.apps.some(function(x){return !x.n.trim()}))return msg('Todos los botones y proyectos necesitan nombre.');
  if(C.apps.some(function(x){return x.u&&!/^https:\/\//i.test(x.u.trim())}))return msg('Los enlaces deben empezar con https://');
