@@ -18,6 +18,7 @@ function nodo(p,n){var it=null;
  if(p.k==='logo'){var l=$('bLogo');escala(l,p);return l}
  if(p.k==='firma'){var fi=$('firma');escala(fi,p);return fi}
  if(p.k==='texto'){var t=el('p','ztx',p.t||'');escala(t,p);return t}
+ if(p.k==='enlace'){var u=web(p.u)?p.u:'';var q=p.e==='pill'?el('button','btn pill'):el('button','lnk',p.n);escala(q,p);if(p.e==='pill'){q.innerHTML=svg('estrella');q.appendChild(el('span','',p.n))}q.style.setProperty('--n',n);q.onclick=function(){if(u)window.open(u,'_blank','noopener')};return q}
  C.items.forEach(function(x,i){if(iid(x,i)===p.ref)it=x});if(!it)return null;var b;
  if(p.e==='link'){b=el('button','lnk',it.n);escala(b,p)}
  else if(p.e==='pill'){b=el('button','btn pill');escala(b,p);b.innerHTML=svg(it.i);b.appendChild(el('span','',it.n))}
@@ -25,7 +26,11 @@ function nodo(p,n){var it=null;
  b.style.setProperty('--n',n);b.onclick=function(){abrir(it)};return b}
 function render(){var Z=zonas(),H={cab:$('zCab'),top:$('zTop'),cen:$('menu'),pie:$('zPie')},g=$('guarda');
  g.appendChild($('bLogo'));g.appendChild($('firma'));['cab','top','cen','pie'].forEach(function(z){H[z].innerHTML=''});
- var n=0;['cab','top','cen','pie'].forEach(function(z){(Z[z]||[]).forEach(function(p){var b=nodo(p,n++);if(b)H[z].appendChild(b)})});
+ var lien=!!C.lienzo&&(Z.cen||[]).length>0&&Z.cen.every(function(p){return p.w>0&&p.h>0&&p.x>=0&&p.y>=0});H.cen.classList.toggle('zl',lien);
+ var n=0;['cab','top','cen','pie'].forEach(function(z){var l=(Z[z]||[]).slice();if(z==='cen'&&lien)l.sort(function(a,b){return a.y-b.y||a.x-b.x});
+  l.forEach(function(p){var q=p;if(z==='cen'&&lien&&p.k==='item')q={k:'item',ref:p.ref,e:'cubo',tam:'n',fs:p.fs};var b=nodo(q,n++);if(!b)return;
+   if(z==='cen'&&lien){var s=b.style;s.setProperty('--cs',p.x+1);s.setProperty('--rs',p.y+1);s.setProperty('--w',p.w);s.setProperty('--wm',Math.min(p.w,3));s.setProperty('--h',p.h)}
+   H[z].appendChild(b)})});
  var fam={sis:'"Segoe UI",system-ui,sans-serif',serif:'Georgia,"Times New Roman",serif',mono:'ui-monospace,Consolas,monospace'}[C.fam];document.body.style.fontFamily=fam||'';
  if(C.tfs!==undefined&&ES[C.tfs])$('ttl').style.setProperty('--fs',ES[C.tfs]);if(C.bfs!==undefined&&ES[C.bfs])$('sub').style.setProperty('--fs',ES[C.bfs])}
 function juego(u){return /^juegos\/[\w\-.\/]*$/.test(u||'')&&u.indexOf('..')<0?u:''}

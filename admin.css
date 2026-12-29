@@ -10,3 +10,11 @@ body.adm{display:block}
 .adm input[type=file]{width:100%;margin-top:8px;color:var(--tx2)}
 #barra{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;background:var(--bg);border-top:1px solid var(--line)}
 #msg{color:var(--acc);font-weight:600;position:sticky;top:0;background:var(--bg);z-index:5;padding:6px 0;margin:0}#msg:empty{display:none}
+
+.ab .bt.on{background:var(--acc);color:#14213D;border-color:var(--acc)}
+.lienzo{position:relative;border-radius:12px;border:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);touch-action:none;overflow:hidden;margin:10px 0}
+.tl{position:absolute;border:1px solid var(--acc);background:var(--card);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;cursor:grab;user-select:none;touch-action:none;font-size:14px}
+.tl small{color:var(--tx2);font-size:11px}.tl.mov{opacity:.85;z-index:5;cursor:grabbing}.tl.mal{border-color:#ff6b7d}
+.tl .hd{position:absolute;right:3px;bottom:3px;width:22px;height:22px;border-radius:6px;background:var(--acc);cursor:nwse-resize;touch-action:none}
+.celu{margin:14px 0}.cbox{position:relative;border:2px solid var(--line);border-radius:18px;margin-top:6px}
+.cp{position:absolute;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:10px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
