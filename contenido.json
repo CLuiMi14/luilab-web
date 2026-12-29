@@ -16,14 +16,16 @@
    "i": "cubo",
    "t": "Apps prácticas para el día a día. Ábrelas en el navegador o instálalas en tu celular.",
    "k": "apps",
-   "tam": "p"
+   "tam": "p",
+   "id": "i0"
   },
   {
    "n": "Juegos",
    "i": "cartas",
    "t": "Juegos sencillos para pasar el rato, que también muestran lo que se puede hacer con tecnología. Sin cuenta y sin registro: todo queda en tu equipo.",
    "k": "juegos",
-   "tam": "p"
+   "tam": "p",
+   "id": "i1"
   },
   {
    "n": "Rincón de calma",
@@ -31,41 +33,47 @@
    "k": "enlace",
    "u": "juegos/calma/",
    "t": "Tres juegos sensoriales tranquilos: botella de calma, colores suaves y reloj de arena. Sin puntajes ni tiempos. Ayuda a relajarse; no es un tratamiento.",
-   "tam": "p"
+   "tam": "p",
+   "id": "i2"
   },
   {
    "n": "Quiénes somos",
    "i": "persona",
    "t": "En LuiLab creamos soluciones tecnológicas para el día a día: ordenar tus gastos, seguir tu rutina o salir de una reunión con los acuerdos claros.\n\nPartimos de un problema real y lo convertimos en una herramienta simple.\n\n• Simple: se entiende a la primera.\n• Tuya: tus registros se guardan en tu equipo.\n• Viva: mejora con lo que nos cuentas.\n\n¿Hay algo que te quita tiempo todos los días? Cuéntanos y busquemos la solución.",
    "k": "quienes",
-   "tam": "p"
+   "tam": "p",
+   "id": "i3"
   },
   {
    "n": "Novedades",
    "i": "chispa",
    "t": "## Diciembre 2026\n• Juegos: reto del día (Palabra y Sudoku), racha de días y medallas. Se guardan solo en tu navegador.\n• Nueva sección Juegos, con el Solitario clásico la Escoba y el Rincón de calma.\n• Estrenamos esta página, con cinco de nuestras apps en un solo lugar.\n• Ya puedes usar Mi Rutina, Mis Gastos, AyuNova, Gramo a Gramo y Pautea.\n• AyuNova sumó su política de privacidad.\n\n¿Qué te gustaría ver después? Escríbenos desde Contacto.",
-   "tam": "p"
+   "tam": "p",
+   "id": "i4"
   },
   {
    "n": "Contacto",
    "i": "sobre",
    "t": "¿Tienes una idea, una duda o un problema por resolver? Escríbenos y conversemos.\n\nc.luimi@gmail.com",
    "k": "contacto",
-   "tam": "p"
+   "tam": "p",
+   "id": "i5"
   },
   {
    "n": "Preguntas",
    "i": "pregunta",
    "t": "## ¿Tienen costo?\nHoy puedes usar las apps sin pagar.\n## ¿Cómo las instalo?\nAndroid: abre la app en Chrome, toca el menú ⋮ y elige Instalar.\niPhone: ábrela en Safari, toca Compartir y luego Agregar a inicio.\nComputador: en Chrome o Edge, usa el ícono de instalar de la barra de direcciones.\n## ¿Funcionan sin internet?\nDespués de abrirlas una vez con conexión, lo principal funciona sin internet. El dictado y la búsqueda de alimentos en línea sí la necesitan.\n## ¿Dónde quedan mis datos?\nEn tu equipo. No creas una cuenta y no recibimos tus registros.\n## ¿Y si cambio de celular?\nDescarga un respaldo desde la app y restáuralo en el equipo nuevo. Hazlo seguido: si borras los datos del navegador, se pierden.\n## ¿Reemplazan a un profesional de la salud?\nNo. AyuNova, Gramo a Gramo y Mi Rutina son informativas. Consulta a tu médico antes de ayunar o cambiar tu alimentación o ejercicio.",
    "k": "plegable",
-   "tam": "p"
+   "tam": "p",
+   "id": "i6"
   },
   {
    "n": "Legal",
    "i": "escudo",
    "t": "Vigente desde el 24 de diciembre de 2026.\n## Privacidad de esta página\nNo pedimos registro ni usamos publicidad o analítica. Tus preferencias, como el tema, se guardan solo en tu navegador. El servicio que aloja la página puede registrar datos técnicos, como la dirección IP.\n## Privacidad de las apps\nTus registros se guardan en tu equipo y no los recibimos. Mi Rutina, AyuNova y Gramo a Gramo pueden compartir tus medidas entre ellas, dentro del mismo equipo.\n## Servicios de terceros\nEl dictado usa el servicio de voz de tu navegador, que puede enviar el audio a su proveedor. Gramo a Gramo consulta Open Food Facts cuando buscas productos en línea.\n## Si nos escribes\nUsamos tu correo y tu mensaje solo para responderte. Puedes pedirnos acceder a ellos, corregirlos o borrarlos, según la ley chilena de protección de datos (Ley 19.628).\n## Condiciones de uso\nLas apps se ofrecen tal como están y pueden cambiar. Haz respaldos de tu información. Las apps de salud son informativas y no reemplazan a un profesional.\n## Marca y contenidos\nEl nombre LuiLab, su logo y sus textos pertenecen a LuiLab. Los datos de terceros pertenecen a sus autores.\n## Contacto\nc.luimi@gmail.com",
    "k": "plegable",
-   "tam": "p"
+   "tam": "p",
+   "id": "i7"
   }
  ],
  "apps": [
@@ -237,5 +245,97 @@
    "cat": "Conocimiento",
    "tam": "p"
   }
- ]
+ ],
+ "zonas": {
+  "cab": [
+   {
+    "k": "logo",
+    "fs": 1
+   },
+   {
+    "k": "firma",
+    "fs": 1
+   }
+  ],
+  "top": [],
+  "cen": [
+   {
+    "k": "item",
+    "ref": "i0",
+    "e": "cubo",
+    "tam": "p",
+    "fs": 1
+   },
+   {
+    "k": "item",
+    "ref": "i1",
+    "e": "cubo",
+    "tam": "p",
+    "fs": 1
+   },
+   {
+    "k": "item",
+    "ref": "i2",
+    "e": "cubo",
+    "tam": "p",
+    "fs": 1
+   },
+   {
+    "k": "item",
+    "ref": "i3",
+    "e": "cubo",
+    "tam": "p",
+    "fs": 1
+   },
+   {
+    "k": "item",
+    "ref": "i4",
+    "e": "cubo",
+    "tam": "p",
+    "fs": 1
+   },
+   {
+    "k": "item",
+    "ref": "i5",
+    "e": "cubo",
+    "tam": "p",
+    "fs": 1
+   },
+   {
+    "k": "item",
+    "ref": "i6",
+    "e": "cubo",
+    "tam": "p",
+    "fs": 1
+   },
+   {
+    "k": "item",
+    "ref": "i7",
+    "e": "cubo",
+    "tam": "p",
+    "fs": 1
+   }
+  ],
+  "pie": [
+   {
+    "k": "texto",
+    "t": "Texto",
+    "fs": 1
+   }
+  ]
+ },
+ "carp": [
+  {
+   "n": "Cartas"
+  },
+  {
+   "n": "Lógica"
+  },
+  {
+   "n": "Conocimiento"
+  }
+ ],
+ "tfs": 1,
+ "bfs": null,
+ "fam": "roboto"
 }
