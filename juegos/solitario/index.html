@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Solitario · LuiLab</title>
 <meta name="description" content="Solitario clásico (Klondike) de LuiLab, gratis y sin registro. Juega normal o con puntaje estilo Las Vegas.">
 <meta name="theme-color" content="#0B1530">
@@ -15,7 +16,7 @@ header{display:flex;align-items:center;gap:6px;padding:8px 10px}
 header h1{white-space:nowrap;font-size:15px;margin:0;flex:1;letter-spacing:.3px}
 .mini{width:38px;height:38px;flex:none}.placa{background:radial-gradient(circle at 50% 35%,#8d8b84,#4a4843);color:#f4f1ea;font-weight:800;font-size:18px;padding:3px 12px;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.4)}.sub{font-weight:400;color:#cfd6e6;font-size:14px}
 header h1{display:flex;align-items:center;gap:8px}
-button,select{font:inherit;font-size:14px;min-height:40px;border-radius:12px;border:0;padding:0 10px;background:#fff;color:var(--marino);font-weight:600;touch-action:manipulation}
+button,select{font:inherit;font-size:14px;min-height:44px;border-radius:12px;border:0;padding:0 10px;background:#fff;color:var(--marino);font-weight:600;touch-action:manipulation}
 button:disabled{opacity:.4}
 #info{display:flex;gap:14px;padding:0 12px 6px;font-size:14px;color:#cfd6e6}
 #board{position:relative;flex:1;margin:0 6px 6px;border-radius:16px;background:radial-gradient(circle at 50% 30%,var(--mesa),var(--mesa2));overflow:hidden}
@@ -23,6 +24,8 @@ button:disabled{opacity:.4}
 .slot{border:2px dashed rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);font-size:calc(var(--w)*.5)}
 .card{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.4);border:1px solid #bbb;cursor:grab;will-change:transform}
 .card.red{color:var(--rojo)}
+.card.elegida{outline:3px solid #FFD54A;outline-offset:2px}
+#board [tabindex]:focus-visible{outline:3px solid #7FD1FF;outline-offset:2px}
 .card .r{position:absolute;left:6%;top:2%;font-weight:700;font-size:calc(var(--w)*.3);line-height:1}
 .card .s{position:absolute;right:6%;top:2%;font-size:calc(var(--w)*.28);line-height:1.1}
 .card .c{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:calc(var(--w)*.55);line-height:1}
@@ -57,7 +60,7 @@ button:disabled{opacity:.4}
 
 #cfg{padding:0 12px;font-size:15px;white-space:nowrap}
 #resumen{padding:0 12px 4px;font-size:13px;color:#9fe3c0}
-#undo{width:40px;padding:0;font-size:18px}
+#undo{width:44px;padding:0;font-size:18px}
 #panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 10px 8px;font-size:12px;color:#cfd6e6}
 #panel[hidden]{display:none}
 #panel label{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -66,7 +69,7 @@ button:disabled{opacity:.4}
 #nota{grid-column:1/-1;margin:0;font-size:12px;color:#9fb0d0}
 #info{flex-wrap:wrap;gap:4px 14px!important}
 #info span:empty{display:none}
-#volver{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:#14213D;font-weight:700;font-size:20px;text-decoration:none;flex:none}
+#volver{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;color:#14213D;font-weight:700;font-size:20px;text-decoration:none;flex:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <radialGradient id="lg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#8d8b84"/><stop offset="1" stop-color="#4a4843"/></radialGradient>
@@ -109,13 +112,13 @@ function nuevo(){
   for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
   st={stock:[],waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]]};
   for(let c=0;c<7;c++)for(let k=0;k<=c;k++){const x=d.pop();x.up=k==c;st.tab[c].push(x)}
-  st.stock=d;st.pasadas=0;hist=[];moves=0;pts=0;t0=null;clearInterval(timer);$('tm').textContent='0:00';
+  sel=null;st.stock=d;st.pasadas=0;hist=[];moves=0;pts=0;t0=null;clearInterval(timer);$('tm').textContent='0:00';
   $('win').style.display='none';modo=O.draw;
   if(vegas()&&O.acum=='1'){O.base=O.bank}else O.base=0;
   layout();render();
 }
 function snap(){hist.push(JSON.stringify([st,moves,pts]));if(hist.length>300)hist.shift()}
-function undo(){if(!hist.length)return;[st,moves,pts]=JSON.parse(hist.pop());render()}
+function undo(){if(!hist.length)return;sel=null;[st,moves,pts]=JSON.parse(hist.pop());render()}
 function layout(){
   const bw=B.clientWidth,bh=B.clientHeight;
   gapX=Math.max(4,bw*.012);W=(bw-gapX*8)/7;H=W*1.4;
@@ -130,32 +133,39 @@ function el(c,x,y,z){
     d.innerHTML=`<span class="r">${RANGO[c.r]}</span><span class="s">${PALOS[c.s]}</span><span class="c">${PALOS[c.s]}</span>`}
   else{const k=(c.id%2)?'L':'T';d.className='card back';
     d.innerHTML=k=='L'?'<div class="L"><svg class="big"><use href="#lbadge"/></svg></div>':'<div class="L"><span class="plg">LuiLab</span></div>'}
-  d.dataset.id=c.id;return d;
+  d.dataset.id=c.id;if(c.up){d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',nom(c))}return d;
 }
+const NPALO=['picas','corazones','diamantes','tréboles'],nom=c=>({1:'As',11:'Jota',12:'Reina',13:'Rey'}[c.r]||c.r)+' de '+NPALO[c.s];
 function slot(x,y,t){const d=document.createElement('div');d.className='slot';d.style.cssText=`width:${W}px;height:${H}px;transform:translate(${x}px,${y}px)`;d.textContent=t||'';return d}
 function render(){
   [...B.children].forEach(n=>{if(n.id!=='win')n.remove()});
   const top=gapX;
   // stock
-  const sl=slot(colX(0),top,(vegas()&&st.pasadas+1>=PASADAS())?'✕':'↻');sl.onclick=()=>robar();B.append(sl);
+  const sl=slot(colX(0),top,(vegas()&&st.pasadas+1>=PASADAS())?'✕':'↻');sl.onclick=()=>robar();tecla(sl,'s','Mazo: robar carta');B.append(sl);
   if(st.stock.length){const e=el({up:false,id:-1},colX(0),top,1);e.classList.add('stock');e.onclick=()=>robar();B.append(e)}
   // waste
   const n=Math.min(modo,st.waste.length);
   st.waste.slice(-n).forEach((c,i)=>{const e=el(c,colX(1)+i*W*.28,top,2+i);e.dataset.z='w';B.append(e)});
   // fundaciones
-  for(let f=0;f<4;f++){B.append(slot(colX(3+f),top,PALOS[f]));const p=st.found[f];if(p.length){const e=el(p[p.length-1],colX(3+f),top,1);e.dataset.z='f'+f;B.append(e)}}
+  for(let f=0;f<4;f++){const sf=slot(colX(3+f),top,PALOS[f]);tecla(sf,'f'+f,'Fundación '+NPALO[f]);B.append(sf);const p=st.found[f];if(p.length){const e=el(p[p.length-1],colX(3+f),top,1);e.dataset.z='f'+f;B.append(e)}}
   // tablero
   const ty=top+H+gapX*2;
-  st.tab.forEach((col,i)=>{B.append(slot(colX(i),ty));let y=ty;
+  st.tab.forEach((col,i)=>{const so=slot(colX(i),ty);if(!col.length)tecla(so,'t'+i,'Columna '+(i+1)+' vacía');B.append(so);let y=ty;
     col.forEach((c,k)=>{const e=el(c,colX(i),y,k+1);e.dataset.z='t'+i;e.dataset.k=k;B.append(e);y+=c.up?fuY:fdY})});
+  marcar();
   $('mov').textContent='Movimientos: '+moves;
   if(vegas()){const n=net();$('pt').textContent='Partida: '+(n>=0?'+':'')+n+' fichas';
     if(O.acum=='1'){O.bank=O.base+n;guardar();$('ac').textContent='Acumulado: '+O.bank}else $('ac').textContent='';
     $('mov').textContent+=' · Pasada '+Math.min(st.pasadas+1,PASADAS())+'/'+PASADAS()}
   else{$('pt').textContent='';$('ac').textContent=''}
   $('undo').disabled=!hist.length;
+  salvar();
   if(st.found.every(p=>p.length==13))gano();
 }
+/* partida en curso: se guarda en este navegador y se retoma al volver */
+const KP='ll_sol_partida';
+function salvar(){try{if(st.found.every(p=>p.length==13)){localStorage.removeItem(KP);return}localStorage.setItem(KP,JSON.stringify({st,moves,pts,seg:t0?(Date.now()-t0)/1000|0:0,modo,juego:O.juego,draw:O.draw}))}catch(e){}}
+function retomar(){try{const d=JSON.parse(localStorage.getItem(KP)||'null');if(!d||!d.st||d.juego!==O.juego||d.draw!==O.draw)return false;const q=d.st;if(!Array.isArray(q.tab)||q.tab.length!==7||!Array.isArray(q.found)||q.found.length!==4||!Array.isArray(q.stock)||!Array.isArray(q.waste))return false;const todas=[...q.stock,...q.waste,...q.found.flat(),...q.tab.flat()];if(todas.length!==52||new Set(todas.map(c=>c&&c.id)).size!==52||todas.some(c=>!(c.s>=0&&c.s<4&&c.r>=1&&c.r<=13)))return false;st=q;moves=+d.moves||0;pts=+d.pts||0;hist=[];modo=d.modo==3?3:1;clearInterval(timer);t0=null;$('win').style.display='none';if(d.seg>0){tic();t0=Date.now()-d.seg*1000}else $('tm').textContent='0:00';layout();render();return true}catch(e){return false}}
 function tic(){if(!t0){t0=Date.now();timer=setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('tm').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},500)}}
 function robar(){
   tic();snap();
@@ -191,6 +201,25 @@ function auto(z,k){ // doble toque: a fundación, si no a tablero
   const cs=sacar(z,k);if(cs.length!=1)return;
   for(let f=0;f<4;f++)if(mover(z,k,'f'+f))return;
 }
+// teclado: flechas o Tab recorren; Enter elige la carta y luego el destino; Enter dos veces la sube; Esc cancela
+let sel=null;
+function tecla(d,z,t){d.dataset.z=z;d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',t)}
+function marcar(){if(!sel)return;const d=B.querySelector(`.card[data-id="${sel.id}"]`);if(d){d.classList.add('elegida');d.setAttribute('aria-pressed','true')}else sel=null}
+function foco(clave){const d=clave&&(B.querySelector(clave.id?`.card[data-id="${clave.id}"]`:`[data-z="${clave.z}"]`));if(d&&d.tabIndex===0)d.focus();else{const a=B.querySelector(`[data-z="${clave.z}"][tabindex="0"]`);if(a)a.focus()}}
+B.addEventListener('keydown',e=>{
+  const t=e.target.closest('[tabindex="0"]');if(!t)return;
+  if(e.key.startsWith('Arrow')){e.preventDefault();const l=[...B.querySelectorAll('[tabindex="0"]')],n=l.indexOf(t)+((e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:1);l[(n+l.length)%l.length].focus();return}
+  if(e.key==='Escape'){sel=null;render();foco({id:t.dataset.id,z:t.dataset.z});return}
+  if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();
+  const z=t.dataset.z,id=t.dataset.id,k=+t.dataset.k||0,clave={id,z};
+  if(z==='s'){sel=null;robar();foco({z:'s'});return}
+  if(sel){const s=sel;
+    if(id===s.id){sel=null;const antes=moves;auto(s.z,s.k);if(moves===antes)render();foco(clave);return}
+    if(z[0]!=='w'){sel=null;if(mover(s.z,s.k,z)){foco({id:s.id,z});return}}
+    sel=null}
+  if(id){sel={id,z,k};render()}else render();
+  foco(clave);
+});
 // arrastre
 let ultimo=0,ultimoId=null;
 B.addEventListener('pointerdown',e=>{
@@ -247,6 +276,6 @@ $('undo').onclick=undo;$('nuevo').onclick=()=>{nuevo()};
 $('otra').onclick=nuevo;
 addEventListener('resize',()=>{layout();render()});
 window.__t={get st(){return st},mover,robar,auto,nuevo};
-nuevo();
+if(!retomar())nuevo();
 </script><script>LL.jugando('solitario');</script>
 </body></html>
