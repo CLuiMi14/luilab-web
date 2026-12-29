@@ -1,218 +1,221 @@
 {
-  "kick": "Laboratorio de apps",
-  "ttl": "Tecnología útil, del bolsillo a la oficina.",
-  "sub": "Herramientas útiles que se instalan en tu celular o computador, sin complicaciones.",
-  "frases": [
-    "apps útiles",
-    "utilidades para tu día",
-    "experimentos que mejoran"
-  ],
-  "items": [
+ "kick": "Laboratorio de App y soluciones TI",
+ "ttl": "Tecnología útil, del bolsillo y la oficina al día a día.",
+ "sub": "Deja atrás el trabajo manual y planillas eternas. Nuestras apps convierten tus tareas más pesadas en procesos rápidos y automáticos. Tu tiempo vale oro. \nContáctanos y trabajaremos en una sólución.",
+ "frases": [
+  "Tecnología simple para problemas reales.",
+  "Automatizamos lo repetitivo para que tú te enfoques en lo importante.",
+  "Menos horas de trabajo manual, más resultados desde el primer día.",
+  "Control total, datos claros y procesos que fluyen sin complicaciones.",
+  "Herramientas listas para usar, diseñadas para hacerte la vida más fácil.",
+  "Tu operación, más rápida, segura y eficiente que nunca."
+ ],
+ "items": [
+  {
+   "n": "Proyectos",
+   "i": "cubo",
+   "t": "Apps prácticas para el día a día. Ábrelas en el navegador o instálalas en tu celular.",
+   "k": "apps"
+  },
+  {
+   "n": "Juegos",
+   "i": "cartas",
+   "t": "Juegos sencillos para pasar el rato, que también muestran lo que se puede hacer con tecnología. Sin cuenta y sin registro: todo queda en tu equipo.",
+   "k": "juegos"
+  },
+  {
+   "n": "Quiénes somos",
+   "i": "persona",
+   "t": "En LuiLab creamos soluciones tecnológicas para el día a día: ordenar tus gastos, seguir tu rutina o salir de una reunión con los acuerdos claros.\n\nPartimos de un problema real y lo convertimos en una herramienta simple.\n\n• Simple: se entiende a la primera.\n• Tuya: tus registros se guardan en tu equipo.\n• Viva: mejora con lo que nos cuentas.\n\n¿Hay algo que te quita tiempo todos los días? Cuéntanos y busquemos la solución.",
+   "k": "quienes"
+  },
+  {
+   "n": "Novedades",
+   "i": "chispa",
+   "t": "## Diciembre 2026\n• Juegos: reto del día (Palabra y Sudoku), racha de días y medallas. Se guardan solo en tu navegador.\n• Nueva sección Juegos, con el Solitario clásico la Escoba y el Rincón de calma.\n• Estrenamos esta página, con cinco de nuestras apps en un solo lugar.\n• Ya puedes usar Mi Rutina, Mis Gastos, AyuNova, Gramo a Gramo y Pautea.\n• AyuNova sumó su política de privacidad.\n\n¿Qué te gustaría ver después? Escríbenos desde Contacto."
+  },
+  {
+   "n": "Contacto",
+   "i": "sobre",
+   "t": "¿Tienes una idea, una duda o un problema por resolver? Escríbenos y conversemos.\n\nc.luimi@gmail.com",
+   "k": "contacto"
+  },
+  {
+   "n": "Preguntas",
+   "i": "pregunta",
+   "t": "## ¿Tienen costo?\nHoy puedes usar las apps sin pagar.\n## ¿Cómo las instalo?\nAndroid: abre la app en Chrome, toca el menú ⋮ y elige Instalar.\niPhone: ábrela en Safari, toca Compartir y luego Agregar a inicio.\nComputador: en Chrome o Edge, usa el ícono de instalar de la barra de direcciones.\n## ¿Funcionan sin internet?\nDespués de abrirlas una vez con conexión, lo principal funciona sin internet. El dictado y la búsqueda de alimentos en línea sí la necesitan.\n## ¿Dónde quedan mis datos?\nEn tu equipo. No creas una cuenta y no recibimos tus registros.\n## ¿Y si cambio de celular?\nDescarga un respaldo desde la app y restáuralo en el equipo nuevo. Hazlo seguido: si borras los datos del navegador, se pierden.\n## ¿Reemplazan a un profesional de la salud?\nNo. AyuNova, Gramo a Gramo y Mi Rutina son informativas. Consulta a tu médico antes de ayunar o cambiar tu alimentación o ejercicio.",
+   "k": "plegable"
+  },
+  {
+   "n": "Legal",
+   "i": "escudo",
+   "t": "Vigente desde el 24 de diciembre de 2026.\n## Privacidad de esta página\nNo pedimos registro ni usamos publicidad o analítica. Tus preferencias, como el tema, se guardan solo en tu navegador. El servicio que aloja la página puede registrar datos técnicos, como la dirección IP.\n## Privacidad de las apps\nTus registros se guardan en tu equipo y no los recibimos. Mi Rutina, AyuNova y Gramo a Gramo pueden compartir tus medidas entre ellas, dentro del mismo equipo.\n## Servicios de terceros\nEl dictado usa el servicio de voz de tu navegador, que puede enviar el audio a su proveedor. Gramo a Gramo consulta Open Food Facts cuando buscas productos en línea.\n## Si nos escribes\nUsamos tu correo y tu mensaje solo para responderte. Puedes pedirnos acceder a ellos, corregirlos o borrarlos, según la ley chilena de protección de datos (Ley 19.628).\n## Condiciones de uso\nLas apps se ofrecen tal como están y pueden cambiar. Haz respaldos de tu información. Las apps de salud son informativas y no reemplazan a un profesional.\n## Marca y contenidos\nEl nombre LuiLab, su logo y sus textos pertenecen a LuiLab. Los datos de terceros pertenecen a sus autores.\n## Contacto\nc.luimi@gmail.com",
+   "k": "plegable"
+  }
+ ],
+ "apps": [
+  {
+   "n": "Mi Rutina",
+   "d": "Tu rutina de gimnasio en el celular: ejercicios de fuerza, cardio y elongación por día. También guarda tus medidas para ver cómo avanzas.",
+   "u": "https://cluimi14.github.io/mi-rutina/",
+   "icono": "img/app-mi-rutina.png",
+   "sim": "rutina",
+   "fotos": [
     {
-      "n": "Proyectos",
-      "i": "cubo",
-      "t": "Apps prácticas para el día a día. Ábrelas en el navegador o instálalas en tu celular.",
-      "k": "apps"
+     "src": "img/demo/rutina-1.jpg",
+     "txt": "Menú principal"
     },
     {
-      "n": "Juegos",
-      "i": "cartas",
-      "t": "Juegos sencillos para pasar el rato, que también muestran lo que se puede hacer con tecnología. Sin cuenta y sin registro: todo queda en tu equipo.",
-      "k": "juegos"
+     "src": "img/demo/rutina-2.jpg",
+     "txt": "Rutina del día con tus ejercicios"
     },
     {
-      "n": "Quiénes somos",
-      "i": "persona",
-      "t": "En LuiLab creamos soluciones tecnológicas para el día a día: ordenar tus gastos, seguir tu rutina o salir de una reunión con los acuerdos claros.\n\nPartimos de un problema real y lo convertimos en una herramienta simple.\n\n• Simple: se entiende a la primera.\n• Tuya: tus registros se guardan en tu equipo.\n• Viva: mejora con lo que nos cuentas.\n\n¿Hay algo que te quita tiempo todos los días? Cuéntanos y busquemos la solución.",
-      "k": "quienes"
-    },
-    {
-      "n": "Novedades",
-      "i": "chispa",
-      "t": "## Diciembre 2026\n• Juegos: reto del día (Palabra y Sudoku), racha de días y medallas. Se guardan solo en tu navegador.\n• Nueva sección Juegos, con el Solitario clásico la Escoba y el Rincón de calma.\n• Estrenamos esta página, con cinco de nuestras apps en un solo lugar.\n• Ya puedes usar Mi Rutina, Mis Gastos, AyuNova, Gramo a Gramo y Pautea.\n• AyuNova sumó su política de privacidad.\n\n¿Qué te gustaría ver después? Escríbenos desde Contacto."
-    },
-    {
-      "n": "Contacto",
-      "i": "sobre",
-      "t": "¿Tienes una idea, una duda o un problema por resolver? Escríbenos y conversemos.\n\nc.luimi@gmail.com",
-      "k": "contacto"
-    },
-    {
-      "n": "Preguntas",
-      "i": "pregunta",
-      "t": "## ¿Tienen costo?\nHoy puedes usar las apps sin pagar.\n## ¿Cómo las instalo?\nAndroid: abre la app en Chrome, toca el menú ⋮ y elige Instalar.\niPhone: ábrela en Safari, toca Compartir y luego Agregar a inicio.\nComputador: en Chrome o Edge, usa el ícono de instalar de la barra de direcciones.\n## ¿Funcionan sin internet?\nDespués de abrirlas una vez con conexión, lo principal funciona sin internet. El dictado y la búsqueda de alimentos en línea sí la necesitan.\n## ¿Dónde quedan mis datos?\nEn tu equipo. No creas una cuenta y no recibimos tus registros.\n## ¿Y si cambio de celular?\nDescarga un respaldo desde la app y restáuralo en el equipo nuevo. Hazlo seguido: si borras los datos del navegador, se pierden.\n## ¿Reemplazan a un profesional de la salud?\nNo. AyuNova, Gramo a Gramo y Mi Rutina son informativas. Consulta a tu médico antes de ayunar o cambiar tu alimentación o ejercicio.",
-      "k": "plegable"
-    },
-    {
-      "n": "Legal",
-      "i": "escudo",
-      "t": "Vigente desde el 24 de diciembre de 2026.\n## Privacidad de esta página\nNo pedimos registro ni usamos publicidad o analítica. Tus preferencias, como el tema, se guardan solo en tu navegador. El servicio que aloja la página puede registrar datos técnicos, como la dirección IP.\n## Privacidad de las apps\nTus registros se guardan en tu equipo y no los recibimos. Mi Rutina, AyuNova y Gramo a Gramo pueden compartir tus medidas entre ellas, dentro del mismo equipo.\n## Servicios de terceros\nEl dictado usa el servicio de voz de tu navegador, que puede enviar el audio a su proveedor. Gramo a Gramo consulta Open Food Facts cuando buscas productos en línea.\n## Si nos escribes\nUsamos tu correo y tu mensaje solo para responderte. Puedes pedirnos acceder a ellos, corregirlos o borrarlos, según la ley chilena de protección de datos (Ley 19.628).\n## Condiciones de uso\nLas apps se ofrecen tal como están y pueden cambiar. Haz respaldos de tu información. Las apps de salud son informativas y no reemplazan a un profesional.\n## Marca y contenidos\nEl nombre LuiLab, su logo y sus textos pertenecen a LuiLab. Los datos de terceros pertenecen a sus autores.\n## Contacto\nc.luimi@gmail.com",
-      "k": "plegable"
+     "src": "img/demo/rutina-3.jpg",
+     "txt": "Calendario de entrenamientos"
     }
-  ],
-  "apps": [
+   ]
+  },
+  {
+   "n": "Mis Gastos",
+   "d": "Registra tus gastos en segundos y mira en qué se va el mes. Separa fijos y variables, lleva las compras del súper y muestra todo en gráficos.",
+   "u": "https://cluimi14.github.io/Mis_Gastos/",
+   "icono": "img/app-mis-gastos.png",
+   "sim": "gastos",
+   "fotos": [
     {
-      "n": "Mi Rutina",
-      "d": "Tu rutina de gimnasio en el celular: ejercicios de fuerza, cardio y elongación por día. También guarda tus medidas para ver cómo avanzas.",
-      "u": "https://cluimi14.github.io/mi-rutina/",
-      "icono": "img/app-mi-rutina.png",
-      "sim": "rutina",
-      "fotos": [
-        {
-          "src": "img/demo/rutina-1.jpg",
-          "txt": "Menú principal"
-        },
-        {
-          "src": "img/demo/rutina-2.jpg",
-          "txt": "Rutina del día con tus ejercicios"
-        },
-        {
-          "src": "img/demo/rutina-3.jpg",
-          "txt": "Calendario de entrenamientos"
-        }
-      ]
+     "src": "img/demo/gastos-1.jpg",
+     "txt": "Resumen del mes"
     },
     {
-      "n": "Mis Gastos",
-      "d": "Registra tus gastos en segundos y mira en qué se va el mes. Separa fijos y variables, lleva las compras del súper y muestra todo en gráficos.",
-      "u": "https://cluimi14.github.io/Mis_Gastos/",
-      "icono": "img/app-mis-gastos.png",
-      "sim": "gastos",
-      "fotos": [
-        {
-          "src": "img/demo/gastos-1.jpg",
-          "txt": "Resumen del mes"
-        },
-        {
-          "src": "img/demo/gastos-2.jpg",
-          "txt": "Estadísticas por categoría"
-        },
-        {
-          "src": "img/demo/gastos-3.jpg",
-          "txt": "Detalle de gastos"
-        }
-      ]
+     "src": "img/demo/gastos-2.jpg",
+     "txt": "Estadísticas por categoría"
     },
     {
-      "n": "AyuNova",
-      "d": "Tu compañero de ayuno intermitente: planifica las horas de cada día, sigue el reloj y gana premios al cumplir. Es informativa, no reemplaza a tu médico.",
-      "u": "https://cluimi14.github.io/AyuNova/",
-      "icono": "img/app-ayunova.png",
-      "sim": "ayunova",
-      "fotos": [
-        {
-          "src": "img/demo/ayunova-1.jpg",
-          "txt": "Inicio y elección de horas"
-        },
-        {
-          "src": "img/demo/ayunova-2.jpg",
-          "txt": "Reloj del ayuno en curso"
-        },
-        {
-          "src": "img/demo/ayunova-3.jpg",
-          "txt": "Premios por cumplir"
-        }
-      ]
-    },
-    {
-      "n": "Gramo a Gramo",
-      "d": "Registra lo que comes y conoce tus calorías y macros. Busca alimentos, escanea el código de barras, díctalos o arma tus propias recetas.",
-      "u": "https://cluimi14.github.io/Calorias/",
-      "icono": "img/app-calorias.png",
-      "sim": "gramo",
-      "fotos": [
-        {
-          "src": "img/demo/gramo-1.jpg",
-          "txt": "Tu día por comidas"
-        },
-        {
-          "src": "img/demo/gramo-2.jpg",
-          "txt": "Búsqueda de alimentos"
-        },
-        {
-          "src": "img/demo/gramo-3.jpg",
-          "txt": "Tu plan y tus comidas"
-        }
-      ]
-    },
-    {
-      "n": "Pautea",
-      "d": "Apuntes de reunión rápidos y ordenados: notas, acuerdos, compromisos y tareas, con responsable y fecha. También puedes dictar.",
-      "u": "https://cluimi14.github.io/Pautea/",
-      "icono": "img/app-pautea.png",
-      "sim": "pautea",
-      "fotos": [
-        {
-          "src": "img/demo/pautea-1.jpg",
-          "txt": "Apuntes de la reunión"
-        },
-        {
-          "src": "img/demo/pautea-2.jpg",
-          "txt": "Tablero de pendientes"
-        },
-        {
-          "src": "img/demo/pautea-3.jpg",
-          "txt": "Ajustes y respaldo"
-        }
-      ]
+     "src": "img/demo/gastos-3.jpg",
+     "txt": "Detalle de gastos"
     }
-  ],
-  "juegos": [
+   ]
+  },
+  {
+   "n": "AyuNova",
+   "d": "Tu compañero de ayuno intermitente: planifica las horas de cada día, sigue el reloj y gana premios al cumplir. Es informativa, no reemplaza a tu médico.",
+   "u": "https://cluimi14.github.io/AyuNova/",
+   "icono": "img/app-ayunova.png",
+   "sim": "ayunova",
+   "fotos": [
     {
-      "n": "Solitario",
-      "d": "El clásico Klondike con cartas LuiLab. Juega normal o con puntaje estilo Las Vegas, con mesa azul o verde bosque.",
-      "u": "juegos/solitario/",
-      "icono": "img/juego-solitario.svg",
-      "cat": "Cartas"
+     "src": "img/demo/ayunova-1.jpg",
+     "txt": "Inicio y elección de horas"
     },
     {
-      "n": "Escoba",
-      "d": "La escoba de 15 con baraja española. Juega contra 1, 2 o 3 rivales del sistema. Las salas en línea con otras personas vendrán después.",
-      "u": "juegos/escoba/",
-      "icono": "img/juego-escoba.svg",
-      "cat": "Cartas"
+     "src": "img/demo/ayunova-2.jpg",
+     "txt": "Reloj del ayuno en curso"
     },
     {
-      "n": "Sudoku",
-      "d": "El clásico de números, con tres niveles, notas y pistas. Cada partida es nueva.",
-      "u": "juegos/sudoku/",
-      "icono": "img/juego-sudoku.svg",
-      "cat": "Lógica"
-    },
-    {
-      "n": "2048",
-      "d": "Desliza y une números iguales hasta llegar al 2048.",
-      "u": "juegos/2048/",
-      "icono": "img/juego-2048.svg",
-      "cat": "Lógica"
-    },
-    {
-      "n": "Memoria",
-      "d": "Encuentra las parejas. Tres tamaños y sin apuro.",
-      "u": "juegos/memoria/",
-      "icono": "img/juego-memoria.svg",
-      "cat": "Lógica"
-    },
-    {
-      "n": "Trivia",
-      "d": "Preguntas de Chile, ciencias y cultura general. Diez por partida, sin tiempo.",
-      "u": "juegos/trivia/",
-      "icono": "img/juego-trivia.svg",
-      "cat": "Conocimiento"
-    },
-    {
-      "n": "Adivina la palabra",
-      "d": "Descubre la palabra letra por letra: animales, cuerpo humano, ciencias o Chile.",
-      "u": "juegos/palabra/",
-      "icono": "img/juego-palabra.svg",
-      "cat": "Conocimiento"
-    },
-    {
-      "n": "Rincón de calma",
-      "d": "Tres juegos sensoriales tranquilos: botella de calma, colores suaves y reloj de arena. Sin puntajes ni tiempos. Ayuda a relajarse; no es un tratamiento.",
-      "u": "juegos/calma/",
-      "icono": "img/juego-calma.svg",
-      "cat": "Calma y autorregulación"
+     "src": "img/demo/ayunova-3.jpg",
+     "txt": "Premios por cumplir"
     }
-  ]
+   ]
+  },
+  {
+   "n": "Gramo a Gramo",
+   "d": "Registra lo que comes y conoce tus calorías y macros. Busca alimentos, escanea el código de barras, díctalos o arma tus propias recetas.",
+   "u": "https://cluimi14.github.io/Calorias/",
+   "icono": "img/app-calorias.png",
+   "sim": "gramo",
+   "fotos": [
+    {
+     "src": "img/demo/gramo-1.jpg",
+     "txt": "Tu día por comidas"
+    },
+    {
+     "src": "img/demo/gramo-2.jpg",
+     "txt": "Búsqueda de alimentos"
+    },
+    {
+     "src": "img/demo/gramo-3.jpg",
+     "txt": "Tu plan y tus comidas"
+    }
+   ]
+  },
+  {
+   "n": "Pautea",
+   "d": "Apuntes de reunión rápidos y ordenados: notas, acuerdos, compromisos y tareas, con responsable y fecha. También puedes dictar.",
+   "u": "https://cluimi14.github.io/Pautea/",
+   "icono": "img/app-pautea.png",
+   "sim": "pautea",
+   "fotos": [
+    {
+     "src": "img/demo/pautea-1.jpg",
+     "txt": "Apuntes de la reunión"
+    },
+    {
+     "src": "img/demo/pautea-2.jpg",
+     "txt": "Tablero de pendientes"
+    },
+    {
+     "src": "img/demo/pautea-3.jpg",
+     "txt": "Ajustes y respaldo"
+    }
+   ]
+  }
+ ],
+ "juegos": [
+  {
+   "n": "Solitario",
+   "d": "El clásico Klondike con cartas LuiLab. Juega normal o con puntaje estilo Las Vegas, con mesa azul o verde bosque.",
+   "u": "juegos/solitario/",
+   "icono": "img/juego-solitario.svg",
+   "cat": "Cartas"
+  },
+  {
+   "n": "Escoba",
+   "d": "La escoba de 15 con baraja española. Juega contra 1, 2 o 3 rivales del sistema. Las salas en línea con otras personas vendrán después.",
+   "u": "juegos/escoba/",
+   "icono": "img/juego-escoba.svg",
+   "cat": "Cartas"
+  },
+  {
+   "n": "Sudoku",
+   "d": "El clásico de números, con tres niveles, notas y pistas. Cada partida es nueva.",
+   "u": "juegos/sudoku/",
+   "icono": "img/juego-sudoku.svg",
+   "cat": "Lógica"
+  },
+  {
+   "n": "2048",
+   "d": "Desliza y une números iguales hasta llegar al 2048.",
+   "u": "juegos/2048/",
+   "icono": "img/juego-2048.svg",
+   "cat": "Lógica"
+  },
+  {
+   "n": "Memoria",
+   "d": "Encuentra las parejas. Tres tamaños y sin apuro.",
+   "u": "juegos/memoria/",
+   "icono": "img/juego-memoria.svg",
+   "cat": "Lógica"
+  },
+  {
+   "n": "Trivia",
+   "d": "Preguntas de Chile, ciencias y cultura general. Diez por partida, sin tiempo.",
+   "u": "juegos/trivia/",
+   "icono": "img/juego-trivia.svg",
+   "cat": "Conocimiento"
+  },
+  {
+   "n": "Adivina la palabra",
+   "d": "Descubre la palabra letra por letra: animales, cuerpo humano, ciencias o Chile.",
+   "u": "juegos/palabra/",
+   "icono": "img/juego-palabra.svg",
+   "cat": "Conocimiento"
+  },
+  {
+   "n": "Rincón de calma",
+   "d": "Tres juegos sensoriales tranquilos: botella de calma, colores suaves y reloj de arena. Sin puntajes ni tiempos. Ayuda a relajarse; no es un tratamiento.",
+   "u": "juegos/calma/",
+   "icono": "img/juego-calma.svg",
+   "cat": "Calma y autorregulación"
+  }
+ ]
 }
