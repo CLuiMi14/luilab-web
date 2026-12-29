@@ -361,7 +361,8 @@
    "n": "Conocimiento"
   }
  ],
- "tfs": 1,
+ "tfs": null,
  "bfs": null,
- "fam": "roboto"
+ "fam": "roboto",
+ "lienzo": true
 }
