@@ -6,7 +6,7 @@ function dia(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5}
 function racha(dias){if(!dias.length)return 0;var s={};dias.forEach(function(d){s[dia(d)]=1});var h=dia(LL.ymd(new Date())),n=0,x=s[h]?h:h-1;while(s[x]){n++;x--}return n}
 function medallas(d,r){var ret=d.reto||{},ks=Object.keys(ret),sin=ks.some(function(k){var q=ret[k];return(q.palabra&&q.palabra.gano&&q.palabra.err===0)||(q.sudoku&&!q.sudoku.pistas&&!q.sudoku.err&&!q.sudoku.perdio)});
  return[['Primer paso','Jugar un día',d.dias.length>0],['3 días seguidos','Racha de 3',r>=3],['7 días seguidos','Racha de 7',r>=7],['Explorador','Probar 4 juegos',d.jugados.length>=4],['Primer reto','Completar un reto del día',ks.length>0],['Sin errores','Reto perfecto',sin]]}
-function abrir(u){window.open(u,'_blank','noopener')}
+function abrir(u){window.open(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now(),'_blank','noopener')}
 function pieza(id){return $('vp-'+id)}
 function render(C){var box=$('viva');if(!box||!window.LL)return;var d=LL.leer(),r=racha(d.dias),hoy=d.reto[LL.ymd(new Date())]||{};
  var P={seguir:pieza('seguir'),reto:pieza('reto'),racha:pieza('racha'),medallas:pieza('medallas')};for(var k in P){if(!P[k])return;P[k].innerHTML=''}
