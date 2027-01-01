@@ -239,7 +239,7 @@
   },
   {
    "n": "Adivina la palabra",
-   "d": "Descubre la palabra letra por letra: animales, cuerpo humano, ciencias o Chile.",
+   "d": "Descubre la palabra letra por letra: animales, cuerpo humano, ciencias, Chile o deportes.",
    "u": "juegos/palabra/",
    "icono": "img/juego-palabra.svg",
    "cat": "Conocimiento",
