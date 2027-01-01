@@ -20,11 +20,25 @@
 #pad button{padding:0;min-height:48px;font-size:20px;position:relative}
 #pad button.on{background:var(--acc);color:#2a1c00;box-shadow:0 0 0 3px rgba(233,169,58,.45)}
 #est{display:flex;justify-content:space-between;font-weight:600;font-size:15px}#est .mal{color:var(--mal)}
+#pad button.full{background:#BFF0E6;color:#5AA89A;box-shadow:none}
+#pad button.full.on{box-shadow:0 0 0 3px #5AA89A}
+#tab{position:relative}#fx{position:absolute;inset:3px;pointer-events:none}
+#fx i{position:absolute;width:11.112%;height:11.112%;border:2px solid #52FF80;border-radius:4px;background:rgba(82,255,128,.28);box-shadow:0 0 10px #52FF80,inset 0 0 8px #52FF80;opacity:0;animation:laser .75s ease-out forwards}
+#fx i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 4px #52FF80,0 0 18px 8px rgba(82,255,128,.7)}
+@keyframes laser{0%{opacity:0;transform:scale(1.5)}15%{opacity:1;transform:scale(1.08)}55%{opacity:.85;transform:none}100%{opacity:0}}
+#cartel{position:absolute;inset:0;display:grid;place-items:center;z-index:5}#cartel[hidden]{display:none}
+#cartel div{background:rgba(10,18,40,.96);border:2px solid #52FF80;border-radius:18px;box-shadow:0 0 24px rgba(82,255,128,.6);padding:18px 26px;text-align:center;min-width:72%;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+#cartel h2{margin:0;font-size:22px;color:#6BE3A4}#cartel.mal div{border-color:var(--mal);box-shadow:0 0 24px rgba(255,90,90,.5)}#cartel.mal h2{color:var(--mal)}
+#cartel b{display:block;font-size:56px;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
+#cartel p{margin:0 0 12px;font-size:14px;color:var(--tx2)}#cartel button{margin:0 4px}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){#fx i{animation-delay:0s!important}#fx i::after{display:none}#cartel div{animation:none}}
 #pad button small{position:absolute;right:4px;bottom:1px;font-size:9px;opacity:.6;font-weight:400}
 </style></head><body><div id="app">
 <header><a id="volver" href="../../?juegos" aria-label="Volver a LuiLab">←</a><h1>Sudoku</h1><select id="niv" aria-label="Nivel"><option value="40">Fácil</option><option value="32" selected>Medio</option><option value="27">Difícil</option><option value="24">Experto</option></select><button id="nuevo" class="pri">Nuevo</button></header>
 <div id="est"><span id="tim">⏱ 0:00</span><span id="errs">Errores 0/3</span></div>
-<div id="g" role="grid" aria-label="Tablero de sudoku"></div>
+<div id="tab"><div id="g" role="grid" aria-label="Tablero de sudoku"></div><div id="fx" aria-hidden="true"></div>
+<div id="cartel" role="status" hidden><div><h2 id="cT"></h2><b id="cS"></b><p id="cD"></p><button id="cVer">Ver tablero</button><button id="cNuevo" class="pri">Nuevo</button></div></div></div>
 <div id="pad"></div>
 <div class="fila"><button id="nota">✎ Notas</button><button id="bor">Borrar</button><button id="des">Deshacer</button><button id="pis">Pista</button></div>
 <div class="msg" id="msg"></div><div id="res" hidden></div>
@@ -48,11 +62,11 @@ function llena(g){let best=-1,bc=null;for(let i=0;i<81;i++)if(!g[i]){const c=can
 function nuevo(){if(RETO){rnd=mulberry(+LL.ymd(new Date()).replace(/-/g,'')*7919+12345);$('niv').value='32'}const full=Array(81).fill(0);llena(full);sol=full.slice();const g=full.slice(),objetivo=+$('niv').value;
  const orden=mezcla([...Array(81).keys()]);let quedan=81;
  for(const i of orden){if(quedan<=objetivo)break;const v=g[i];g[i]=0;if(contar(g.slice(),2)!==1)g[i]=v;else quedan--}
- ini=g.slice();cur=g.slice();nts=Array.from({length:81},()=>new Set());sel=-1;hist=[];t0=0;pistas=0;hecho=false;err=0;perdio=false;tfin=0;numSel=0;$('res').hidden=true;$('msg').textContent='';render()}
+ ini=g.slice();cur=g.slice();nts=Array.from({length:81},()=>new Set());sel=-1;hist=[];t0=0;pistas=0;hecho=false;err=0;perdio=false;tfin=0;numSel=0;limpia();$('res').hidden=true;$('msg').textContent='';render()}
 /* partida en curso: se guarda en este navegador y se retoma al volver */
 const KP=RETO?'ll_sudoku_reto':'ll_sudoku';
 function salvar(){try{if(perdio||cur.every((v,i)=>v===sol[i])){localStorage.removeItem(KP);return}localStorage.setItem(KP,JSON.stringify({f:LL.ymd(new Date()),sol,ini,cur,nts:nts.map(s=>[...s]),pistas,err,seg:seg(),niv:$('niv').value}))}catch(e){}}
-function retomar(){try{const d=JSON.parse(localStorage.getItem(KP)||'null');if(!d||(RETO&&d.f!==LL.ymd(new Date())))return false;const ok=a=>Array.isArray(a)&&a.length===81&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=9);if(!ok(d.sol)||!ok(d.ini)||!ok(d.cur)||!Array.isArray(d.nts)||d.nts.length!==81)return false;if(d.cur.every((v,i)=>v===d.sol[i]))return false;sol=d.sol;ini=d.ini;cur=d.cur;nts=d.nts.map(a=>new Set(Array.isArray(a)?a.filter(n=>n>=1&&n<=9):[]));pistas=+d.pistas||0;err=Math.min(2,+d.err||0);perdio=false;tfin=0;numSel=0;t0=d.seg?Date.now()-d.seg*1000:0;sel=-1;hist=[];hecho=false;if(!RETO&&d.niv)$('niv').value=d.niv;render();return true}catch(e){return false}}
+function retomar(){try{const d=JSON.parse(localStorage.getItem(KP)||'null');if(!d||(RETO&&d.f!==LL.ymd(new Date())))return false;const ok=a=>Array.isArray(a)&&a.length===81&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=9);if(!ok(d.sol)||!ok(d.ini)||!ok(d.cur)||!Array.isArray(d.nts)||d.nts.length!==81)return false;if(d.cur.every((v,i)=>v===d.sol[i]))return false;sol=d.sol;ini=d.ini;cur=d.cur;nts=d.nts.map(a=>new Set(Array.isArray(a)?a.filter(n=>n>=1&&n<=9):[]));pistas=+d.pistas||0;err=Math.min(2,+d.err||0);perdio=false;tfin=0;numSel=0;t0=d.seg?Date.now()-d.seg*1000:0;sel=-1;hist=[];hecho=false;limpia();if(!RETO&&d.niv)$('niv').value=d.niv;render();return true}catch(e){return false}}
 function render(){const t=$('g');t.innerHTML='';const sv=sel>=0?cur[sel]:numSel;
  for(let i=0;i<81;i++){const d=document.createElement('div');d.className='c';d.setAttribute('role','gridcell');
   if(ini[i])d.classList.add('fijo');if(i==sel)d.classList.add('sel');else if(sel>=0&&PE[sel].has(i))d.classList.add('rel');
@@ -60,12 +74,26 @@ function render(){const t=$('g');t.innerHTML='';const sv=sel>=0?cur[sel]:numSel;
   if(cur[i]&&[...PE[i]].some(j=>cur[j]==cur[i]))d.classList.add('mal');
   if(cur[i])d.textContent=cur[i];else if(nts[i].size){const n=document.createElement('div');n.className='nt';for(let k=1;k<=9;k++){const s=document.createElement('span');s.textContent=nts[i].has(k)?k:'';n.append(s)}d.append(n)}
   d.onclick=()=>toca(i);t.append(d)}
- [...pad.children].forEach((b,k)=>b.classList.toggle('on',numSel===k+1));
+ [...pad.children].forEach((b,k)=>{const lleno=cur.filter((v,i)=>v===k+1&&sol[i]===v).length===9;if(lleno&&numSel===k+1)numSel=0;b.classList.toggle('full',lleno);b.classList.toggle('on',numSel===k+1);b.setAttribute('aria-label',(k+1)+(lleno?', completo':''))});
+ laser();
  salvar();
  // fin
  pintaT();
- if(perdio){$('msg').textContent='Perdiste: llegaste a 3 errores. '+(RETO?'Mañana hay otro Sudoku.':'Prueba otra partida.');if(RETO)fin()}
- else if(cur.every((v,i)=>v===sol[i])){if(!tfin)tfin=seg();pintaT();$('msg').textContent='¡Lo lograste en '+mmss(tfin)+'! Sudoku completo.';if(RETO)fin()}}
+ if(perdio){cartel(300);$('msg').textContent='Perdiste: llegaste a 3 errores. '+(RETO?'Mañana hay otro Sudoku.':'Prueba otra partida.');if(RETO)fin()}
+ else if(cur.every((v,i)=>v===sol[i])){if(!tfin)tfin=seg();cartel(900);pintaT();$('msg').textContent='¡Lo lograste en '+mmss(tfin)+'! Sudoku completo.';if(RETO)fin()}}
+/* láser al completar fila, columna o cuadro */
+const UNI=[];for(let k=0;k<9;k++){UNI.push([...Array(9).keys()].map(j=>k*9+j),[...Array(9).keys()].map(j=>j*9+k),[...Array(9).keys()].map(j=>((k/3|0)*3+(j/3|0))*9+(k%3)*3+j%3))}
+let listas=null,mostrado=false,espera=0;
+function laser(){const ahora=new Set(UNI.map((u,n)=>u.every(i=>cur[i]===sol[i])?n:-1).filter(n=>n>=0));
+ if(listas)ahora.forEach(n=>{if(listas.has(n))return;UNI[n].forEach((i,k)=>{const d=document.createElement('i');d.style.left=(i%9)*100/9+'%';d.style.top=(i/9|0)*100/9+'%';d.style.animationDelay=k*55+'ms';$('fx').append(d);setTimeout(()=>d.remove(),1400)})});
+ listas=ahora}
+function limpia(){listas=null;mostrado=false;clearTimeout(espera);$('fx').innerHTML='';$('cartel').hidden=true}
+/* resultado al centro */
+function cartel(ms){if(mostrado)return;mostrado=true;espera=setTimeout(()=>{const c=$('cartel');c.classList.toggle('mal',perdio);
+ $('cT').textContent=perdio?'Perdiste':'¡Completado!';$('cS').textContent=mmss(seg());
+ $('cD').textContent=perdio?'Llegaste a 3 errores':(err?err+(err==1?' error':' errores'):'Sin errores')+(pistas?' · '+pistas+(pistas==1?' pista':' pistas'):'');
+ $('cNuevo').hidden=RETO;c.hidden=false},ms)}
+$('cVer').onclick=()=>$('cartel').hidden=true;$('cNuevo').onclick=()=>nuevo();
 function termino(){return perdio||cur.every((v,i)=>v===sol[i])}
 function perder(){perdio=true;tfin=seg()||1;if(RETO)LL.reto('sudoku',{seg:tfin,pistas,err:3,perdio:true});render()}
 function fin(){if(hecho)return;hecho=true;let r=LL.retoHoy('sudoku');if(!r){r={seg:seg(),pistas,err};LL.reto('sudoku',r)}
@@ -87,6 +115,6 @@ $('pis').onclick=()=>{let i=sel>=0&&!ini[sel]&&cur[sel]!==sol[sel]?sel:cur.findI
 $('nuevo').onclick=nuevo;$('niv').onchange=nuevo;pintaT();
 addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='9')poner(+e.key);else if(e.key==='Backspace'||e.key==='Delete')poner(0);else if(sel>=0){const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(m&&sel+m>=0&&sel+m<81){sel+=m;render()}}});
 window.__s={RETO:()=>RETO,fin,poner,toca,get err(){return err},get perdio(){return perdio},get tfin(){return tfin},get sol(){return sol},get cur(){return cur},get ini(){return ini},contar};
-if(RETO){document.querySelector('h1').textContent='Sudoku del día';$('niv').hidden=true;$('nuevo').hidden=true;const r=LL.retoHoy('sudoku');if(r){nuevo();cur=sol.slice();perdio=!!r.perdio;tfin=r.seg||1;err=r.err||0;render();if(!r.perdio)$('msg').textContent='Ya resolviste el Sudoku de hoy en '+mmss(r.seg)+'.';hecho=false;fin()}else if(!retomar())nuevo()}else if(!retomar())nuevo();
+if(RETO){document.querySelector('h1').textContent='Sudoku del día';$('niv').hidden=true;$('nuevo').hidden=true;const r=LL.retoHoy('sudoku');if(r){nuevo();limpia();cur=sol.slice();perdio=!!r.perdio;tfin=r.seg||1;err=r.err||0;render();if(!r.perdio)$('msg').textContent='Ya resolviste el Sudoku de hoy en '+mmss(r.seg)+'.';hecho=false;fin()}else if(!retomar())nuevo()}else if(!retomar())nuevo();
 </script><script>LL.jugando('sudoku');</script>
 </body></html>
