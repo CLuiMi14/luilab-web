@@ -47,19 +47,21 @@ button.ok{background:#4FB885;color:#06251a}
 #mano{display:flex;justify-content:center;gap:8px;min-height:20px}
 #acc{display:flex;gap:8px;align-items:center}
 #acc span{flex:1;font-size:13px;color:#cfd6e6}
-.c{--w:62px;position:relative;width:var(--w);height:calc(var(--w)*1.5);border-radius:8px;border:2px solid #fff;background:linear-gradient(160deg,#6d6c66,#3f3d39);color:#f4f1ea;box-shadow:0 1px 3px rgba(0,0,0,.5);flex:none;cursor:pointer;touch-action:manipulation}
+.c{--w:62px;position:relative;width:var(--w);height:calc(var(--w)*1.5);border-radius:8px;border:2px solid #fff;background:linear-gradient(160deg,#2c2f3a,#0d0f16);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.5);flex:none;cursor:pointer;touch-action:manipulation}
 .c.h{--w:min(88px,calc((100vw - 56px)/3.4))}
 .c .n{position:absolute;left:6%;top:3%;font-weight:800;font-size:calc(var(--w)*.34);line-height:1}
-.c .v{position:absolute;right:7%;bottom:4%;font-size:calc(var(--w)*.2);opacity:.85;font-weight:700}
+.c .v{position:absolute;right:7%;bottom:4%;font-size:calc(var(--w)*.2);font-weight:700}
+body:not(.clas) .c .n{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .c .s{position:absolute;left:0;right:0;bottom:14%;display:grid;place-items:center}
 .c .s svg{width:calc(var(--w)*.62);height:calc(var(--w)*.62)}
 .c .ic{position:absolute;right:6%;top:4%}.c .ic svg{width:calc(var(--w)*.22);height:calc(var(--w)*.22)}
-.su0{color:#F2B33D}.su1{color:#FF4D3D}.su2{color:#7FB2FF}.su3{color:#4FB885}
+.su0{color:#FFD60A}.su1{color:#FF3B30}.su2{color:#33B5FF}.su3{color:#30F070}
 body.clas .c{background:#fff;color:#111;border-color:#bdb8aa}
-body.clas .su0{color:#B8860B}body.clas .su1{color:#B3261E}body.clas .su2{color:#1F4E9C}body.clas .su3{color:#1E7B4F}
+body.clas .su0{color:#C98A00}body.clas .su1{color:#E0120A}body.clas .su2{color:#0A5BD6}body.clas .su3{color:#0A8F3C}
 .c.sel{transform:translateY(-10px);box-shadow:0 0 0 3px #FFD54A,0 6px 12px rgba(0,0,0,.5)}
 .c.pick{box-shadow:0 0 0 3px #4FB885,0 4px 10px rgba(0,0,0,.5)}
-.c.dis{opacity:.55;cursor:default}
+.c.dis{cursor:default}
+#mano .c.dis{opacity:.8}
 .c.nuevo{animation:ent .35s ease-out}
 @keyframes ent{from{transform:scale(.7);opacity:0}}
 #fin{position:absolute;inset:0;background:rgba(10,20,40,.93);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:50;text-align:center;padding:14px;overflow:auto}
@@ -70,6 +72,7 @@ body.clas .su0{color:#B8860B}body.clas .su1{color:#B3261E}body.clas .su2{color:#
 #fin td:not(:first-child),#fin th:not(:first-child){text-align:center}
 #linea{background:rgba(0,0,0,.35);border-radius:12px;padding:12px;font-size:14px;line-height:1.45;max-width:340px}
 .tag{display:inline-block;background:#E0A100;color:#2a1c00;border-radius:6px;font-size:11px;padding:1px 6px;font-weight:700;margin-left:4px}
+@media(max-width:480px){.sub{display:none}}
 #volver{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;color:#14213D;font-weight:700;font-size:20px;text-decoration:none;flex:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -114,6 +117,7 @@ function baraja(){const d=[];for(let s=0;s<4;s++)for(const r of [1,2,3,4,5,6,7,1
  for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}
 function combos(tab,obj){const out=[],n=tab.length;for(let m=1;m<(1<<n);m++){let t=0;for(let i=0;i<n;i++)if(m>>i&1)t+=val(tab[i]);if(t===obj){const s=[];for(let i=0;i<n;i++)if(m>>i&1)s.push(i);out.push(s)}}return out}
 function nueva(){
+  clearTimeout(reloj);
   const names=['Tú','Rival 1','Rival 2','Rival 3'];
   G={pl:[],tab:[],deck:[],turn:0,dealer:0,last:-1,ronda:0,sel:-1,pick:new Set(),fin:false,busy:false,msg:'Tu turno.'};
   for(let i=0;i<=O.riv;i++)G.pl.push({n:names[i],hand:[],pile:[],esc:0,tot:0,hum:i==0});
@@ -133,9 +137,11 @@ function siguiente(){
     if(G.deck.length){repartir();G.msg='Se reparten 3 cartas más.';render()}else{terminaRonda();return}
   }
   if(!G.pl[G.turn].hand.length){G.turn=(G.turn+1)%G.pl.length;return siguiente()}
-  render();
-  if(!G.pl[G.turn].hum){G.busy=true;setTimeout(jugadaBot,window.__fast?0:900)}else G.busy=false;
+  G.busy=!G.pl[G.turn].hum;render(); // primero el turno, después dibujar
+  if(G.busy)espera(jugadaBot,900);
 }
+let reloj=0; // un solo temporizador: "Nuevo" cancela las jugadas pendientes
+function espera(f,ms){clearTimeout(reloj);reloj=setTimeout(f,window.__fast?0:ms)}
 function aplicar(pi,hi,idx){ // idx: índices de mesa a llevar (vacío = dejar)
   const p=G.pl[pi],c=p.hand.splice(hi,1)[0];let txt;
   if(idx.length){
@@ -156,9 +162,9 @@ function jugadaBot(){
       if(ix.length==G.tab.length)sc+=60;sc+=Math.random()*2;if(sc>bs){bs=sc;best={hi,ix}}});
   });
   if(!best){let ms=1e9,hi=0;p.hand.forEach((c,i)=>{const s=puntaje(c)+(val(c)<=5?0:2)+Math.random();if(s<ms){ms=s;hi=i}});best={hi,ix:[]}}
-  aplicar(G.turn,best.hi,best.ix);render();setTimeout(siguiente,window.__fast?0:700);
+  aplicar(G.turn,best.hi,best.ix);render();espera(siguiente,700);
 }
-function humano(hi,idx){aplicar(0,hi,idx);render();G.busy=true;setTimeout(siguiente,window.__fast?0:600)}
+function humano(hi,idx){aplicar(0,hi,idx);render();G.busy=true;render();espera(siguiente,600)}
 function terminaRonda(){
   G.fin=true;
   if(G.last>=0)G.pl[G.last].pile.push(...G.tab);G.tab=[];
