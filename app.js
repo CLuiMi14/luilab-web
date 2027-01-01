@@ -35,11 +35,12 @@ function render(){var Z=zonas(),H={cab:$('zCab'),top:$('zTop'),cen:$('menu'),pie
  $('viva').hidden=!$('viva').querySelector('.vp:not(:empty)');
  var fam={sis:'"Segoe UI",system-ui,sans-serif',serif:'Georgia,"Times New Roman",serif',mono:'ui-monospace,Consolas,monospace'}[C.fam];document.body.style.fontFamily=fam||'';
  [['ttl','tfs'],['sub','bfs'],['kick','kfs'],['term','ffs']].forEach(function(q){var f=ES[C[q[1]]];if(f)$(q[0]).style.setProperty('--fs',f)})}
+function irJuego(g){try{history.replaceState(null,'',location.pathname+'?juegos')}catch(e){}location.href=g}
 function juego(u){return /^juegos\/[\w\-.\/]*$/.test(u||'')&&u.indexOf('..')<0?u:''}
 function apps(it){var c=$('sA');c.innerHTML='';var js=it.k==='juegos',lista=js?(C.juegos||[]):C.apps;c.hidden=it.k!=='apps'&&!js;if(c.hidden)return;
  function tarjeta(a,dest){var f=el('article','app'),g;tam(f,a);if(ruta(a.icono)){g=el('img');g.alt='';g.src=a.icono}else g=el('div','ini',a.n.charAt(0).toUpperCase());f.appendChild(g);
   var d=el('div');d.appendChild(el('h3','',a.n));d.appendChild(el('p','',a.d));var b=el('div','ab'),v=el('button','bt p',js?'Jugar':'Ver y probar');v.setAttribute('aria-label',(js?'Jugar ':'Ver y probar ')+a.n);b.appendChild(v);
-  f.onclick=function(){if(js){var g=juego(a.u);if(g)window.open(g,'_blank','noopener');return}ficha(a)};d.appendChild(b);f.appendChild(d);dest.appendChild(f)}
+  f.onclick=function(){if(js){var g=juego(a.u);if(g)irJuego(g);return}ficha(a)};d.appendChild(b);f.appendChild(d);dest.appendChild(f)}
  if(!js){lista.forEach(function(a){tarjeta(a,c)});return}
  /* carpetas: cada una agrupa juegos y se pliega; el orden lo da C.carp */
  var nom=(C.carp||[]).map(function(x){return x.n}),sin=[];lista.forEach(function(a){if(a.cat&&nom.indexOf(a.cat)<0)nom.push(a.cat)});
@@ -60,7 +61,7 @@ function texto(it){var c=$('sB');c.innerHTML='';it.t.split(/^(?=## )/m).forEach(
 function acciones(it){var c=$('sC');c.innerHTML='';var m=(it.t.match(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i)||[])[0];
  if(it.k==='contacto'&&m){var a=el('a','bt p','Escribir correo');a.href='mailto:'+m;var b=el('button','bt','Copiar correo');b.onclick=function(){var no=function(){toast('No se pudo copiar: selecciona el correo')};try{navigator.clipboard.writeText(m).then(function(){toast('Correo copiado')},no)}catch(e){no()}};c.appendChild(a);c.appendChild(b)}
  var k=C.items.filter(function(x){return x.k==='contacto'})[0];if(it.k==='quienes'&&k){var e=el('button','bt p','Escríbenos');e.onclick=function(){abrir(k)};c.appendChild(e)}}
-function abrir(it){if(it.k==='enlace'){var g=juego(it.u);if(g)window.open(g,'_blank','noopener');return}apps(it);acciones(it);$('sT').textContent=it.n;texto(it);if(!$('dSec').open)$('dSec').showModal();$('dSec').querySelector('.db').scrollTop=0}
+function abrir(it){if(it.k==='enlace'){var g=juego(it.u);if(g)irJuego(g);return}apps(it);acciones(it);$('sT').textContent=it.n;texto(it);if(!$('dSec').open)$('dSec').showModal();$('dSec').querySelector('.db').scrollTop=0}
 var tt;
 function toast(msg){var ab=document.querySelectorAll('dialog[open]');(ab.length?ab[ab.length-1]:document.body).appendChild($('toast'));$('tM').textContent=msg;var t=$('toast');t.classList.add('v');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('v')},3000)}
 document.querySelectorAll('[data-cierra]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
@@ -102,5 +103,5 @@ function tipo(){var fr=C.frases.length?C.frases:[''];fi%=fr.length;if(matchMedia
  if(!del&&ci>=f.length){del=true;d=1400}else if(del&&ci<=0){del=false;fi++;d=300}setTimeout(tipo,d)}
 tema();
 fetch('contenido.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){C=j;
- ['kick','ttl','sub'].forEach(function(k){if(j[k])$(k).lastChild.textContent=j[k]});render();tipo()}).catch(function(){toast('No se pudo cargar el contenido. Recarga la página.')});
+ ['kick','ttl','sub'].forEach(function(k){if(j[k])$(k).lastChild.textContent=j[k]});render();tipo();if(/[?&]juegos\b/.test(location.search)){var ji=C.items.filter(function(x){return x.k==='juegos'})[0];try{history.replaceState(null,'',location.pathname)}catch(e){}if(ji)abrir(ji)}}).catch(function(){toast('No se pudo cargar el contenido. Recarga la página.')});
 })();
