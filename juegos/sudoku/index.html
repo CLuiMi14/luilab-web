@@ -7,15 +7,25 @@
 <meta name="theme-color" content="#0B1530"><link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../juegos.css">
 <style>
-#g{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));aspect-ratio:1;border:3px solid #14213D;outline:2px solid #fff;border-radius:8px;overflow:hidden;background:#fff}
-.c{min-width:0;min-height:0;overflow:hidden;display:grid;place-items:center;position:relative;background:#fff;border:1px solid #c5cad6;font-size:clamp(22px,7.8vw,32px);font-weight:700;cursor:pointer;color:#14213D}
-.c:nth-child(3n){border-right:2px solid #14213D}.c:nth-child(9n){border-right:0}
-.c:nth-child(n+19):nth-child(-n+27),.c:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #14213D}
-.c.fijo{font-weight:900;background:#E9ECF3}
-.c:not(.fijo){color:#0A5BD6}
-.c.rel{background:#FFF1D6}.c.mismo{background:#FFDC99}.c.sel{background:#FFC555}
-.c.mal{color:#C4161C!important;background:#FFE1E1}
-.c .nt{position:absolute;inset:1px;display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(7px,2.2vw,10px);color:#3d4760;line-height:1;text-align:center;align-items:center;font-weight:400}
+/* fondos: A azul (por defecto), B blanco, C crema */
+#g{--bg:var(--fondo2);--tx:#fff;--ln:rgba(255,255,255,.18);--gr:rgba(255,255,255,.65);--bd:#fff;--fj:rgba(255,255,255,.07);--us:var(--acc);--rl:rgba(233,169,58,.12);--ms:rgba(233,169,58,.3);--sl:rgba(233,169,58,.5);--er:var(--mal);--eb:transparent;--nt:var(--tx2)}
+#g[data-f=B]{--bg:#fff;--tx:#14213D;--ln:#c5cad6;--gr:#14213D;--bd:#14213D;--fj:#E9ECF3;--us:#0A5BD6;--rl:#FFF1D6;--ms:#FFDC99;--sl:#FFC555;--er:#C4161C;--eb:#FFE1E1;--nt:#3d4760}
+#g[data-f=C]{--bg:#FFF4DC;--tx:#2B1D0A;--ln:#dcc9a3;--gr:#5A4322;--bd:#5A4322;--fj:#F3E2BC;--us:#B3261E;--rl:#FCE7B5;--ms:#F7D27E;--sl:#F0BC4F;--er:#8E0000;--eb:#FFD3C4;--nt:#5A4322}
+#g{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));aspect-ratio:1;border:3px solid var(--bd);outline:2px solid #fff;border-radius:8px;overflow:hidden;background:var(--bg)}
+.c{min-width:0;min-height:0;overflow:hidden;display:grid;place-items:center;position:relative;border:1px solid var(--ln);font-size:clamp(22px,7.8vw,32px);font-weight:700;cursor:pointer;color:var(--tx)}
+.c:nth-child(3n){border-right:2px solid var(--gr)}.c:nth-child(9n){border-right:0}
+.c:nth-child(n+19):nth-child(-n+27),.c:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--gr)}
+.c.fijo{font-weight:900;background:var(--fj)}
+.c:not(.fijo){color:var(--us)}
+.c.rel{background:var(--rl)}.c.mismo{background:var(--ms)}.c.sel{background:var(--sl)}
+#g:not([data-f=B]):not([data-f=C]) .c.sel{color:#fff}
+.c.mal{color:var(--er)!important;background:var(--eb)}
+#aj{background:rgba(255,255,255,.08);border-radius:12px;padding:10px;margin:0 0 8px}#aj[hidden],#aj [hidden]{display:none!important}
+#aj .op{display:flex;gap:8px;align-items:center;margin:4px 0}#aj .op>span{width:52px;font-weight:600;font-size:15px}#aj select,#aj .op button{flex:1;padding:0 6px}
+#aj .op button[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc);background:#FFF1D6}
+#aj button i{width:16px;height:16px;border-radius:4px;margin-right:6px;border:1px solid #888}
+#aj small{display:block;color:var(--tx2);font-size:12px}
+.c .nt{position:absolute;inset:1px;display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(7px,2.2vw,10px);color:var(--nt);line-height:1;text-align:center;align-items:center;font-weight:400}
 #pad{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
 #pad button{padding:0;min-height:48px;font-size:20px;position:relative}
 #pad button.on{background:var(--acc);color:#2a1c00;box-shadow:0 0 0 3px rgba(233,169,58,.45)}
@@ -35,7 +45,11 @@
 @media (prefers-reduced-motion:reduce){#fx i{animation-delay:0s!important}#fx i::after{display:none}#cartel div{animation:none}}
 #pad button small{position:absolute;right:4px;bottom:1px;font-size:9px;opacity:.6;font-weight:400}
 </style></head><body><div id="app">
-<header><a id="volver" href="../../?juegos" aria-label="Volver a LuiLab">←</a><h1>Sudoku</h1><select id="niv" aria-label="Nivel"><option value="40">Fácil</option><option value="32" selected>Medio</option><option value="27">Difícil</option><option value="24">Experto</option></select><button id="nuevo" class="pri">Nuevo</button></header>
+<header><a id="volver" href="../../?juegos" aria-label="Volver a LuiLab">←</a><h1>Sudoku</h1><button id="bAj" aria-expanded="false" aria-controls="aj">⚙ Ajustes</button><button id="nuevo" class="pri">Nuevo</button></header>
+<div id="aj" hidden>
+<div class="op" id="opNiv"><span>Nivel</span><select id="niv" aria-label="Nivel"><option value="40">Fácil</option><option value="32" selected>Medio</option><option value="27">Difícil</option><option value="24">Experto</option></select></div>
+<div class="op" id="fondos"><span>Fondo</span><button data-f="A"><i style="background:#14213D"></i>Azul</button><button data-f="B"><i style="background:#fff"></i>Blanco</button><button data-f="C"><i style="background:#FFF4DC"></i>Crema</button></div>
+<small id="avNiv">Al cambiar el nivel empieza una partida nueva.</small></div>
 <div id="est"><span id="tim">⏱ 0:00</span><span id="errs">Errores 0/3</span></div>
 <div id="tab"><div id="g" role="grid" aria-label="Tablero de sudoku"></div><div id="fx" aria-hidden="true"></div>
 <div id="cartel" role="status" hidden><div><h2 id="cT"></h2><b id="cS"></b><p id="cD"></p><button id="cVer">Ver tablero</button><button id="cNuevo" class="pri">Nuevo</button></div></div></div>
@@ -46,6 +60,13 @@
 </div>
 <script src="../progreso.js"></script><script>
 const $=i=>document.getElementById(i);let sol,ini,cur,nts,sel=-1,modoN=false,hist=[],rnd=Math.random,RETO=/[?&]reto=1/.test(location.search),t0=0,pistas=0,hecho=false,err=0,perdio=false,tfin=0,numSel=0;
+/* ajustes: se recuerdan mientras dure la sesión (pestaña abierta) */
+const KA='ll_sudoku_aj';let aj={};try{aj=JSON.parse(sessionStorage.getItem(KA))||{}}catch(e){}
+function recuerda(){try{sessionStorage.setItem(KA,JSON.stringify(aj))}catch(e){}}
+function fondo(f){f=['B','C'].includes(f)?f:'A';$('g').dataset.f=f;document.querySelectorAll('#fondos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f))}
+fondo(aj.fondo);if(['40','32','27','24'].includes(aj.niv))$('niv').value=aj.niv;
+document.querySelectorAll('#fondos button').forEach(b=>b.onclick=()=>{aj.fondo=b.dataset.f;recuerda();fondo(aj.fondo)});
+$('bAj').onclick=()=>{const a=$('aj');a.hidden=!a.hidden;$('bAj').setAttribute('aria-expanded',!a.hidden)};
 function seg(){return tfin||(t0?Math.round((Date.now()-t0)/1000):0)}
 function mmss(x){return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
 function pintaT(){$('tim').textContent='⏱ '+mmss(seg());const e=$('errs');e.textContent='Errores '+err+'/3';e.className=err?'mal':''}
@@ -112,9 +133,9 @@ $('bor').onclick=()=>poner(0);
 $('nota').onclick=()=>{modoN=!modoN;$('nota').textContent='✎ Notas'+(modoN?' ✓':'')};
 $('des').onclick=()=>{const h=hist.pop();if(h){cur=h[0];nts=h[1];render()}};
 $('pis').onclick=()=>{let i=sel>=0&&!ini[sel]&&cur[sel]!==sol[sel]?sel:cur.findIndex((v,k)=>v!==sol[k]);if(i<0)return;if(termino())return;if(!t0)t0=Date.now();pistas++;guarda();cur[i]=sol[i];nts[i].clear();sel=i;render()};
-$('nuevo').onclick=nuevo;$('niv').onchange=nuevo;pintaT();
+$('nuevo').onclick=nuevo;$('niv').onchange=()=>{aj.niv=$('niv').value;recuerda();$('aj').hidden=true;$('bAj').setAttribute('aria-expanded','false');nuevo()};pintaT();
 addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='9')poner(+e.key);else if(e.key==='Backspace'||e.key==='Delete')poner(0);else if(sel>=0){const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(m&&sel+m>=0&&sel+m<81){sel+=m;render()}}});
 window.__s={RETO:()=>RETO,fin,poner,toca,get err(){return err},get perdio(){return perdio},get tfin(){return tfin},get sol(){return sol},get cur(){return cur},get ini(){return ini},contar};
-if(RETO){document.querySelector('h1').textContent='Sudoku del día';$('niv').hidden=true;$('nuevo').hidden=true;const r=LL.retoHoy('sudoku');if(r){nuevo();limpia();cur=sol.slice();perdio=!!r.perdio;tfin=r.seg||1;err=r.err||0;render();if(!r.perdio)$('msg').textContent='Ya resolviste el Sudoku de hoy en '+mmss(r.seg)+'.';hecho=false;fin()}else if(!retomar())nuevo()}else if(!retomar())nuevo();
+if(RETO){document.querySelector('h1').textContent='Sudoku del día';$('opNiv').hidden=true;$('avNiv').hidden=true;$('nuevo').hidden=true;const r=LL.retoHoy('sudoku');if(r){nuevo();limpia();cur=sol.slice();perdio=!!r.perdio;tfin=r.seg||1;err=r.err||0;render();if(!r.perdio)$('msg').textContent='Ya resolviste el Sudoku de hoy en '+mmss(r.seg)+'.';hecho=false;fin()}else if(!retomar())nuevo()}else if(!retomar())nuevo();
 </script><script>LL.jugando('sudoku');</script>
 </body></html>
