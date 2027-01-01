@@ -47,7 +47,7 @@ button.ok{background:#4FB885;color:#06251a}
 #mano{display:flex;justify-content:center;gap:8px;min-height:20px}
 #acc{display:flex;gap:8px;align-items:center}
 #acc span{flex:1;font-size:13px;color:#cfd6e6}
-.c{--w:62px;position:relative;width:var(--w);height:calc(var(--w)*1.5);border-radius:8px;border:2px solid #fff;background:linear-gradient(160deg,#2c2f3a,#0d0f16);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.5);flex:none;cursor:pointer;touch-action:manipulation}
+.c{--w:62px;position:relative;width:var(--w);height:calc(var(--w)*1.5);border-radius:8px;border:2px solid #fff;background:linear-gradient(160deg,#1b1d26,#05060a);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.5);flex:none;cursor:pointer;touch-action:manipulation}
 .c.h{--w:min(88px,calc((100vw - 56px)/3.4))}
 .c .n{position:absolute;left:6%;top:3%;font-weight:800;font-size:calc(var(--w)*.34);line-height:1}
 .c .v{position:absolute;right:7%;bottom:4%;font-size:calc(var(--w)*.2);font-weight:700}
@@ -55,7 +55,8 @@ body:not(.clas) .c .n{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .c .s{position:absolute;left:0;right:0;bottom:14%;display:grid;place-items:center}
 .c .s svg{width:calc(var(--w)*.62);height:calc(var(--w)*.62)}
 .c .ic{position:absolute;right:6%;top:4%}.c .ic svg{width:calc(var(--w)*.22);height:calc(var(--w)*.22)}
-.su0{color:#FFD60A}.su1{color:#FF3B30}.su2{color:#33B5FF}.su3{color:#30F070}
+.su0{color:#FFF200}.su1{color:#FF1F5A}.su2{color:#00E5FF}.su3{color:#39FF14}
+body:not(.clas) .c .s svg,body:not(.clas) .c .ic svg{filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor)}
 body.clas .c{background:#fff;color:#111;border-color:#bdb8aa}
 body.clas .su0{color:#C98A00}body.clas .su1{color:#E0120A}body.clas .su2{color:#0A5BD6}body.clas .su3{color:#0A8F3C}
 .c.sel{transform:translateY(-10px);box-shadow:0 0 0 3px #FFD54A,0 6px 12px rgba(0,0,0,.5)}
@@ -149,8 +150,8 @@ function aplicar(pi,hi,idx){ // idx: índices de mesa a llevar (vacío = dejar)
     p.pile.push(c,...lle);G.last=pi;
     const quedan=G.deck.length>0||G.pl.some(q=>q.hand.length);
     let esc=false;if(!G.tab.length&&quedan){p.esc++;esc=true}
-    txt=p.n+' jugó '+nomCarta(c)+' y se llevó '+lle.map(nomCarta).join(', ')+(esc?' · ¡ESCOBA!':'');
-  }else{G.tab.push(c);txt=p.n+' dejó '+nomCarta(c)+' en la mesa.'}
+    txt=(p.hum?'Jugaste ':p.n+' jugó ')+nomCarta(c)+(p.hum?' y te llevaste ':' y se llevó ')+lle.map(nomCarta).join(', ')+(esc?' · ¡ESCOBA!':'');
+  }else{G.tab.push(c);txt=(p.hum?'Dejaste ':p.n+' dejó ')+nomCarta(c)+' en la mesa.'}
   G.msg=txt;G.sel=-1;G.pick=new Set();G.turn=(pi+1)%G.pl.length;
 }
 function puntaje(c){return (c.s==0?2:0)+(c.r==7?4:0)+(c.s==0&&c.r==7?15:0)+3}
