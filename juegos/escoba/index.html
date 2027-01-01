@@ -37,12 +37,13 @@ button.ok{background:#4FB885;color:#06251a}
 .riv .mm{display:flex;gap:3px;margin:3px 0}
 .mb{width:20px;height:28px;border-radius:4px;background:#14213D;border:1.5px solid #fff;display:grid;place-items:center}
 .mb svg{width:14px;height:14px}
-#centro{flex:1;display:flex;flex-direction:column;min-height:0}
+#mesa{overflow-y:auto}#mesa>*{flex-shrink:0}
+#centro{flex:1 0 auto;display:flex;flex-direction:column}
 #info{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cfd6e6;padding:0 2px}
 #deck{display:flex;align-items:center;gap:6px}
 #deck .mb{width:26px;height:36px}
 #deck .mb svg{width:20px;height:20px}
-#tablero{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:4px;min-height:0;overflow:auto}
+#tablero{flex:1 0 auto;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:4px;min-height:101px}
 #msg{min-height:34px;font-size:13px;color:#fff;background:rgba(0,0,0,.3);border-radius:10px;padding:6px 10px}
 #mano{display:flex;justify-content:center;gap:8px;min-height:20px}
 #acc{display:flex;gap:8px;align-items:center}
@@ -109,7 +110,7 @@ body.clas .su0{color:#C98A00}body.clas .su1{color:#E0120A}body.clas .su2{color:#
 <script src="../progreso.js"></script><script>
 const PALOS=['Oros','Copas','Espadas','Bastos'];
 const $=i=>document.getElementById(i);
-const O={riv:2,est:'g',m:'1',ayu:'1'};
+const O={riv:3,est:'g',m:'1',ayu:'1'};
 let G;
 const val=c=>c.r<=7?c.r:c.r-2;
 const lab=c=>c.r<=7?String(c.r):({10:'S',11:'C',12:'R'})[c.r];
@@ -225,6 +226,7 @@ $('ayu').onchange=()=>{O.ayu=$('ayu').value;render()};
 $('online').onclick=()=>{
   const f=$('fin');f.innerHTML='<h2>Jugar en línea</h2><div id="linea"><b>Maqueta: aún no conecta.</b><br>Aquí podrás crear una sala y compartir un código para que entren tu 2º, 3º y 4º jugador desde su propio celular o computador.<br><br>Las salas en línea serán de pago, para costear el servidor. Valor por definir.<br><br>Sala de ejemplo: <b>ESC-4821</b><br>Tú · (libre) · (libre) · (libre)</div><button id="vol" class="ok">Volver</button>';
   f.classList.add('v');$('vol').onclick=()=>{f.classList.remove('v');if(G.fin)terminaRonda()}};
+$('riv').value=O.riv;$('est').value=O.est;$('mes').value=O.m;$('ayu').value=O.ayu; // Ajustes muestra lo que se juega
 res();nueva();
 window.__e={G:()=>G,O,aplicar,combos,siguiente,render,val};
 </script><script>LL.jugando('escoba');</script>
